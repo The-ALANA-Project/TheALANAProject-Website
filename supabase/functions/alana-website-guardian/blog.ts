@@ -36,7 +36,7 @@ const ARWEAVE_TX_RE = /^[A-Za-z0-9_-]{43}$/;
 const LIST_FIELDS =
   "id,slug,title,subtitle,hero_image_url,hero_image_width,hero_image_height,tags,author_name,author_avatar_url,status,published_at,scheduled_for,is_hero,visible,display_order,created_by,arweave_tx_id,arweave_version,deleted_at,created_at,updated_at";
 const PUBLIC_LIST_FIELDS =
-  "slug,title,subtitle,hero_image_url,hero_image_width,hero_image_height,tags,author_name,author_avatar_url,published_at,is_hero,display_order,arweave_tx_id,updated_at";
+  "id,paragraph_id,excerpt,reading_time_min,slug,title,subtitle,hero_image_url,hero_image_width,hero_image_height,tags,author_name,author_avatar_url,published_at,is_hero,visible,display_order,arweave_tx_id,updated_at";
 const FULL_FIELDS = `${LIST_FIELDS},body_json,body_html,seo_title,seo_description,seo_image_url,content_hash,arweave_archived_at`;
 const PUBLIC_FULL_FIELDS = `${PUBLIC_LIST_FIELDS},body_html,seo_title,seo_description,seo_image_url`;
 
@@ -485,9 +485,20 @@ export function registerBlogRoutes(deps: BlogDeps) {
       const remote = await fetch(sourceUrl, { signal: AbortSignal.timeout(25_000) });
       if (!remote.ok) throw new Error(`Source responded ${remote.status}`);
       const type = (remote.headers.get("content-type") || "").split(";")[0].trim();
-      if (!MEDIA_TYPES.has(type)) throw new Error("Unsupported image type");
+      // SVG is accepted for imports only (never the editor upload), and only when it is
+      // plain static markup: no scripts, event handlers, foreignObject or external refs.
+      const isSvg = type === "image/svg+xml";
+      if (!isSvg && !MEDIA_TYPES.has(type)) throw new Error(`Unsupported image type: ${type || "unknown"}`);
       const bytes = new Uint8Array(await remote.arrayBuffer());
-      if (bytes.length === 0 || bytes.length > INGEST_MAX_BYTES) throw new Error("Image size is not allowed");
+      if (bytes.length === 0 || bytes.length > INGEST_MAX_BYTES) {
+        throw new Error(`Image size is not allowed (${bytes.length} bytes)`);
+      }
+      if (isSvg) {
+        const text = new TextDecoder().decode(bytes);
+        if (bytes.length > 512 * 1024 || /<script|<foreignObject|<iframe|<!ENTITY|\son[a-z]+\s*=|javascript:|(?:xlink:)?href\s*=\s*["'](?!#)/i.test(text)) {
+          throw new Error("SVG contains disallowed content");
+        }
+      }
 
       let width: number | null = null;
       let height: number | null = null;
@@ -500,7 +511,7 @@ export function registerBlogRoutes(deps: BlogDeps) {
       }
 
       const upload = new FormData();
-      upload.append("file", new File([bytes], `${crypto.randomUUID()}.${type.split("/")[1]}`, { type }));
+      upload.append("file", new File([bytes], `${crypto.randomUUID()}.${isSvg ? "svg" : type.split("/")[1]}`, { type }));
       upload.append("network", "public");
       upload.append("name", `alana-blog-import-${requestId}`);
       const response = await fetch("https://uploads.pinata.cloud/v3/files", {

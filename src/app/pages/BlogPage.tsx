@@ -7,13 +7,15 @@ import { BlogBeamReveal } from '../components/BlogBeamReveal';
 import { BlogLoadingBar } from '../components/BlogLoadingBar';
 import { BlogSubscribePanel, openParagraphSubscription } from '../components/BlogSubscribePanel';
 import { Button } from '../components/ui/button';
+import { optimizedImageUrl, optimizedImageSrcSet } from '../utils/image';
 import {
   fetchAllBlogPosts,
+  getBlogSource,
   getAuthorInitials,
   formatPubDate,
   type BlogPost,
 } from '../services/blogService';
-import { fetchCurations, applyCurations, type BlogCuration } from '../services/blogCurationService';
+import { fetchCurations, applyCurations, curationsFromPosts, type BlogCuration } from '../services/blogCurationService';
 
 // ── Author Avatar ──────────────────────────────────────────────────────────
 function AuthorAvatar({
@@ -58,10 +60,15 @@ function BlogCard({ post, onClick }: { post: BlogPost; onClick: () => void }) {
       {post.imageUrl && (
         <div className="w-full shrink-0">
           <img
-            src={post.imageUrl}
+            src={optimizedImageUrl(post.imageUrl, 640)}
+            srcSet={optimizedImageSrcSet(post.imageUrl, [400, 640, 960])}
+            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
             alt={post.title}
+            width={post.imageWidth ?? undefined}
+            height={post.imageHeight ?? undefined}
             className="w-full h-auto block"
             loading="lazy"
+            decoding="async"
           />
           <div className="w-full h-px bg-foreground" />
         </div>
@@ -169,10 +176,10 @@ export function BlogPage() {
     setLoading(true);
     setError(null);
     try {
-      const [data, curationData] = await Promise.all([
-        fetchAllBlogPosts(),
-        fetchCurations(),
-      ]);
+      const data = await fetchAllBlogPosts();
+      const curationData = getBlogSource() === 'first-party'
+        ? curationsFromPosts(data)
+        : await fetchCurations();
       setPosts(data);
       setCurations(curationData);
     } catch (e) {
@@ -249,10 +256,16 @@ export function BlogPage() {
             <div className="px-8 md:px-16 max-w-6xl mx-auto pt-10">
               <div className="border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] overflow-hidden">
                 <img
-                  src={featured!.imageUrl}
+                  src={optimizedImageUrl(featured!.imageUrl, 1200)}
+                  srcSet={optimizedImageSrcSet(featured!.imageUrl, [640, 960, 1200, 1600])}
+                  sizes="(min-width: 1152px) 1024px, 100vw"
                   alt={featured!.title}
-                  className="w-full block object-cover"
+                  width={featured!.imageWidth ?? undefined}
+                  height={featured!.imageHeight ?? undefined}
+                  className="w-full h-auto block object-cover"
                   loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                 />
               </div>
             </div>

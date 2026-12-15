@@ -64,3 +64,15 @@ export function applyCurations<T extends { guid: string }>(
 
   return { sorted, heroGuid };
 }
+
+// First-party posts carry their own visibility, order and hero flag.
+export function curationsFromPosts(
+  posts: { guid: string; isHero?: boolean; displayOrder?: number | null }[],
+): BlogCuration[] {
+  return posts.map(p => ({
+    guid: p.guid,
+    visible: true,
+    display_order: p.displayOrder ?? null,
+    is_hero: p.isHero === true,
+  }));
+}

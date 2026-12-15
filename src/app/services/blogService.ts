@@ -37,6 +37,85 @@ export interface BlogPost {
   categories: string[];
   originalUrl: string;
   guid: string;
+  // First-party blog only.
+  imageWidth?: number | null;
+  imageHeight?: number | null;
+  isHero?: boolean;
+  displayOrder?: number | null;
+  subtitle?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  seoImage?: string | null;
+  arweaveTxId?: string | null;
+}
+
+// ── Blog source switch ─────────────────────────────────────────────────────
+// 'paragraph' keeps the legacy feed. 'first-party' reads the new posts table.
+// Flip DEFAULT_BLOG_SOURCE once the import is verified. For testing on any
+// deployment, open any page with ?blog=first-party (or ?blog=paragraph to undo);
+// the choice is remembered for the browser session.
+const DEFAULT_BLOG_SOURCE: 'paragraph' | 'first-party' = 'paragraph';
+
+export function getBlogSource(): 'paragraph' | 'first-party' {
+  try {
+    const override = new URLSearchParams(window.location.search).get('blog');
+    if (override === 'first-party' || override === 'paragraph') {
+      sessionStorage.setItem('alana-blog-source', override);
+    }
+    const stored = sessionStorage.getItem('alana-blog-source');
+    if (stored === 'first-party' || stored === 'paragraph') return stored;
+  } catch { /* storage unavailable */ }
+  return DEFAULT_BLOG_SOURCE;
+}
+
+interface FirstPartyRow {
+  id: string;
+  paragraph_id: string | null;
+  slug: string;
+  title: string;
+  subtitle: string | null;
+  excerpt: string | null;
+  reading_time_min: number | null;
+  hero_image_url: string | null;
+  hero_image_width: number | null;
+  hero_image_height: number | null;
+  tags: string[] | null;
+  author_name: string | null;
+  author_avatar_url: string | null;
+  published_at: string | null;
+  is_hero: boolean;
+  display_order: number | null;
+  arweave_tx_id: string | null;
+  body_html?: string;
+  seo_title?: string | null;
+  seo_description?: string | null;
+  seo_image_url?: string | null;
+}
+
+function mapFirstPartyPost(row: FirstPartyRow): BlogPost {
+  return {
+    slug: row.slug,
+    title: row.title,
+    excerpt: row.excerpt || row.subtitle || '',
+    contentHtml: row.body_html ?? '',
+    imageUrl: row.hero_image_url ?? '',
+    author: row.author_name || 'ALANA',
+    authorAvatarUrl: row.author_avatar_url,
+    pubDate: row.published_at ?? '',
+    readingTimeMin: row.reading_time_min ?? 1,
+    categories: row.tags ?? [],
+    originalUrl: `/blog/${row.slug}`,
+    guid: row.paragraph_id ?? row.id,
+    imageWidth: row.hero_image_width,
+    imageHeight: row.hero_image_height,
+    isHero: row.is_hero,
+    displayOrder: row.display_order,
+    subtitle: row.subtitle,
+    seoTitle: row.seo_title ?? null,
+    seoDescription: row.seo_description ?? null,
+    seoImage: row.seo_image_url ?? null,
+    arweaveTxId: row.arweave_tx_id,
+  };
 }
 
 // Per-session avatar cache so we don't re-fetch on every navigation
@@ -225,6 +304,11 @@ const contentCache = new Map<string, string>();
 // Used by both the public index and individual article pages.
 export async function fetchBlogPosts(force = false): Promise<BlogPost[]> {
   if (cache && !force) return cache;
+  if (getBlogSource() === 'first-party') {
+    const rows = await fetchPublicResource<FirstPartyRow>('posts');
+    cache = rows.map(mapFirstPartyPost);
+    return cache;
+  }
   const fromApi = await fetchPostsFromParagraphApi();
   if (fromApi && fromApi.length > 0) {
     cache = fromApi;
@@ -297,6 +381,21 @@ async function fetchPostsFromParagraphApi(): Promise<BlogPost[] | null> {
 // Paragraph API → RSS fallback.
 export async function fetchAllBlogPosts(): Promise<BlogPost[]> {
   return fetchBlogPosts(true);
+}
+
+// One article with its body. First-party reads a single row; the legacy
+// source finds it in the feed and loads its content separately.
+export async function fetchBlogPost(slug: string): Promise<BlogPost> {
+  if (getBlogSource() === 'first-party') {
+    const row = await fetchPublicItem<FirstPartyRow>(`posts/${encodeURIComponent(slug)}`);
+    return mapFirstPartyPost(row);
+  }
+  const posts = await fetchBlogPosts();
+  const found = posts.find((p) => p.slug === slug)
+    ?? posts.find((p) => p.slug.toLowerCase() === slug.toLowerCase())
+    ?? posts.find((p) => p.originalUrl.endsWith(`/${slug}`));
+  if (!found) throw new Error('Article not found');
+  return { ...found, contentHtml: found.contentHtml || await fetchBlogPostContent(found.slug) };
 }
 
 export async function fetchBlogPostContent(slug: string): Promise<string> {

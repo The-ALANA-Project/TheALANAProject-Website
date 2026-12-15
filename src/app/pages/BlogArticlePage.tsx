@@ -1,13 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { Footer } from '../components/Footer';
 import { Seo } from '../components/Seo';
 import { BlogBeamReveal } from '../components/BlogBeamReveal';
 import { BlogLoadingBar } from '../components/BlogLoadingBar';
 import { BlogSubscribePanel } from '../components/BlogSubscribePanel';
+import { hydrateArticle } from '../blog/hydrateArticle';
+import { optimizedImageUrl, optimizedImageSrcSet } from '../utils/image';
 import {
-  fetchBlogPosts,
-  fetchBlogPostContent,
+  fetchBlogPost,
   lookupMemberAvatar,
   getAuthorInitials,
   formatPubDate,
@@ -46,20 +47,19 @@ export function BlogArticlePage() {
   const [post, setPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  // Rebuild embeds (video, link previews, collapsible blocks) after the HTML is in the DOM.
+  useEffect(() => {
+    if (bodyRef.current && post?.contentHtml) hydrateArticle(bodyRef.current);
+  }, [post?.contentHtml]);
 
   useEffect(() => {
     if (!slug) return;
     setLoading(true);
     setError(null);
-    fetchBlogPosts()
-      .then(async (posts) => {
-        const found = posts.find((p) => p.slug === slug)
-          ?? posts.find((p) => p.slug.toLowerCase() === slug?.toLowerCase())
-          ?? posts.find((p) => p.originalUrl.endsWith(`/${slug}`));
-        if (!found) throw new Error('Article not found');
-
-        const contentHtml = found.contentHtml || await fetchBlogPostContent(found.slug);
-        const hydratedPost = { ...found, contentHtml };
+    fetchBlogPost(slug)
+      .then(async (hydratedPost) => {
         setPost(hydratedPost);
 
         if (!hydratedPost.authorAvatarUrl) {
@@ -76,9 +76,9 @@ export function BlogArticlePage() {
       {/* Seo updates as soon as post is loaded — loading state falls back to site defaults */}
       {post && (
         <Seo
-          title={post.title}
-          description={post.excerpt}
-          image={post.imageUrl || undefined}
+          title={post.seoTitle || post.title}
+          description={post.seoDescription || post.excerpt}
+          image={post.seoImage || post.imageUrl || undefined}
           path={`/blog/${post.slug}`}
           type="article"
           author={post.author}
@@ -121,10 +121,16 @@ export function BlogArticlePage() {
             {post.imageUrl && (
               <div className="overflow-hidden rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] mb-8 border border-foreground">
                 <img
-                  src={post.imageUrl}
+                  src={optimizedImageUrl(post.imageUrl, 1200)}
+                  srcSet={optimizedImageSrcSet(post.imageUrl, [640, 960, 1200, 1600])}
+                  sizes="(min-width: 1152px) 1024px, 100vw"
                   alt={post.title}
                   className="w-full h-auto block"
                   loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  width={post.imageWidth ?? undefined}
+                  height={post.imageHeight ?? undefined}
                 />
               </div>
             )}
@@ -216,6 +222,46 @@ export function BlogArticlePage() {
                 border-radius: 0 !important;
                 margin: 0 !important;
               }
+              .article-body .article-video {
+                aspect-ratio: 16 / 9;
+                width: 100%;
+                margin: 1.5rem 0;
+                overflow: hidden;
+                border: 1px solid var(--foreground);
+                border-radius: 8px;
+              }
+              .article-body .article-video iframe { width: 100%; height: 100%; border: 0; }
+              .article-body .paragraph-preview-description {
+                font-size: 0.875rem;
+                color: var(--muted-foreground);
+              }
+              .article-body .post-embed {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                overflow: hidden;
+                border: 1px solid var(--foreground);
+                border-radius: 8px;
+                margin: 1.5rem 0;
+                color: var(--foreground);
+                text-decoration: none;
+                transition: border-color 200ms ease;
+              }
+              .article-body .post-embed:hover { border-color: var(--accent); }
+              .article-body .post-embed img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; margin: 0; border: 0; border-radius: 0; }
+              .article-body .post-embed-title { padding: 1rem 1.25rem; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+              .article-body .details { border: 1px solid var(--foreground); border-radius: 8px; margin: 1.5rem 0; }
+              .article-body .detailsSummary { cursor: pointer; padding: 0.75rem 1rem; margin: 0; font-weight: 600; }
+              .article-body .detailsSummary span:first-child { display: inline-block; transition: transform 200ms ease; }
+              .article-body .details.is-open .detailsSummary span:first-child { transform: rotate(180deg); }
+              .article-body .detailsContent { display: none; padding: 0 1rem 1rem; }
+              .article-body .details.is-open .detailsContent { display: block; }
+              .article-body table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; display: block; overflow-x: auto; }
+              .article-body th, .article-body td { border: 1px solid var(--foreground); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+              .article-body th { font-weight: 600; background: var(--muted); }
+              .article-body ul.task-list { list-style: none; padding-left: 0; }
+              .article-body li.task-list-item { display: flex; gap: 0.5rem; align-items: baseline; }
+              .article-body .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+              .article-body figure.img-float-right { float: right; margin-left: 1.5rem; max-width: 45%; }
               .article-body .paragraph-preview-card {
                 display: grid;
                 grid-template-columns: minmax(0, 1fr);
@@ -293,6 +339,7 @@ export function BlogArticlePage() {
                 [&_[class*='kg-']]:ml-0
                 [&_figcaption]:text-xs [&_figcaption]:text-muted-foreground [&_figcaption]:mt-2 [&_figcaption]:font-mono
               "
+              ref={bodyRef}
               dangerouslySetInnerHTML={{ __html: post.contentHtml }}
             />
 
