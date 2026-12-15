@@ -30,7 +30,7 @@ const PINATA_GATEWAY = Deno.env.get("PINATA_GATEWAY") || "pink-quick-lizard-297.
 const MAX_MEDIA_BYTES = 10 * 1024 * 1024;
 const MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const INGEST_MAX_BYTES = 15 * 1024 * 1024;
+const INGEST_MAX_BYTES = 25 * 1024 * 1024;
 const ARWEAVE_TX_RE = /^[A-Za-z0-9_-]{43}$/;
 
 const LIST_FIELDS =
