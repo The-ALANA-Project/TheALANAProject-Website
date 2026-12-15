@@ -10,9 +10,12 @@ import {
   http,
 } from "npm:viem@2.52.0";
 import { optimism } from "npm:viem@2.52.0/chains";
+import { registerBlogRoutes } from "./blog.ts";
 
 const ROUTE_PREFIX = "/alana-website-guardian";
 const GUARDIAN_CONTRACT = "0x1093a86C1dcB9F8346ce7657C766802326598D8d";
+const SPECIALIST_CONTRACT = "0xa6eeABe3f6999C08fEf8f0d44D7AaaB2D28042CD";
+const APPRENTICE_CONTRACT = "0x89216a198344d198eA26325C400F8417b6dc9D8C";
 const SESSION_MINUTES = 30;
 const NONCE_MINUTES = 5;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -178,13 +181,29 @@ async function sha256(value: string): Promise<string> {
     .join("");
 }
 
-async function hasActiveGuardianKey(walletAddress: `0x${string}`): Promise<boolean> {
+async function hasActiveKey(
+  contract: `0x${string}`,
+  walletAddress: `0x${string}`,
+): Promise<boolean> {
   return optimismClient.readContract({
-    address: GUARDIAN_CONTRACT,
+    address: contract,
     abi: guardianAbi,
     functionName: "getHasValidKey",
     args: [walletAddress],
-  });
+  }).catch(() => false);
+}
+
+async function hasActiveGuardianKey(walletAddress: `0x${string}`): Promise<boolean> {
+  return hasActiveKey(GUARDIAN_CONTRACT, walletAddress);
+}
+
+// Specialists and Apprentices may write drafts; they never get Guardian powers.
+async function hasActiveAuthorKey(walletAddress: `0x${string}`): Promise<boolean> {
+  const [specialist, apprentice] = await Promise.all([
+    hasActiveKey(SPECIALIST_CONTRACT, walletAddress),
+    hasActiveKey(APPRENTICE_CONTRACT, walletAddress),
+  ]);
+  return specialist || apprentice;
 }
 
 async function enforceRateLimit(
@@ -232,9 +251,10 @@ async function audit(
   });
 }
 
-async function requireGuardian(c: any): Promise<{
+async function requireMember(c: any): Promise<{
   walletAddress: `0x${string}`;
   sessionId: string;
+  role: "guardian" | "author";
 } | null> {
   const token = c.req.header("X-Guardian-Session");
   if (!token) return null;
@@ -242,7 +262,7 @@ async function requireGuardian(c: any): Promise<{
   const tokenHash = await sha256(token);
   const { data: session, error } = await supabase
     .from("guardian_sessions")
-    .select("id,wallet_address,origin,expires_at,revoked_at")
+    .select("id,wallet_address,origin,expires_at,revoked_at,role")
     .eq("token_hash", tokenHash)
     .maybeSingle();
 
@@ -254,12 +274,17 @@ async function requireGuardian(c: any): Promise<{
     !originAllowed(requestOrigin) ||
     session.origin !== requestOrigin ||
     Date.parse(session.expires_at) <= Date.now() ||
-    !isWalletAddress(session.wallet_address)
+    !isWalletAddress(session.wallet_address) ||
+    (session.role !== "guardian" && session.role !== "author")
   ) {
     return null;
   }
 
-  if (!(await hasActiveGuardianKey(session.wallet_address))) {
+  // Re-verify membership on every request so revoked or expired keys lose access at once.
+  const stillValid = session.role === "guardian"
+    ? await hasActiveGuardianKey(session.wallet_address)
+    : await hasActiveAuthorKey(session.wallet_address);
+  if (!stillValid) {
     await supabase
       .from("guardian_sessions")
       .update({ revoked_at: new Date().toISOString() })
@@ -275,7 +300,18 @@ async function requireGuardian(c: any): Promise<{
   return {
     walletAddress: session.wallet_address,
     sessionId: session.id,
+    role: session.role,
   };
+}
+
+// Guardian-only gate used by every pre-existing administrative route.
+async function requireGuardian(c: any): Promise<{
+  walletAddress: `0x${string}`;
+  sessionId: string;
+} | null> {
+  const member = await requireMember(c);
+  if (!member || member.role !== "guardian") return null;
+  return { walletAddress: member.walletAddress, sessionId: member.sessionId };
 }
 
 type ManagedResource =
@@ -731,6 +767,17 @@ app.use("*", async (c, next) => {
 
 app.get(`${ROUTE_PREFIX}/health`, (c) => c.json({ status: "ok" }));
 
+// Blog routes must be registered before the generic /public/:resource route.
+registerBlogRoutes({
+  app,
+  routePrefix: ROUTE_PREFIX,
+  supabase,
+  requireMember,
+  enforceRateLimit,
+  audit,
+  jsonError,
+});
+
 app.post(`${ROUTE_PREFIX}/auth/nonce`, async (c) => {
   const origin = c.req.header("Origin") || "";
   if (!originAllowed(origin)) return jsonError(c, 403, "Origin not allowed");
@@ -810,7 +857,13 @@ app.post(`${ROUTE_PREFIX}/auth/verify`, async (c) => {
     signature: signature as `0x${string}`,
   }).catch(() => false);
 
-  if (!validSignature || !(await hasActiveGuardianKey(walletAddress))) {
+  let role: "guardian" | "author" | null = null;
+  if (validSignature) {
+    if (await hasActiveGuardianKey(walletAddress)) role = "guardian";
+    else if (await hasActiveAuthorKey(walletAddress)) role = "author";
+  }
+
+  if (!role) {
     await supabase
       .from("guardian_nonces")
       .update({ used_at: new Date().toISOString() })
@@ -826,6 +879,7 @@ app.post(`${ROUTE_PREFIX}/auth/verify`, async (c) => {
     origin,
     expires_at: expiresAt,
     last_verified_at: new Date().toISOString(),
+    role,
   });
 
   await supabase
@@ -835,7 +889,7 @@ app.post(`${ROUTE_PREFIX}/auth/verify`, async (c) => {
 
   if (sessionError) return jsonError(c, 500, "Unable to create Guardian session");
 
-  return c.json({ token, walletAddress, expiresAt });
+  return c.json({ token, walletAddress, expiresAt, role });
 });
 
 app.get(`${ROUTE_PREFIX}/public/blog-posts`, async (c) => {
@@ -870,7 +924,7 @@ app.get(`${ROUTE_PREFIX}/public/:resource`, async (c) => {
 });
 
 app.get(`${ROUTE_PREFIX}/admin/session`, async (c) => {
-  const guardian = await requireGuardian(c);
+  const guardian = await requireMember(c);
   if (!guardian) return jsonError(c, 401, "Guardian session is invalid or expired");
 
   const token = c.req.header("X-Guardian-Session")!;
@@ -883,6 +937,7 @@ app.get(`${ROUTE_PREFIX}/admin/session`, async (c) => {
   return c.json({
     walletAddress: guardian.walletAddress,
     expiresAt: session?.expires_at,
+    role: guardian.role,
   });
 });
 

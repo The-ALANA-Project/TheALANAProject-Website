@@ -1,0 +1,40 @@
+{
+  "id": "pc1q0BAiXEFbY3be9UFM",
+  "title": "The ALANA Manifesto | Part 01",
+  "subtitle": "01 Diverse & Inclusive",
+  "slug": "the-alana-manifesto-or-part-01",
+  "publishedAt": "1744662210251",
+  "updatedAt": "1770773421699",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/4869fd9522583d792ae0860b8b55d1f6.jpg",
+  "categories": [
+    "thealanamanifesto",
+    "manifesto",
+    "values",
+    "philosophy",
+    "web3"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/4869fd9522583d792ae0860b8b55d1f6.jpg",
+      "file": "4869fd9522583d792ae0860b8b55d1f6.jpg",
+      "bytes": 192356
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/8228aeee5dbfc2f9609f007a5b0d8264.png",
+      "file": "8228aeee5dbfc2f9609f007a5b0d8264.png",
+      "bytes": 388735
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/57f6e973fab8eaf08df4d2a7fb3ff80ec0984c9e88efd450c3afb22ec539f7e5.png",
+      "file": "57f6e973fab8eaf08df4d2a7fb3ff80ec0984c9e88efd450c3afb22ec539f7e5.png",
+      "bytes": 205256
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/63995e1eebd240f48aa52f690220e918.png",
+      "file": "63995e1eebd240f48aa52f690220e918.png",
+      "bytes": 391454
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

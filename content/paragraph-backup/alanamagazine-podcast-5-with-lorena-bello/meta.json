@@ -1,0 +1,28 @@
+{
+  "id": "TG5iKWZPm4W4Ewh5Px5D",
+  "title": "Podcast #5 with Lorena Bello ",
+  "subtitle": "hosted by Elahn Danee",
+  "slug": "alanamagazine-podcast-5-with-lorena-bello",
+  "publishedAt": "1742569753630",
+  "updatedAt": "1750113288039",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/56d0d5d8219967dac6ff6e384607f132.jpg",
+  "categories": [
+    "podcast",
+    "creatorpodcast",
+    "alanamagazine"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/56d0d5d8219967dac6ff6e384607f132.jpg",
+      "file": "56d0d5d8219967dac6ff6e384607f132.jpg",
+      "bytes": 492485
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/8295215bc0c93b57dfc76bd8673ba38f.png",
+      "file": "8295215bc0c93b57dfc76bd8673ba38f.png",
+      "bytes": 581031
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

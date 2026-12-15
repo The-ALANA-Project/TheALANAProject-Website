@@ -1,0 +1,619 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "According to the "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.merriam-webster.com/dictionary/bridge",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Merriam-Webster dictionary"
+        },
+        {
+          "type": "text",
+          "text": ", a bridge is defined as "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a structure carrying a pathway over a depression or obstacle"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "“Bridging the Gap” is a song by hip hop group Black Eyed Peas, released in 2004, about unity, connection, and bridging the gap between different generations, cultures, and musical styles. "
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "In Web3, bridges serve as connectors between different blockchain ecosystems, allowing for the transfer of assets, data, and information between them."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Since most blockchains operate as isolated ecosystems with their own consensus algorithms, virtual machines, and token standards, there is no seamless interaction across different blockchains. Blockchain bridges exist to bridge that gap. They make it possible to facilitate communication and asset transfers across different blockchains (or more correct blockchain ecosystems). "
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "In a more scientific format, blockchain bridges are cryptographic systems that employ smart contracts, cryptographic proofs, multi-party computation (MPC), or validator-based mechanisms to facilitate the secure and verifiable transfer of digital assets and data across heterogeneous blockchain networks."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Once again, let's illustrate the concept of Web3 bridges using the metaphor of a fashion show. Imagine fashion designers showcasing their work in different cities, e.g., Paris, New York, Berlin. Each city can be seen as a separate blockchain with its own unique runaways, rules, and styles (algorithms and virtual machines). However, if you want to show your work in different places, your models and designs (assets and data) will have to travel between these cities. A structured process is needed to ensure the safe travel of your models and designs, a work usually done by a fashion coordinator. A blockchain bridge in Web3 is just like this fashion coordinator who is responsible for a seamless transition of the clothing (assets) from one location to the next."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Since you can travel by different means of transportation (aircraft, car, train), there are also different ways to transfer digital assets (Tokens, NFTs) and data across blockchains:"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "start": 1
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Lock-and Mint, where the bridge locks your assets on blockchain A and mints an equivalent amount of so-called wrapped tokens on blockchain B; "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Burn-and-Mint, a process where the bridge burns tokens on blockchain A and mints tokens on blockchain B; "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Liquidity-Pools, in this case, the bridge maintains liquidity pools on different chains to facilitate the transmission; "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Validator-based is where the bridge relies on a group of validators confirming transactions between blockchains."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "As you know, sometimes traffic accidents or congestion happen, and such challenges also exist with blockchain bridges. There have been security vulnerabilities (hacks), occasionally high latency (time to finalize transactions), and centralization risks if the bridge relies on trusted parties. "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In sum, bridges are a crucial component of Web3, especially for achieving a"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": " multi-chain ecosystem. "
+        },
+        {
+          "type": "text",
+          "text": "They allow cross-chain asset transfers, enable applications to work across multiple blockchains, and ensure Layer 2 networks connect with Layer 1 blockchains (e.g., Optimism to Ethereum)."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.linkedin.com/in/nils-otter-a23446131/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Lutra"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "imageLink",
+          "attrs": {
+            "href": "https://www.linkedin.com/in/nils-otter-a23446131/"
+          },
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "src": "https://storage.googleapis.com/papyrus_images/a97a2866de2b2719ac226ac29a500da4.png",
+                "alt": null,
+                "title": null,
+                "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAADqUlEQVR4nH1UX0xbdRS+4b1NV0OBcRfb27J7e221FcZtuS3cktt/dMkksIQ5eCHp6h9qpG7CprhsjHQPamKiLvNJow9zyTLdy4x7YYtzgWak1MLIYG2lUMqfljAiW9Kux5xbYIuiN19OTn735nznfN/vXEKtVut0OlavN5tMFo5rtjfbbfZWh0MURSfC/XrDa+8HPoI8QFZC5gUsAqQlZPdCGr8hNBoNffCgwWBoPHSovr6eZVm3y+VyOn1tbV6Px+vxNnL1A8Hzo1ce/fk73Pw2duuH6WuX7o79lPnxy9HIjezd6+mpW1t7E6SgOAsEpaEYmjYajRaOE1paLBzX6nB0Hz/+QSjk9Xh9bYebeMvJdz7JR2Hs56XoL7mHo4XxGyuP7sC96wvZCKxFoZgEWN2LYBEjQVEUTdNms1mv17cfOXLu7Nk3j3UNDg5c+vqrYF+f2+W22/mB4HnY2JEiDcWE1F0CYH5HtOz/EjAMYzabTSbTKyxrszad8PvfCgTOnD4zMjLicrrsLfxQKDx3u/Tr91O/XUut/wHox9oOsi+0/485FiQPtJSWZVmjwSgIgtvlqqur01KUjbddvBju7e31tflsNv50/wVYhHwM1mMoK6Rg6wGUkvBkBmNBOikmoDCHSSklJfPbILRardFgpDRUbW1tq0OwcJzYKobD4atXrnZ2dHg93ibeMvjeMGRg8wFWfDqLtR7Hse7mNGzNwOMpZH3yEJPCHBQSmD8n0Ol0JEnKZTK5TGYymY52dl4YHv7m8uXOjg6GZkTR2cg1fBg8V0pC+h5sxHGOtSjkJjFm78PCGOa5SViKwPJ9WJlA1m1Xdj1QyBUkSeoZJhA40d3d7XI6D/t8XV1dguBotjc3NJhDbw/BPJbITaI463HE5jSSbUzhST4Gq1Fpmjj8NSOJVt6SLBAHyANyuYwkSd5qPXXq5NDQx+1vtNfU1IT6+/1+v423G1/V46LNQ2YcclFsMx9FM5YntvnQmzjmmXF89fxSlQlUlSq1+mWFQkEQBG+1Bvve/fyzT3me7+npEQSBofVGIxv0Dz5Lwtyd0soElivrsxTBcvkYZCMYlyKoz3r8X9dUqVRWV1W9pFRWSE9lZaUoijRNWzhOrVbTNKPTqXuP9cEqqlFMooFPZ1CN4iwaXkjgEOhnufHdv8gugUIur66qlslkFRUVVSoVQRCKfftUKpVWq91fs5+sJTUa9Xdf3IRVSdnyZi3/x2ZJBM+SeHchtb2YfwOoSDCM5AG3nwAAAABJRU5ErkJggg==",
+                "nextheight": 653,
+                "nextwidth": 1634
+              }
+            }
+          ]
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "content": [
+        {
+          "type": "tableRow",
+          "content": [
+            {
+              "type": "tableCell",
+              "attrs": {
+                "colspan": 1,
+                "rowspan": 1,
+                "colwidth": null
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": "left"
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "link",
+                          "attrs": {
+                            "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                            "target": "_blank",
+                            "rel": "noopener noreferrer nofollow ugc",
+                            "class": "dont-break-out"
+                          }
+                        }
+                      ],
+                      "text": "TELEGRAM"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableCell",
+              "attrs": {
+                "colspan": 1,
+                "rowspan": 1,
+                "colwidth": null
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": "left"
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "link",
+                          "attrs": {
+                            "href": "https://www.linkedin.com/company/the-alana-project/",
+                            "target": "_blank",
+                            "rel": "noopener noreferrer nofollow ugc",
+                            "class": "dont-break-out"
+                          }
+                        },
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "text": "LINKEDIN"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableCell",
+              "attrs": {
+                "colspan": 1,
+                "rowspan": 1,
+                "colwidth": null
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": "left"
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "link",
+                          "attrs": {
+                            "href": "https://warpcast.com/~/channel/thealanaproject",
+                            "target": "_blank",
+                            "rel": "noopener noreferrer nofollow ugc",
+                            "class": "dont-break-out"
+                          }
+                        },
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "text": "FARCASTER"
+                    },
+                    {
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "text": " "
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableCell",
+              "attrs": {
+                "colspan": 1,
+                "rowspan": 1,
+                "colwidth": null
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": "left"
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "link",
+                          "attrs": {
+                            "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                            "target": "_blank",
+                            "rel": "noopener noreferrer nofollow ugc",
+                            "class": "dont-break-out"
+                          }
+                        },
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "text": "YOUTUBE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableCell",
+              "attrs": {
+                "colspan": 1,
+                "rowspan": 1,
+                "colwidth": null
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": "left"
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "link",
+                          "attrs": {
+                            "href": "https://twitter.com/alana_xyz",
+                            "target": "_blank",
+                            "rel": "noopener noreferrer nofollow ugc",
+                            "class": "dont-break-out"
+                          }
+                        },
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "text": "X"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableCell",
+              "attrs": {
+                "colspan": 1,
+                "rowspan": 1,
+                "colwidth": null
+              },
+              "content": [
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": "left"
+                  },
+                  "content": [
+                    {
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "link",
+                          "attrs": {
+                            "href": "https://www.instagram.com/the_alana_project/",
+                            "target": "_blank",
+                            "rel": "noopener noreferrer nofollow ugc",
+                            "class": "dont-break-out"
+                          }
+                        },
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "text": "INSTAGRAM"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "      "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "   "
+        },
+        {
+          "type": "text",
+          "text": "  "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": " "
+        },
+        {
+          "type": "text",
+          "text": "  "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "   "
+        },
+        {
+          "type": "hardBreak"
+        }
+      ]
+    }
+  ]
+}

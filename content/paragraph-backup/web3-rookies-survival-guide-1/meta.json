@@ -1,0 +1,32 @@
+{
+  "id": "dUfJL1y7TkglzTkiaAVq",
+  "title": "Web3 Rookie's Survival Guide",
+  "subtitle": "An Essential Guide to Safety, Resources, and Scam Avoidance",
+  "slug": "web3-rookies-survival-guide-1",
+  "publishedAt": "1758637802907",
+  "updatedAt": "1758385357863",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/f6ecfb03c8773a59b17ebb0db353dccf65b976d01697fb98905b97f1a05c7fa6.jpg",
+  "categories": [
+    "web3",
+    "blockchain",
+    "crypto",
+    "safety",
+    "security",
+    "guide",
+    "beginner"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/f6ecfb03c8773a59b17ebb0db353dccf65b976d01697fb98905b97f1a05c7fa6.jpg",
+      "file": "f6ecfb03c8773a59b17ebb0db353dccf65b976d01697fb98905b97f1a05c7fa6.jpg",
+      "bytes": 1303214
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/7fc3aea33c50a6bd17316af54a0e0185926cc425e3768272c994747e25da26b4.png",
+      "file": "7fc3aea33c50a6bd17316af54a0e0185926cc425e3768272c994747e25da26b4.png",
+      "bytes": 143173
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

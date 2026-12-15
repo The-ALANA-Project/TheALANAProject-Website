@@ -1,0 +1,830 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Last week, we talked about Blockchain as a general concept; this week, it is time to dig a bit deeper. As mentioned in \"Blockchain Explained\" ("
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://mirror.xyz/the-alana-project.eth/DeQP_kgXvSw5GqeOSwZVgk6G7nziX9UXaRypZlVZqz0?referrerAddress=0x83E2B1525becEeE48Bc00ABb192813859dF6b7A6",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Article Link"
+        },
+        {
+          "type": "text",
+          "text": "), there is not one Blockchain but, in fact, many different ones. Not all of them follow the same rules, and not all of them are publicly accessible. This time, let’s use some art 🎨 metaphors to examine different types and properties of Blockchains."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "When it comes to the different kinds of Blockchains, we can differentiate between four main types. This is not about deciding which is the better type but rather understanding that each type of Blockchain meets different requirements:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Public Blockchains = Open Galleries"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Public Blockchains are like open art galleries where anyone can enter, view, and participate. Their structure aims to be fully decentralized, allowing anyone to join and contribute. Great examples of those types of chains would be Bitcoin and, for example, Ethereum. Some pros of this type are transparency, decentralization, and global accessibility."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Private Blockchains = Exclusive Exhibitions"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Private blockchains are like exclusive art exhibitions, where only selected or specifically invited individuals can enter and view the artwork. Access is controlled, and participants are known entities. An interesting example here is "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.hyperledger.org/projects/fabric",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "Hyperledger Fabric"
+                },
+                {
+                  "type": "text",
+                  "text": ", which is a private chain used by Walmart for supply chain transparency and traceability. Positive elements here are the efficiency and control of these Blockchains."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Consortium Blockchains = Collaborative Installations"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Consortium blockchains resemble collaborative art installations, where a group of artists/ organizations works together to manage the exhibition. This type offers a balance between public and private. "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.energyweb.org/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "Energy Web Chain"
+                },
+                {
+                  "type": "text",
+                  "text": " is a good example of a consortium Blockchain, as it allows multiple stakeholders in the energy sector to collaborate on energy trading and management. What stands out positively here are the shared governance and security aspects."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Hybrid Blockchains = Versatile Art Forms"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Hybrid blockchains are like versatile art forms that combine elements of both public and private art. They allow for a mix of open and controlled access, enabling flexibility. Dragonchain is a good example here since it allows businesses to maintain control over their data while leveraging public blockchain features for transparency. Flexibility and controlled access are the main pro factors here."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Blockchains can be seen as distinct artistic media, each with unique properties and applications. Each has its own unique purpose and forms of application. Let’s take a look at different public Blockchains and how, as well as why, they could be described through distinct art mediums:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Bitcoin = Sculpture"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Bitcoin is like a classic sculpture: solid and enduring, it represents the foundational piece of the digital and decentralized economy."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Ethereum = Oil Paint"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Ethereum is akin to oil painting—rich, versatile, and capable of intricate details, allowing for complex dApps and smart contracts."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Tezos = Mixed Media"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Tezos is like a mixed-media artist, combining different techniques and styles while focusing on self-amendment and formal verification."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Cardano = Watercolor"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Cardano is like watercolor art—delicate and methodical, emphasizing research and gradual development."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Solana = Digital Art"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Solana is like digital art—fast, innovative, and designed for the digital age, appealing to a tech-savvy audience."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Polkadot = Collage"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Polkadot is like a collage artist, combining various elements to create a cohesive whole, allowing different blockchains to interoperate."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Avalanche = 3D Printing"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Avalanche is like 3D printing—innovative and capable of rapid prototyping, allowing for the creation of custom applications and assets."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "All of the named Blockchains have their distinct communities and their respective pros and cons. When deciding which is the “right” Blockchain for you or your project, there is usually not just one simple answer. Instead, you are in for a longer and deeper investigation in correspondence to your needs."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Knowing what you want/ need is key and will help a lot when making a decision. But especially as artists, we have the liberty to test out many different Blockchains and their respective layer 2 builds (e.g., Optimism, Zora, Base, etc.). But more about that in the next article."
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "Happy Week, ALANA Adventurers!"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.bonfire.xyz/stellaachenbach",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Stella Achenbach"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/a768c32095238fec26e62af67dcbdc69.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAD8UlEQVR4nGVUf0wTZxh+W4lcW7ClRy1UUNIaVyBEEAQKNWwGEJASN38ky6bJ5tyGU5O5ZGqyf8yymUyXLW77SzPDH7pkmyhsorVAFwwJiy6BZa1NfxzN/WjvrvTC3fXuWjfj0p4hKM9fX94veZ/3eZ73+8AIDiO8YoKGJuuBvvpTdaZ9RmixQIcZWs3QjGqaiqC6p/1Q7klOURRJkjKrIIqiIAjLy8uSJMlrwPN8RhTBCM5yaHNXH7t06q73CvHdJ9Pu6mNm6KyALgt0WjVt68E+4D4yPnY7EAiM3rw5PjZ24/r1qcnJkWvX/H6/7/79ubk5RVFe6q4oCsdxqVQKTLB9s7Z3t+PkhwOXb10OYzPPxr8P12gGbNBdAa9VQhcCtb1tb4fDIf/09IOZmb8ePfrD71+Yn5/0+cLhcCwaTafTuVxurQJBEBRFATM0WTUdTv3r+5rP/fr1Y3z22ezPqWbz4UroqYI9m6AHgcb+9nef/JsTBVGSJJ7nWZZNp9MMw3AcJ4r5ooq1BLIsgwU6UGhBof2NnedO77/65fDtqRHyaN+lCtht1+6t1vbpYOeQe/jhwz8n7ty5NTo6MTHh8/n8fr/X6/Xeuzc9NSUIQi6Xy2azLxklCIIkSVABr6KwoxS29dedvvLZ7Ofv/TI5snj1/IMq6LOv89RoBwzg8riGOS69uLhIEATLsgRBkCSJ4ziGYTRNLy0tpViWoWmO42RZVqWoGXAcBzbotoLbDI21hv3vdF8cajrzw9mprz76vQb22rWDdu1gKXQOuY4LIk+RJF3okkgkaJqmKIos8CUTCZIgYtEowzBq6xcINuWN7i2D7Y7igSbTm56Gs/O/ZS6c+MkIrvrSQ44iT0me4ATD0qHHoXAo9PfCQiQSCQaDkUgEx/F4PI5hWDQajcViBEEkKIphGFXE85DLoGED2IvAaDd22ov3bDMMnnnrx8NdX6Cwo7t2eNfm93XgGnIdF0UhQeUHT6VSyWSSZVlZklaGlQrnbDarPpQXMkAA1YFFB+UIoAawbYCterA79P1maBxq/fhI1wU9tHnahwWBJ3AikUjgOJ63JZmkKArDMIok4/E4y7KqmmQymaRpdfbnW4TAxiqkvURj04EFARSBcj1YLdpWHdhPHvjmaPdFFHYNdnzAsEzgnwCGYbFoHpFwOBKJBAIBLJYvBIPBQjkaCoXy4lavKQLl5cVOtKjWALYyjbOgxmIAmxGcZevq2hwHHesH3S0Hnz79L5PJqOauLL4KRVFWrtQvZCUDlQBFAC2FLaWwxQROPVQiebs26sGqA6tBayuB+vOffqtkZYIgOY5b+yushiRJ6QI4juN5Xpbl/wH2WQuwOXRRFQAAAABJRU5ErkJggg==",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                },
+                {
+                  "type": "text",
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": " "
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "iAW5liO3RAxntNpIHQtx",
+  "title": "NFTs Explained",
+  "subtitle": "A Fundamental Guide for Creators & Beyond",
+  "slug": "nfts-explained",
+  "publishedAt": "1793108993585",
+  "updatedAt": "1793108992999",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/ca469e1af9433b37d123b3687bcb656f6100aca2270a8836b33a49af6c162cc3.jpg",
+  "categories": [
+    "nft",
+    "nfts",
+    "blockchain",
+    "blockchainart",
+    "art",
+    "tickets",
+    "unlockprotocol",
+    "manifold",
+    "guide",
+    "checklist",
+    "onchain"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/ca469e1af9433b37d123b3687bcb656f6100aca2270a8836b33a49af6c162cc3.jpg",
+      "file": "ca469e1af9433b37d123b3687bcb656f6100aca2270a8836b33a49af6c162cc3.jpg",
+      "bytes": 486338
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/c543df05d078fb583022ea401dc77e798b2c47f062ba97f8a210f9acff780c39.png",
+      "file": "c543df05d078fb583022ea401dc77e798b2c47f062ba97f8a210f9acff780c39.png",
+      "bytes": 1340086
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/0f9642c5ddb886e0ea030c0cef012a4211accc82cf908c15a85468d619b6a9c9.png",
+      "file": "0f9642c5ddb886e0ea030c0cef012a4211accc82cf908c15a85468d619b6a9c9.png",
+      "bytes": 605751
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/6322c22a8590ae3798d338134c6a78e8f83db6d4cf2a7e988c2b752b36e7011a.png",
+      "file": "6322c22a8590ae3798d338134c6a78e8f83db6d4cf2a7e988c2b752b36e7011a.png",
+      "bytes": 2596705
+    },
+    {
+      "url": "https://img.paragraph.com/cdn-cgi/image/format=auto,width=3840,quality=85/https://storage.googleapis.com/papyrus_images/4e74d6fcb848af42b55cea74d7a9e76f888896cb6db1f65b27cacd8722f37852.png",
+      "file": "4e74d6fcb848af42b55cea74d7a9e76f888896cb6db1f65b27cacd8722f37852.png",
+      "bytes": 285856
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

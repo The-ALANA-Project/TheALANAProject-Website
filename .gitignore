@@ -57,3 +57,6 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Paragraph backup images (136 MB). Re-downloadable; re-hosted to Pinata in the import step.
+content/paragraph-backup/*/images/

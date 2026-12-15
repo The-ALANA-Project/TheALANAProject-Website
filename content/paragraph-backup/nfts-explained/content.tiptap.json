@@ -1,0 +1,1477 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "x402Embed",
+      "attrs": {
+        "src": null,
+        "content": null,
+        "unlocked": false
+      }
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "When I first heard about NFTs, my only thought was: FINALLY! "
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "Finally, something that lets me sell digital art to a global audience, without gatekeepers and with a direct relationship with my buyers."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "At the same time, another thought came in instantly: How do I get started?"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "I sold my first NFT in 2019 for about ~5k USDC, which means it is not comparable economically to today, but neither is how easy it is to bring your art onchain these days."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This article is a fundamental guide that can easily hold new information for creators who have had previous experience with dropping their art or services through NFTs. It is also a guide that explains what NFTs are, how they work under the hood, and the different options creators can choose from these days. So let's hop into the juicy bits."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "First, what are NFTs?"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "NFT stands for non-fungible token. If you haven't read our previous guide on token standards, you might want to consider giving this one a read now:"
+        }
+      ]
+    },
+    {
+      "type": "paragraphEmbed",
+      "attrs": {
+        "src": "https://paragraph.com/@the-alana-project/tokens-and-standards-explained",
+        "data": "{\"post\":{\"id\":\"QacBfnJu6hSL9v7sk2kj\",\"slug\":\"tokens-and-standards-explained\",\"title\":\"Token & Standards Explained\",\"cover_img\":{\"img\":{\"src\":\"https://storage.googleapis.com/papyrus_images/a97ef044779d2e6265c28a0bf514277eb74d8ddcacf63661185ee5388999ad32.jpg\",\"width\":3828,\"height\":1914},\"isHero\":true,\"base64\":\"data:image/png;base64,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\"},\"publishedAt\":1778681565844,\"post_preview\":\"The word \\\"token\\\" reminds me of coins or arcade games. So when I first heard it in the context of blockchain technology, I had a light reference, but I didn't feel I fully understood its meaning either. While the term seems obvious, I believe it actually feels rather vague. So let's start drawing a complete picture together, by unearthing the history and meaning of tokens and what exactly token standards and token usage look like in the blockchain world.A Brief Origin Story of TokensThe word \\\"...\"},\"blog\":{\"name\":\"ALANA's Blog\",\"lowercase_url\":\"@the-alana-project\",\"logo_url\":\"https://storage.googleapis.com/papyrus_images/00e93324db397232b59d6fad530d1a09.jpg\"},\"hasCoins\":false,\"supporters\":[],\"supporterCount\":0}"
+      }
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A fungible item, so not an NFT, is interchangeable with another of the same kind. You can generally exchange one dollar for another dollar. A non-fungible item, such as an NFT, has an identity that makes it distinct: much like an art piece or a signed concert ticket of your favorite musician in the real world, but with more transparency and a public record. "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Another important fact about NFTs is that they are not limited to art at all. They can be subscription services, memberships, concert tickets, access to a computer game or virtual space and beyond. The limit is set by your imagination in a sense and it would be wrong to think that NFTs = art only."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "How an NFT Works"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "An NFT, like any other token on a blockchain, is in the end based on a so-called \"smart contract.\" Smart contracts are tiny self-executing programs deployed on blockchains. For an in-depth read, I recommend this article on the ALANA blog:"
+        }
+      ]
+    },
+    {
+      "type": "paragraphEmbed",
+      "attrs": {
+        "src": "https://paragraph.com/@the-alana-project/the-101-of-smart-contracts",
+        "data": "{\"post\":{\"id\":\"cHeJxGiRQMh1H1hQUr7c\",\"slug\":\"the-101-of-smart-contracts\",\"title\":\"The 101 Of Smart Contracts\",\"cover_img\":{\"img\":{\"src\":\"https://storage.googleapis.com/papyrus_images/a114feb5b1e93209c012d6e6219e73cbb414e83c8e45ccc52008c95c82776212.jpg\",\"width\":3828,\"height\":1914},\"isHero\":true,\"base64\":\"data:image/png;base64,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\"},\"publishedAt\":1770733800270,\"post_preview\":\"Imagine you could write down a simple set of rules for your services or products that no one could quietly edit later or take away from you. Now imagine that rule doesn't live in a platform’s closed backend or in your notebook, but inside a tiny program that runs the same way for everyone, anywhere in the world. The program automatically checks: did a person pay, does the set time window still apply, has this item already been claimed? If the answers match your rule, it grants access or marks...\",\"coinId\":\"3xCdhBhtnKvunUhWofQ2\"},\"blog\":{\"name\":\"ALANA's Blog\",\"lowercase_url\":\"@the-alana-project\",\"logo_url\":\"https://storage.googleapis.com/papyrus_images/00e93324db397232b59d6fad530d1a09.jpg\"},\"hasCoins\":true,\"supporters\":[],\"supporterCount\":0}"
+      }
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Smart contracts therefore strictly follow the rules written into their code. NFT contracts use common standards so wallets and other applications can recognize and interact with the tokens. "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "On Ethereum, ERC-721 is a widely used standard for individually identified tokens. ERC-1155 can manage multiple token types, including unique items and editions, within one contract. The question of onchain royalties can be hardcoded by using the ERC-2981 standard. This one allows royalty information to be embedded directly into the token’s metadata, making it readable by any wallet or marketplace that checks for it."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In a nutshell, you can compare token standards to illustration files. You can save the same file as an SVG, a PNG, or an Adobe Illustrator file. The visual looks the same, but the underlying rules differ. The same goes for NFT token standards."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "When a creator mints a token, they call the contract to create or register a token ID. The contract updates the blockchain state, and the transaction becomes part of the chain’s record. When the token is transferred, the contract updates the holder. This makes the token’s movement publicly verifiable without relying on a marketplace’s private database."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The media itself may be stored elsewhere, often on "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://en.wikipedia.org/wiki/InterPlanetary_File_System",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "IPFS (Interplanetary File System)"
+        },
+        {
+          "type": "text",
+          "text": ", such as "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://pinata.cloud/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Pinata Cloud"
+        },
+        {
+          "type": "text",
+          "text": ". The token can contain or refer to metadata, and that metadata may point to an image, song, document, or other file hosted "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "offchain"
+        },
+        {
+          "type": "text",
+          "text": " or through a decentralized storage network. This distinction is easy to miss: a blockchain can "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "preserve the token record"
+        },
+        {
+          "type": "text",
+          "text": " while a separate host or link that serves the media changes, disappears, or becomes inaccessible."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "So an NFT is not, by itself, the artwork, a copyright certificate, or a guarantee that a file will remain available forever. It is a blockchain record with its own identifier and rules, often connected to other data. This brings us to ownership rights."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Ownership is a Stack of Different Rights"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "“I own the NFT” is a useful statement about control of the token. It does not answer every question someone might mean by \"I own the art.\" The artist may retain, for example, the original copyright. In the real world, the difference might be between the original art and a signed lithograph, which means a collector may have permission to display the work under a license. The token might include commercial rights, or it might not. Those rights come from the creator’s terms and applicable law, not from the token standard alone."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "It helps to separate a few layers here: "
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "start": 1,
+        "type": null
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "the token itself "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "the underlying creative work"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "the legal rights attached to that work"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "the access to the file or service that comes with the token "
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "These four elements can move together if the creator designs them that way, but they aren't the same thing!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "For creators, this distinction creates room for clearer agreements. A token can be linked to a license or explain what a holder may do, such as display an image or use a piece of music in a specific context. The terms should be written in plain language, available to buyers, and consistent with the creator’s legal obligations. "
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Code can enforce some actions, but it cannot make an unclear promise clear."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Where to Publish NFTs"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "There's no black-and-white answer here. Depending on your needs, the answer to which platform or service to use, or even \"writing\" your own contract, can vary tremendously. Platforms offer convenience, but they also carry risks beyond your control, while launching your own contracts comes with different risks to consider. The good news is that all of them are usually manageable if you consider them carefully."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Answering the checklist questions will automatically give you an answer as to which service or platform might be the best fit for you. I have tested most of them, and they've all done a lot of work to improve their services over time. I will leave out classic platforms such as "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://opensea.io/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "OpenSea"
+        },
+        {
+          "type": "text",
+          "text": " and similar ones. Not because they are \"bad,\" but because they don't represent creator freedom, which we believe is more important than ever for creators. Let's go:"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/c543df05d078fb583022ea401dc77e798b2c47f062ba97f8a210f9acff780c39.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAASCAIAAAC1qksFAAAACXBIWXMAABYlAAAWJQFJUiTwAAADL0lEQVR4nJVTXUhTYRh+tEDKEZhWXiWUP7G5xI38LatFieZPtiSzLU3REBqZIlh0lSZ0U0lKeJNdD+qmiOS0LkS7saTIKWnuzKmV6c7c3M5YOz9xdpwel5t1ePh4eP+e932/72BaiU9pILNAHgkDNSaVIDNAZgYgElWQbJqSCetx/HiA7wYI+WHjNhNbhchVYcJUIHMxX4fZCoTpPYykNQ/Wo8K5dYoKllThDN+CSLLWYc2DcR+6AWOcxJ4bftyAN5L7swIDyRg8hBG5QEgVigCg6jLwQQEiVXARqYHes8IuKqK+SrjeSSUsGTCnC5ZaQWD/2cDNTQTs48otbiLiiiT7We1RfEjiuqV26Vb/SUB8ISJCxgqpK035D4FsWHKDF5gRfP4Zwk4sATIZYTMSAasgkBkKSzp+3sJ0Hyx9WLgLizxYXbkBfyeG1lEKMrCelCJKhK1Y+EdmK2ArCQn4B5yIChLMnI4B61wKws6uUKzLLsBBsQ6KoSjGvshQi4xjURImQDDaF4QzBPaFkEjwwc/v9zucLpfbs+L2LC0vO5wuh9PF8jwX8LI8z3KrPPLn5zhOEgee40RwLDs8NPTixfPJr1/HvoyNjo5OTEzQHs/HkRGCIByU3eVc9tK010szjP/b1NTw4KB98ZePdntWXA6KYmnP/NycyWQaHx/nWHat7OoEoqjZbJYrFADid+0EcLWmhmGYtybT0/7+aZKcJm0W64zNZnO53cZnfVpNfkfdxUvVVV0Nuq6aM+8e3jcajQCam5t9Pt9azXUBjuP8HFd/oTzvYHzK3t0AysrKeJ6/19mRlJiQK08ryj+crUgD0GS4sWR+/0Sv6dTrioor6ovLu+oLXz7ufjNAbI+O7mi/yf32rtXcMMGK293a1FiZn3X+pCYWqKw8z/P8tYbGA3HbtGp5p/ZYbWUpZPE6vW54YKBNk9Omr25sam09V9KiUb/q6X395rVsp6yj3eDzetYnYBhmbQSapntvGxpP5dzRaZMSE8pLS3meb2k2nJCrdSVa9aHklJwCxO7RX6l51NMDYIcsJrmgMDopGcDF4jKCIGSyXS3Xm2iaFvumafoPP9pZi45766QAAAAASUVORK5CYII=",
+            "nextheight": 1736,
+            "nextwidth": 3024
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://manifold.xyz/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Manifold Studio"
+        },
+        {
+          "type": "text",
+          "text": " is built around creator-owned contracts and on-chain publishing. Its tools support one-of-one works and editions, with mint pages and developer tools for custom experiences. This suits creators who want their own contract rather than issuing tokens solely within a marketplace. You still need to review the chain, transaction costs, product settings, and any platform terms before launching. Depending on the contract, an NFT launch can cost a lot before you even sell one piece!"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/0f9642c5ddb886e0ea030c0cef012a4211accc82cf908c15a85468d619b6a9c9.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAASCAIAAAC1qksFAAAACXBIWXMAABYlAAAWJQFJUiTwAAAFXElEQVR4nJ2Uf0wTZxjH3y3+p8GJQ5yIokOHCCgogoIaZ9Q5h5mZzMXE6RI3M7csk2XTZdHFbM4FfyRjZhpRERCLKKjU1WHtD6XV2mu7tlDu7F3b4669a++uvfb6A8qVsrQuhGiymL355v3rzfN5vs/zPg/w4ZaI39F8/vS+T3YcqtvXff2SFzdDvTK0T8OSfVZIMS60T+PDLYhZbYUUJGrwOEyISR2kBminSdXTeU8qUcg6ND33ZdfuqKTypxYjR/ZxgxYQ8sJR3gH1SlsaT148+6tR+2fYb8dsGh9hjvIY5TK5HRCB6nFERztNIS9MogaHTcuRfUFqgEQNAmsPeWHU2mszqvohBWo1WXUQJJdjBpXAILEQDsKsI8y6ojzOuV0ByunBrARs9Nj7cJsRs0K4zei0mSjMLDBIyAuHvDDvhSN+VGDtAmuP+DGBRaO8czhCDkdIMc64LYpbh/ee+3B1w3uVF/e8q29rAAHaSJJ3OdIqOdeuU+ktj2DrY4ta+gB6aNYp/9arDZqeJx6na3SUjcd8MYEcGeKiPB7lnWkGOjLEs24XhWMewu4hUCdisRk0AcopsARPO8MsAW7o13WZqjGbcvp0MG8RKFo8vaqi6Kv9H2/fun750gWLFuRs2bRq7aolhQtzP/rgnQ1rV5QV5wMA6r7YLQ77ghSSTIZbz7RKrp5Sq2/dud1p1D92YLZ4PJxMDo8momI8BFq1i65DlQ6kp2LjK7PLwLRZYGV5QXFB3s7azeWlb+XnZe/aUZM5GWzfuv77us/qfzq4Z+fWXTtqpDeanpkQ4yHCBbswc0ygk8mY4l63pO1SR3tzR3uzzQqlAFe0JV2mNWZLS+YsAADIzQMVZYvn5rxe+/47ubOyAAD7P91VVVGyYllBNMykkwqMDHExnhAYRGBRMR5y2c0ahRSx6oYjNIY4THobSeAkgcciwthYElzRFt00rlcavsucnQKsXF44M3NKedn81ZXF66qX5WRn5GRnbFxXcfzotzWb1xYV5P185Ot4zMORfc96IMZDuGPATWCjiUiqHwzFcT5RjAlhPpFIkG53ykEnVNUkryzeDAoKp8wrBHlLwdQcUFo1qXpF6dtrlhUuzC0umLtwfsrglElA1tUUC+FByjYOIFwI4YJHhoIJMWiHidbGhx3Njx4o4ERCFIQwuPpoeaexvOHOG1lpB6nzKshJNTJ13pwzc/6crG01GwAA1ZVL2tsaR0f5EPM01YB0iUaG+JjABANUPBpIJgV5t6l206nd287UH745NjaaSIjgmq5coiu9ol1y4Dfwzelpf7TUtkkOKuUXWxpPyG5d1iq7dOpu5V/XFLJ2s65HKZMYtbIn6ttP1LfT05ACTFSI5ziOGRHD4bCfpimeDwCJrvSqrqRVU1J3FvzQBI63zD5av+XUyS+bz9ef//3YhTO/NJw4Ir3RhJiU/dB9o1bWD92HeqX9kPxFgBjn/QxH076A388ybCjEDw/FwGXNXB1yCEPu5i/In/paVvbMGT9emNGoylDoDtHO/kG7bhB5HEitE2fEj43fE0s0EeD1UAiCURQ5OOhyu4kUQGX9POJHaQeSP+cAmLw3Y9r2Yy2F3dZKNymPBIiIH03vg9TCeU7jkzwR4MHdJj3spWmW8XEcw3EMCND9AosKDCyOuBIJXBTRp3ijDW0Mc2Q6R/t/6nkARbrVSv1DlQGBEZr20DQFUu/SgThygCMHeDci+AbDrOslottfBNAej9VsIwmHy4HRHjfv59KA58TALxf9GSA4LjEeYhkWQ4nUT2JYhmE5LgD4f6v5PxUT3BMV8Do8roEhwTccZcU4z3gc/wD8uvmHTOZvzQAAAABJRU5ErkJggg==",
+            "nextheight": 1734,
+            "nextwidth": 3024
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://unlock-protocol.com/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Unlock Protocol"
+        },
+        {
+          "type": "text",
+          "text": " is a great fit for NFTs used as memberships or subscriptions. Its \"Locks\" are smart contracts that mint \"Keys\" and include features like expiration and access management. The protocol is open source and includes a dashboard and developer tools. That flexibility supports paid access to events, content, or community spaces, but it also means you need a plan to deliver those benefits and maintain the services that verify a membership. The contracts are easy to edit, which is a standout feature I haven't seen in any other tool suite."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/6322c22a8590ae3798d338134c6a78e8f83db6d4cf2a7e988c2b752b36e7011a.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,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",
+            "nextheight": 1738,
+            "nextwidth": 3024
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://highlight.xyz/?ref=bankless.ghost.io",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Highlight"
+        },
+        {
+          "type": "text",
+          "text": " is another active option. Its current creator tools focus on collections and releases, from editions to generative work, and use its CLI and SDK. That can be useful for creators who want more control over a custom collection or workflow, though it is more developer-oriented than a simple storefront it comes with its own unique features worth exploring."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://thirdweb.com/contracts",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Thirdweb"
+        },
+        {
+          "type": "text",
+          "text": " has been around the longest, to the best of my knowledge, and provides deployable NFT contracts and a dashboard, CLI, and SDK. Its NFT Drop contract supports features like allowlists and staged claims, which suit larger or more structured drops. This route gives creative builders more configuration choices, but it requires the creator to make more decisions about contract settings, network, funds, and administration than the others listed previously."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://zora.co/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Zora"
+        },
+        {
+          "type": "text",
+          "text": " offers tools and contract standards for publishing and collecting NFTs, along with a newer social token product that differs from an NFT. Check which Zora product you are using: its current Coins "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://nft-docs.zora.co/zora-network/contracts",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "documentation"
+        },
+        {
+          "type": "text",
+          "text": " describes tradable creator and post tokens, while its legacy NFT documentation covers NFT minting. A coin is not a substitute for an NFT with defined access or rights, so be aware of that."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Remember that the above options are not interchangeable, and \"open\" does not mean that every part is decentralized. A token may live on a public chain, but its mint page, hosting, or membership checks may depend on a company’s infrastructure. Before choosing, run through your checklist!"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A Practical Preparation Checklist"
+        }
+      ]
+    },
+    {
+      "type": "taskList",
+      "content": [
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Start with the purpose of your NFT. Is this a collectible, an edition, a membership, a ticket, a certificate, or a subscription service? Match the token format to your community goals. A 1/1 art drop requires a different approach than an open membership or a soulbound (non-transferable) pass. Decide upfront whether tokens should be tradable, locked, or expiry-based, and ensure your supply and contract settings align with how you want your audience to interact with your work long-term."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Write the rights and terms before you mint. Say what the buyer receives, whether copyright stays with you, what uses are allowed, whether the token can be transferred, and how any promised access works. Put those terms somewhere buyers can read before signing, such as the metadata and the page you sell through."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Choose a chain and wallet with your audience in mind. Confirm that the platform supports the chain you want, that you can safely manage the wallet and recovery phrase, and that you understand how fees are paid. If you can, keep launch funds separate from a wallet you use for everyday activity. If the contract is supposed to be managed by more than one person, consider an institutional multi-signature wallet such as "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://safe.global/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "https://safe.global/"
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The chain itself comes with its own decision array since for most creators, deploying on a Layer 2 network like Base, Arbitrum, or Optimism is the smarter and more cost-efficient choice: it keeps your work on an Ethereum-secure chain while dropping gas fees to fractions of a cent, making minting more accessible to your audience."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "If you need to think cost-efficient but you want to choose a platform that supports pre-minting instead of minting on demand, prioritize platforms that offer lazy minting (or gasless minting). This means the token isn’t permanently recorded on-chain until a buyer purchases it, saving you from paying upfront gas fees and significantly reducing financial risk. It is comparable to on-demand but not exactly the same."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Compare platforms and contracts. Check who deploys and controls the contract, whether you can export or use the contract elsewhere, which settings can be changed later, and how sales proceeds and any creator earnings are handled. "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Prepare the media and metadata. Decide where the original files, preview files, and token metadata will live. If using IPFS, content addressing does not by itself guarantee that someone will keep the data available; arrange pinning or other durable hosting and keep your own backups. "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Set a price and supply you can explain. Estimate network fees and platform charges, and do not base the project on future resale royalties or a particular market price. If the platform offers a test environment, use it. Otherwise, test the collector journey with a small, low-stakes release or a trusted reviewer before announcing a larger drop."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Finally, tell people what to expect. Share the official mint link, contract details when available, price, supply, rights, and any access conditions. Explain which wallet and network are needed, how to spot fake links, and where updates will appear. Give people a way to participate without rushing into a transaction they do not understand."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "I hope this covers everything I've ever asked myself before launching an NFT for my own use or for ALANA's. I tried to be thorough on purpose because, if done wrong, an NFT launch can reflect badly on you as a creator."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "NFTs Have Risks Too"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "NFTs are infrastructure, not a shortcut around the hard parts of creative work or the work needed to build a creator's recognition. This means NFTs don't guarantee an audience, a resale market, a specific price, or income. A smart contract may publish royalty information, but that doesn't mean every marketplace or transfer will enforce creator royalties."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The token may outlive the website or marketplace that first displayed it, but its image or metadata can still rely on external storage. If the hosting arrangement fails, the token can remain visible onchain while the linked content is missing. Long-term access depends on where files and metadata live, who maintains them, and whether backups exist."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "There are also practical risks to consider, such as wallets being compromised, transactions being difficult to reverse, and smart contracts containing errors or behaving differently than a buyer expects"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "These and more are all reasons to design carefully, not reasons every creator should avoid NFTs. If the token solves a real problem for your audience and the terms are plain, a small, well-tested release is a more useful start than a complicated launch built around speculation. Use the above checklist to plan your NFT launch and consider all risk aspects to avoid unforeseen outcomes."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "One Last Thought"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "An NFT is a portable, verifiable entry in a shared digital register. It can connect a creative project to provenance, access, and/or rules that an application can check. It can take something exclusive and expose it to a much wider audience."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "I think NFTs are an amazing invention that creators can and should take full advantage of! The tricky part is figuring out what is the \"right\" route for "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "your"
+        },
+        {
+          "type": "text",
+          "text": " NFT sale, not if you should use the technology. That said, even physical items can benefit from an NFT-based certificate, for example, jewelry pieces."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": " That said, happy creating, and reach out to us on "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Telegram"
+        },
+        {
+          "type": "text",
+          "text": " if you need help or just want to chat to someone who has done this before."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Happy Week, ALANA Adventurers!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://beacons.ai/stellaachenbach",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "graf markup--anchor markup--anchor-readOnly"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Stella"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://img.paragraph.com/cdn-cgi/image/format=auto,width=3840,quality=85/https://storage.googleapis.com/papyrus_images/4e74d6fcb848af42b55cea74d7a9e76f888896cb6db1f65b27cacd8722f37852.png",
+            "alt": "post image",
+            "title": null,
+            "blurdataurl": null,
+            "nextheight": null,
+            "nextwidth": null
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

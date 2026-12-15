@@ -1,0 +1,39 @@
+{
+  "id": "UlMMw7GoX729lpiReAGR",
+  "title": "Trust in a Trustless World",
+  "subtitle": "NewsFlash 04_25",
+  "slug": "trust-in-a-trustless-world",
+  "publishedAt": "1745267884479",
+  "updatedAt": "1745267882993",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/f6c462e7a1ebcdda8f90d9faa36a9862.jpg",
+  "categories": [
+    "blockchain",
+    "web3",
+    "trustlesssystem",
+    "futurism"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/f6c462e7a1ebcdda8f90d9faa36a9862.jpg",
+      "file": "f6c462e7a1ebcdda8f90d9faa36a9862.jpg",
+      "bytes": 727629
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/e4008802d0b10f04621c12ce59b95dff.png",
+      "file": "e4008802d0b10f04621c12ce59b95dff.png",
+      "bytes": 974578
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/97595b280541dc63a22289ce4da1ac2d.png",
+      "file": "97595b280541dc63a22289ce4da1ac2d.png",
+      "bytes": 1722199
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/5ba9ac8849dfb182bd84cb103ba7edf2.png",
+      "file": "5ba9ac8849dfb182bd84cb103ba7edf2.png",
+      "bytes": 391454
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

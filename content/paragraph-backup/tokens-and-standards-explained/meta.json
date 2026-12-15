@@ -1,0 +1,37 @@
+{
+  "id": "QacBfnJu6hSL9v7sk2kj",
+  "title": "Token & Standards Explained",
+  "subtitle": "What are tokens and what to they do in the Ethereum ecosystem",
+  "slug": "tokens-and-standards-explained",
+  "publishedAt": "1778681565844",
+  "updatedAt": "1778679785887",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/a97ef044779d2e6265c28a0bf514277eb74d8ddcacf63661185ee5388999ad32.jpg",
+  "categories": [
+    "token",
+    "crypto",
+    "standards",
+    "erc-20",
+    "erc-721",
+    "erc-1155",
+    "eip",
+    "ethereum",
+    "smart",
+    "contract",
+    "alana",
+    "community"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/a97ef044779d2e6265c28a0bf514277eb74d8ddcacf63661185ee5388999ad32.jpg",
+      "file": "a97ef044779d2e6265c28a0bf514277eb74d8ddcacf63661185ee5388999ad32.jpg",
+      "bytes": 871503
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/4e74d6fcb848af42b55cea74d7a9e76f888896cb6db1f65b27cacd8722f37852.png",
+      "file": "4e74d6fcb848af42b55cea74d7a9e76f888896cb6db1f65b27cacd8722f37852.png",
+      "bytes": 384610
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

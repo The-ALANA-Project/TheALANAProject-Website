@@ -1,0 +1,29 @@
+{
+  "id": "C0hTiduv9UR7TOwi2ca9",
+  "title": "Web3 Wallets - Your Keys, Your House",
+  "subtitle": "by Stella Achenbach",
+  "slug": "web3-wallets-your-keys,-your-house",
+  "publishedAt": "1740425400842",
+  "updatedAt": "1740411276224",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/d4feb3fa8d69cca57c504e98d425c304.jpg",
+  "categories": [
+    "blockchain",
+    "web3",
+    "cryptowallet",
+    "metamask"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/d4feb3fa8d69cca57c504e98d425c304.jpg",
+      "file": "d4feb3fa8d69cca57c504e98d425c304.jpg",
+      "bytes": 521960
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/cf578a04985af48a4d607cc637150c86.png",
+      "file": "cf578a04985af48a4d607cc637150c86.png",
+      "bytes": 391454
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

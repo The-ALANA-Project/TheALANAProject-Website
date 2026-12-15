@@ -1,0 +1,1504 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Imagine you and a group of creators, like designers, filmmakers, and musicians, decide to fund something together. No boss, no bank, no middleman taking a cut "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "italic"
+            }
+          ],
+          "text": "(nice, right?)"
+        },
+        {
+          "type": "text",
+          "text": ". You pool your money into a shared digital safe that only opens when most of you agree. Everyone sees every transaction. Votes happen on your phone. Decisions stick because they’re written into code, not buried in traditional legal contracts."
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ],
+              "text": "That’s how a DAO works at its most fundamental level, also known as a Decentralized Autonomous Organization."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Not a company with a CEO, more like a system where a community pre-defines the rules, and the rules execute themselves. Sounds good on paper. But before we go further, here is a more important question:"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Why Does This Even Exist?"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Because the current system is broken for creators (and many more). Most of us feel it, even if we don't always name it."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "You post your work on Instagram, and an algorithm decides who sees it. You sell on Etsy, and the platform takes its cut before you've even covered your materials. You apply for a grant, and a closed committee you'll never meet decides your work isn't the right fit this cycle. You try to receive a payment from abroad, and a bank holds it for days, takes a fee, or blocks it entirely because your country is on some list."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The tools we use to create, share, and sell are mostly built by companies whose interests don't align with ours. They need engagement. They need data. They need growth. What we need is to make a living from our work and be seen on our own terms. Those are not the same thing."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This isn't just about money, either. Think about how decisions get made. Who decides which films get funded? Which artists get residencies? Which projects deserve support? Usually, a small group of people in a room somewhere, with their own biases, their own networks, their own blind spots. That's not evil. It's just limited."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "DAOs can be an answer to some of this. Not as a perfect solution (nothing is), but as a different structure. One where funding decisions happen in the open. Where rules are written in code instead of bureaucracy. Where you don't need to know the right people, you just need to show up with something worth supporting."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "At its core, a DAO is"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "digital cooperativism for the internet age"
+        },
+        {
+          "type": "text",
+          "text": ". It shifts ownership back to participants. You can crowdfund work, split royalties automatically, and decide collectively where resources go. Shared ownership, transparent systems, and aligned incentives. Simple as that!"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "OK, But How Does This Actually Work? "
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ],
+              "text": "Here's the thing most DAO explainers skip:"
+            },
+            {
+              "type": "text",
+              "text": " DAOs are not all the same. Some fund builders. Some fund art. Some fund public goods, and some are not about funding at all. The model changes, but the principle stays: "
+            },
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ],
+              "text": "decisions are made collectively, money and rules moves transparently, and nobody needs permission to participate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Let me walk you through a few that are actually working right now, and I have found worth showcasing:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "DAOs That Fund Builders and Public Goods"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://rootstockcollective.xyz/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "RootstockCollective"
+        },
+        {
+          "type": "text",
+          "text": " runs on Bitcoin’s layer-2 "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "italic"
+            }
+          ],
+          "text": "(Stella explained all about blockchain layers "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/blockchain-layers-explained",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "italic"
+            }
+          ],
+          "text": "here "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "italic"
+            }
+          ],
+          "text": "if you need a refresher, and Lutra on staking "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/defi-staking-and-liquid-staking-explained",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "italic"
+            }
+          ],
+          "text": "here"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "italic"
+            }
+          ],
+          "text": ")"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In the Rootstock Collective, builders propose projects, community members stake tokens to back them, and the flow to both builders and their supporters is rewarded. It launched in September 2024 and has already distributed thousands of Bitcoin (the first cryptocurrency) and RIF (Rootstock Infrastructure Framework) tokens. Everything happens onchain, meaning it's all visible, like a public account book anyone can read."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": "100%"
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/0b7c0b8635c1b5895f08ba7b7c66db60cbc2ec2f9c4a51b47e1ed4e302067ef6.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAIAAACMdijuAAAACXBIWXMAAAsTAAALEwEAmpwYAAADx0lEQVR4nHWTbUwTBxjH6V0LBdq7lr7c9Urfrr0WsLJMYnTTqWi2OZst25xhy2Q4wjDzAwkxM0vm2EaUmm1+ALshCIOAs2ZZJgw2V2qkdKWU1ivlbGlL7eFapEoFCnZMvuiCfFg2u+SXPN+e//+XJ08WWgCjBTDChzBEVLa5RMzjInwY4cMKDFFKUTGPK4A5AogjhDhCmCOEuEJuvhDmiHncpxHCHEws0KlxXIYhfGhjc9bGWEfAK9GqdWoVJhagAp4UFROKQo0cI+QYoZYRGrlWgWnwQg2hIuSYUoo+afA0KC7D5BLxfwMQPiQV8bcU60p0GlwmEUC5Hxw5PPhL3yVzb5fZbGo423a8qaXLfN7Y0VP7eVfvj47fhzzO4XHHNdfotXHHPzjtQ5PesdONJ/OzwfWi/zIogIs0eGmRTiLi57GA+vq631ykecDabLr80843rxw8YTL+YNlrsDx36Oer1HySXrg7s7xw58HS3AbpVOLB0lzq/uzjR3/2dLaywawMAbhMQqjkGCLiZAPHjh7tuWRp+rq3+8Bbts2A5cVKy+5XvARwfa9h0EqR3jHrr32eMRs5bp8kHX9E/dHwJB2hZm+H1lYXO1qbc0Egs0ExoUYLYE4O88OaKmNLm/FQzVU9x7YTGC1DfVtB/zbQtedV62W/1zvmcQ6Hp7zhwDqRoC8apqLT1K3QRDo1912bKbOBUooWExpVoQTKAaurjxyv/8yklQ0UM+zPQ56twOQucGoPGN6mj9bZQt7AJOmITt9cJ0xFQhMxOpCYjczeDq2u3O1sO8fOaKDT4GWlm7S4EmKzqivf+fil/V8ysvqfYYyWAS49MPECGHmNee911kpNdcg5RZIj0WkqQHmi01R8JhijAzE6SEf8i8l4e2tzLpORyQBDMEQkhDkwO6ey6u2v3tB0o4wrpQz7s4BDD/h3gfEq1tIn7OXTW2i3lyQdXrcjPhNMJuhkgp6fiyYT9Fw8/Fc6+T8GAp4WV+p1hBZXCfKzDYaKU2fq+qr4/QTj+nbAvgOIHGDOf6RYPLdjubs8StlcN9wecoyi3AGfK0h56Ft+OkJFghML87GO8y2ZDAQ8jVKxqYjQ6wgoP+99w74vjE097+mtKoZvN3hzH5ioZD1sLn94sWpt6OSaq3P1wuHV9oqVkH1x6V7qfiydSqRTieWFO48frXZ3fpv5yBvvjvAhKJf97kHDicaz3xx7ub+i2FK73VqrdzWU+y7Uk12fUt83+gbbJ3qbvL2NvpGBG55R0jXieYLbORzyk2dONeSxmBsBfwMtI7+GQSrsdwAAAABJRU5ErkJggg==",
+            "nextheight": 696,
+            "nextwidth": 1812
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://blog.octant.build/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Octant"
+        },
+        {
+          "type": "text",
+          "text": " takes a different approach. It's built on Ethereum and asks its users to stake yield ("
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "italic"
+            }
+          ],
+          "text": "the interest generated when you lock up tokens)"
+        },
+        {
+          "type": "text",
+          "text": " to fund community-chosen projects. Instead of spending from a shrinking treasury, Octant generates ongoing funding from locked capital. The community then decides where that yield goes. They've run 11 funding rounds so far, distributing over 2,800 ETH (worth millions) to projects, and just launched a new version of their platform in early 2026 that makes the whole process more flexible."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/da076d4a427dd882215c3276cf1aadd6e852f3dfdc2e5134374fc4b73b712487.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAACJElEQVR4nK2Tz2vTUBzAY+0loS+8PPL23st7MRltaULtBq6wZG22wxjTuaHrYSBYJpG07DjGhB3FwqawnRXZ2D8giHgQdtjBk/4H3npSBgoWe/A2MWFhFBVc97m8b94L+Xx/5EmM0Xp9ynUd0zQBAOo5wBmqquZyOUmSAACyLAMAFEVJT9N3hBCWZRFCzoIRzrmkaRrnHGMdIU1VVXgOQgillDGmKIppmmH4oF6vra1Fb16/2t19xhjDGDPGKKUYYwAAioEQapqWBlKSXZIFhJDGEEIYY4ZhJPH0dLC9/aTf/xpF4dbWo8PDlx8/vG+3I4QQi6GUDlSTrACA34I/AiFkjOq6jjFuNu/t7HQ2N9Z935uqeZsb6wsLN4OgZhhM1/U4BzLQ3pS/CjRNI4Tk8/lqter7Xu/7yZfP3f6Pb6enP3u9k273k+dNCiE450mVFxSMjtqFQsH3vU7n8d7e04ODF0dHb4+P3+3vP2807lqWlbbxvwXJPPS4RbIsS5KUyVyVpCuZTCabzSaPCKHkR7hgBcnAIYSLi7daUTgzE6w274fhahSFrVbYbj90nBJCaCgBIQQhNDFxY2nptu9PBkF9bm52fn52ZaWxvHynWCzGQx5OgDG2bdt1nbGx65VKeXy84jglxymVy64QHGM8rIAQwjm3rGumKYrFgus6tm1bMYxRjEcuQYBjDIMJIWzbFkIktzc5vQRB+qHkejPGBvb/IfgF/JiX9Fo/ITMAAAAASUVORK5CYII=",
+            "nextheight": 744,
+            "nextwidth": 1818
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://atlas.optimism.io/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Optimism Collective"
+        },
+        {
+          "type": "text",
+          "text": " pushes this model even further through so-called RetroPGF or retroactive public goods funding. Instead of speculating on what might work, it rewards what has already created value. You build something useful, the community recognizes it, and you get funded after the fact. They've distributed over $100 million to date across seven rounds. Large-scale, structured, and openly governed."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/b020050da0c389198f796cf7e8a4554c20bd07267412521b0de54211cbc21864.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAOCAIAAADBvonlAAAACXBIWXMAAAsTAAALEwEAmpwYAAACNElEQVR4nJ1UwW7TQBDdDyAf0Eg5RqJ/AQfoZ/AFnClSg4QQvaFGIqD40ETEh/gQH2KkGBSD4rReVfGhFvJebLJrES/CK2qLJkJpDxQpA8ZxiiWw5rA7u/PevJlZI87D1Bij9fpBrbbHGM36OQ9te+I4p7Y9AcMYgycbu1jMVbWHVt/V1Q8AQTmgJImTJM45OQ+FiISI0nUWtxghT8AYvTZGrAgAerUQWU8BQp5g0zzPM80RGMYWxpZtTwxjiLFlmiPbnhSHFxEwRpMkHgwGUNZyeatUKu3s3N3evokQKpVulMtblUqFEHdTxz8o4CsRhmG0221JarZah5LUlKSmLHdse+J53v8r2Bwk/LtEGFswQgW5rxFQxnLF2dyK9T7/DTEMZ9cQLJfzrPd8fp6bIp7ZXl4uC7P+vEYgxJcPLrl3/1EQBEBOp/Txwye+76fpK0o31eT7/u1bdxzHSUVAG9ILU88JgukfgsW35PXb9wihIAiEiM7ir+N3Y4RQ+GkmRJQkMSFutVpljAoRxfGZ45wihPqadnHxHXBVtZcpGh++eTabfRRC/CIgxGWMvnzxXNd1jC3ICGPr2DqCYfc8T5Y78A4IcTkPFaW7avUJ9BlOMbZARKv9Stf1o7EJl5Gm9Rmj6fBZ1jFsVbWnaX3DGDJGZbnTaDRarUOMMefh/v7T3d0HtdqeLHeAQJKa9fqBaY6EiBSlC1AQi4B2SqfwxLMFTWcGjtJ/ABAT4qaXs6fZNefhT30QToyEq4XpAAAAAElFTkSuQmCC",
+            "nextheight": 784,
+            "nextwidth": 1767
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Alongside them, ecosystems like "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.arbitrumhub.io/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Arbitrum DAO"
+        },
+        {
+          "type": "text",
+          "text": " show how DAOs can manage significant treasuries, funding tools, infrastructure, and entire ecosystems through community proposals."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/3ee35f8b7b37ffbfdd89e0cbcadf4a1e127fb04423a61cc3d9651bdab6363c41.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAADpElEQVR4nH2Ta0xaZxiA+bc/y7JkS9O0f0yXNVkTszW7ZYsmvWRZQrY41xJ3IStFGwXlMg0coHih1FYoas1gFlnByPAcLYc7x8LxMORWOE5dWmo0a7dVi0ArR2Kq22jkLHo2airZm+fHd3m/98mbLy+NJMmtYpEkSXwuKevuTy0vLWcek/9FJp2eTyZXVlKZdPpuMrm4sJC8c/uX2Zl793598OCP3+7fX1xYKCUXCoU/NzeXlpYSiQRVkyRJWumaWMsbRmETCJttXtiLutHQzWB03DkBe1GnP2iB3TZk0gK7hyF4GIJhL2pHMBsyaUMmfcE4hRsNOf1ByIFMxfBS2WeCzCOijne+pklc2ySiswR0lqD6NLu2SczgyY7VnaOzBDVNoqpTZ6tPs+ksAaNFun3VImXwZLXbT8R0luA4o/543bmPmFyF9noZQSq7ymrrZLV1MgVypkBexwU48p7mLs1XfBkbUDYAFz/5pvmzeiEbUPK6eimauzScdhVH3tMAXGQKzrMBJUfewwaU/UawfAd8hYaC297T2j3Q2j3wBVfEbJE0AMqv+dIzwna+QiPvMwBqHaAepJBeuSZWaalksUonVukEyj6d2Vpe0HpBw++4zO+4zJUqG0SdXKnyjFB6ql7IEsoaJRckat2layN7UWiv70bepzeOu8sIckRea4YNVmQQdGnN8Hdm+KppTD1k7jeC6iGzHnLrIXevAbxqGnuOfiO4G5V+BPJgewXFrWLxzaoTNCpefPWFVw78u35pH7U+WnXSPhk1jLkohm0TxnH3sG1i0GLvM/w4YAJ3gDQGM4wEynSw8dffjULgjcq3Kl47/P6HVfsrDh98vfLlAxWHjrxd+V71oSNHT3zK4LTJ2XwRs1HIk3Q1tkqpbc2XZ3sNI9+bb+gtsGHUrrfASCDyvGCrWHz6tPDxt5do+9+lHfyAtu8d1Q+Q04NgERwJTXsDt/yRn11YDHT4IA8GeTCrNwB5MNDhG7JYhyxW07gb8mAOf8jhD415sKnEXGn0nnVQKBSumOBjLYpqTsfnkt4bN4OBKO6fivvC+F7QCO4NxEbtXsg5Yff95EJDvvD2iTcQc6HR+NzdMoInG5uBKB6KxKZnZu/ML2KR7Sq+cByN4IFbM8H47G7QSALaGXJfOI5Fp3dOcDSSCE7P+cI4fnu+jICatd8frqSyq+nVXI7I/w8PM9nlVDpH5Im19cwjIkfkszkimyOItfXsY2L9yUbpD/4BQEBbAqwb6kAAAAAASUVORK5CYII=",
+            "nextheight": 741,
+            "nextwidth": 1827
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "DAOs That Fund Creators Directly"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This is where it gets interesting for people like us."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://nouns.world/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Nouns DAO"
+        },
+        {
+          "type": "text",
+          "text": " is one of the most creative examples out there. Every day, a new pixel art character (a \"Noun\") is auctioned, and 100% of the proceeds are donated to a community treasury. Noun holders then vote on proposals to fund projects. And the projects they've funded are wild: fashion collections, animated films, a Super Bowl commercial with Bud Light, 3D-printed wearable art, schools, and even the discovery of a new species of frog. All the artwork is open source (CC0), meaning anyone can use it, remix it, or build on it. No permission needed. You don't have to own a Noun to propose an idea. You just need someone in the community to sponsor your proposal (a few nouns will be delegated to your account). "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "italic"
+            }
+          ],
+          "text": "I just found out about this one, so I want to try it. Want to join me and share the process together? What are you waiting for?"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/6ac56c699741778058e9085a2f9a887527e223ecfcf9642c189dfb40da043e9c.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAIAAACMdijuAAAACXBIWXMAAAsTAAALEwEAmpwYAAACWElEQVR4nJVTTWsUQRDtqxfv/hLPQkIuORjQn+BFWDEBv0BF0RBBEBVvHiQm4EEksBq/1sRNdjYzzGR7u3urZ2Znuud7dpOYaFwiRoOJzI6HkKwkaR5FQRf1+nW9QpHZ2I3E4lLT2NS0X8c+UAcbIWd7anK4pObWFwXBDjYii8eO7WA93FeG9hMIVSUvi34dS0ZsQ/eB7C6ITYh5lgiCfSCS1CxDS1w7FU3b0COTHUCQwYJEOJEJEdCEw5Ijs45A81sfqNdVxtQq19WQ09iEyGQhZ93kIAU5sm8BGgiX27Q8/9xq1gMpPYZXpFt8MXFjZHhqYvzOlctXLxSIMrci3ZBnBD1b9SaIOPM9t1OakQ+u3TyLgseXOu9KvnRi3nCw8bk4xZR5l9SMmVKtPNPQqj7Q1DIPTQA08ET7/r3X6PgThB4i9AihD+hYOnY3Ek5sAtW1RLjry0vM0LGqcGy0pKBqtaeIHgRBg7Tb6ftT/SdRdk504zmE1vr6vMBbdsVmZ+P7t68/Op2drd8Ztv98SZPZt298yOdxCIIwjZuDg6MIDSBU6MYxhFr9A0maQPmTOl2sVcoeIz5QyYhkBFfKkpFDDxlo7MvW6G06dKY1XBAj51sXC3B6KLh1PfWkRRe0ykdcmXOwIdk/BzNVcQg+gosyHRbQn9vPFu2n87VJCM3V9cgyY84cZlMNg6ZQVWloVUFwyJlt6ILgo7ioq4O3116pZHKBjCsY/CQGEmZbxlILEovntskH2/PtBxGYDdZaxRtb+uaO9mvHTNpxd9dCDrnr/2f8PXb/C9KUlyalYuj2AAAAAElFTkSuQmCC",
+            "nextheight": 676,
+            "nextwidth": 1824
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://gitcoin.co/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Gitcoin"
+        },
+        {
+          "type": "text",
+          "text": " remains one of the most established funding mechanisms in Web3. Their model uses quadratic funding, a system in which small donations from many people are amplified by a matching pool. So, for example, if 50 people each give $5 to your project, the matching formula gives you significantly more than if one person gave $250. The number of supporters matters more than the amount. They've distributed over $60 million since launch. Their original platform (Grants Stack) was retired in 2025, but the grants program continues through new tools and partners."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/5cc2fef4eafb1b621fb050ee57993ab653bc75ffcd95cc959e0d250b3a9cb4bc.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAADCklEQVR4nE1TW2sTQRidtFLRmph1dy7fzG42bTbZprkUqeAFLEnJbtpYRItVFGtDvUOQikisSOvvEHwXUV9EKhT7IgUR66MKRRFpf0dlZpJNYdgddmfOOd/5zoeq1bPt9qOgVrHMOAfMqElwkuAkB5zLZjKZ1Fh5JJ/P5vNZz0sVCn4h7+eymbHyKKUmAAaw9NNMHvG8VKno+96w67mimLPLfspLocyw4/te2hXETKijkkOvlAOOw9IuF0BcG2xBXcH0R9flABYjSUqNiEMIagsqgABgwkzGieMA4oAtM46VZEoNSg0mpVkAFqUGtxm3GaEGs6naA+PyPqOm44CsmCQlkxKkS1fXeyoRVS+NqI92v0hRBjMQQklmmILErXgs0Y8FHhiMDfQhhFAshjBORAT6lhCEUZMD5oAxTiBGTSGkqN45IqsZPNR36+bCxvraxvra2zevtn/+2N35++7N661vX3Z3/n3f+vp7+9fHD++np4J4/KAtKFcIBMuCdC9BeYMiaF1g1GGME6Wiv7h4Y2Vludmcv327+aB17+FSq9mcf7bcXmrdf9J+3GrdOzFexjjBVRsYNS0zrl3SBAQnZQX7fO95h3FirDx6rhFMnD1VD6tBrRKGlUYjmJ4KGo2gHlbDcDKoVbpY8m43Vxi6mIxIAo0uLdNPJcfCOFkq+gvXr87NzV65Mjt36cL1a5dnL54PapXp+mQwOVEPq/WwOn68qJVGIHp1OoyQTJH2Z3+jtGmuy0tFmfpcNjPiZwp5fyjFu+V2ILT7eh/9ogoQAC8ttToEQGVnCD6qf2gOx2GjI9lcNuP7XqEwkh6ybQdSarmC2Sr1npe2BY3SEWkFwLagm5ufZQ+i/Ah9tJvXjkBO6OEDDCGGEPTHtAMCSAdXge4HUUbJPQdre/uPJNAJY9RQRcjh3GeXRY24F56eefF85sXqmZW7zKZy6NKccwJd3Cgg0VTr9LfbTyVBxNz1rjc4hB6z+tHJ5Tsv93Ze7u2s7n4S/rBTyonRLOtAy/lXsnqTTNUCwP196D90W7Zy/LyplAAAAABJRU5ErkJggg==",
+            "nextheight": 750,
+            "nextwidth": 1863
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://artizen.fund/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Artizen"
+        },
+        {
+          "type": "text",
+          "text": " (which we've covered in a "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/web3-grants-explained",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "previous article"
+        },
+        {
+          "type": "text",
+          "text": ") brings together creators, supporters, and sponsors in seasonal funding rounds. Projects (like "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://alanamagazine.xyz/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "ALANAmagazine"
+        },
+        {
+          "type": "text",
+          "text": ") compete in public, individuals signal what matters through votes and contributions, and sponsors provide the matching capital. It's less a marketplace and more an evolving structure for participation. In a way, you could say it is version 2.0 of crowdfunding."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/0fc449dd45a5a8bd1449ec211859f2b39c228f4bef4991d3f089805b92b848fa.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAJCAIAAADcu7ldAAAACXBIWXMAAAsTAAALEwEAmpwYAAABXUlEQVR4nKWSv0sCYRjHD4mmNqHllhS5oKD/oU3KlqCtub2iOdrKoa2ira2tmkQSVNK4lJRTMC+7ejHz8NerPefzHtWrGXlLBXZkHx6e6Xn4fp8fAuccANLpNCGkN4BuP7de8ej02L+9U3ws9uwo67osy5xzgTGz2WwSQnRdZ8z8Gm3ENrJ+RsbMOrSulFToPGRV4hd+NDL2UqvVNE1jzBRsvXTfPwfgnPeGYqAAxef4vZItF+SHbOBGVp5uQ2oifJfKa4V4/DIciSiZTCKZvE6lLmIxSukfBCzL+SqZO1xfPdndPNuf9a8s7W3MbC3PH6x5FxeEkVHB4RhzOt2S5JYk0eUKBIODpvxtRZzzN867nY4BRqPeMMAwwCCElEolQoiqqgAw/IosO4lkUvgOIhJCotFoLpejlCLikAIWlWplcnpKdLkmPJ5xUfT6fIgIAJRSAEBE2+Pbf9E/+QDySwgm1Bk/RgAAAABJRU5ErkJggg==",
+            "nextheight": 510,
+            "nextwidth": 1859
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "And Most Importantly: Learning DAOs"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://learnweb3.io/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "LearnWeb3"
+        },
+        {
+          "type": "text",
+          "text": " is a free education platform that helps over 110,000 developers learn blockchain skills through structured courses and hands-on projects. If the technical side of Web3 feels intimidating, this is a solid place to start building confidence. "
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "And if you are already subscribed to this blog, you know that The ALANA Project is all about learning, too. The important thing is that we are all about learning on your own time and at your own pace because we know it is different for creators."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "If you've read this far and you're thinking \"OK, but what do I actually do?\", here's what I'd suggest:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Pick one DAO."
+        },
+        {
+          "type": "text",
+          "text": " Just one. Go to their Discord or governance forum (some have one on Telegram). Read a few proposals. Watch how people discuss ideas, how votes happen, how money moves. You don't have to invest anything. You don't have to propose anything. Just observe. Here are three good starting points depending on what you care about:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "If you're a creative looking for funding, consider "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://nouns.world/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Nouns DAO"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://artizen.fund/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Artizen"
+        },
+        {
+          "type": "text",
+          "text": ". If you want to support projects you believe in, try "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://gitcoin.co/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Gitcoin"
+        },
+        {
+          "type": "text",
+          "text": " or "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://blog.octant.build/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Octant"
+        },
+        {
+          "type": "text",
+          "text": ". If you want to learn the technical side, start with "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://learnweb3.io/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "LearnWeb3."
+        },
+        {
+          "type": "text",
+          "text": " If you are a creator who wants to build and learn, join us!"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "DAOs do not know limits; they are a new form of decentralized, digital-first organizations that can technically do anything we design them to do, far more than the examples I decided to showcase today. So really, the question is how far our imagination can reach, cause the underlying system, with its self-executing rules, is strong and fair."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "These organizations don't ask for credentials. They respond to participation. Vote on something small. See how decisions happen in public, and how value moves without anyone's permission. That's the whole point of DAOs. And this is how I am doing it."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "And remember, you need a hand, the ALANA team and community are always here to help. Just reach out on "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "our public Telegram"
+        },
+        {
+          "type": "text",
+          "text": " (yes, we finally moved out of Discord). "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "I hope you liked the article and found it useful for your journey. I try to be more available to explain, in a simple way, whatever I am learning myself."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Happy Week, ALANA Adventurers!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.linkedin.com/in/sogandnobahar/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "efd98e7a cc648232 _7791a834 d703f06f _7feb745a dbc6b626 _223e795c bfc67ee9 _12ea19da _364ee518 c1423e3e _23fd8694"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Sogand Nobahar"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/6b2b8805cb8c971a2575bfa5327fcc4c246eebf8516258a1579aafdfe4a106ee.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAADw0lEQVR4nGWUv08iaRjHX6MEEUWDGk20w2hsCIk2FGpsLCysTIyFNk7UP0ELQ0OjPYk2ezF7iXsJiZfV5ZQLG/fWI/5IVjmQYX6AM7wMDAMzwDADevx4LzDcxux+qrd6Pnm/3ycPqFarlUrl3yYIoUAg4HK57u/vEUK1Wg01qVar+XxeVdVisVh4Qz6fz+VyoijKslz8CUmS8vk80Ea/vr4ihI6Pj81mc19fn8Vicbvd2mjU5LcPH0LBoNvt/v309Nf37//0en95987n811eXPj9fkVRfpiuKEomk+F5viF4eXlBCNE0PTo6OjU1dXR0tLy8bLVacRzXplcqlcfHx88+39XV1f3d3Wef7+HbN+/lZQTHSYIQBKFUKv38g1wupygKqFQq5XIZIeT1eo1G4+HhYSgU2tnZGR8fdzgcJElqgkKhIMtyuVyWJCmVSmWz2VQqJQiCFpr8Pz8IisViS1Cr1YLB4MjIiNPpPD8/n5+ft9lsDofj9PRU+8RfX7784fFcXFycffz49/X17e3t+dmZ59Mnj8cjimKpVFIURW3yViDLckNQqVTq9TpCaHt72+VyOZ3O7u5uDMP29/dvbm60JiCEsViMIAgIIcMwNEVBCOPxeCwW4zhOi5vn+WQyWSgUlCbZJgAhlMlknE7n2tra0NDQ9PT0wcHB5OSk1Wrd2tqSJEkTcBz3/PwMIdQighCm02me5zmOYxiG47hEIpGADcRsVpblhiCTaQkCgYBOpwMAmEym4eHhlZWVjY0NAMDg4ODd3Z0mIAjin0CAYZincJimaYIgwuFwKBSKxWKRSCQajVJNaJoOhULZbFZRlFbJ9XpdVdXZ2Vm9Xt/f3z8xMWE2mzc3Ny0WCwAAwzBNEGdZIhJhWTYajTIMAyEkSZJhmHg8TtN0PB6nKIphGOb5mSJJCKEmaHSgbfru7i4AoLe312AwtLe3GwyGrq6usbGx9fV1v9+PEIrFYjiOUySpNUEQBEVROI6zLEsQRATHaYqKRqM0RWn1qKra2iKtXr/fPzAwYDQaTSbTzMzM4uJiZ2en3W5fWlpaWFjI5XKJRCIUDIaCQYqinp6ewuEwSZIRHKcoKhgMEgRBUxRJEIFAgKbp7xG1BFpKGIYBAMxm8+rq6t7e3tzcXEdHBwCgp6fn5OREFEWWZXmeFwSB4zgIYTKZTPE8hDDRfPM8n0qlWJYVRVFVVVmWW4Lv1+bh4cFms+l0ura2NgCAXq83Go12ux3DsK9fryVJamyIKP58Fd4iy7IgCOl0OpPJSJJULBb/A0qjs/Ikstu0AAAAAElFTkSuQmCC",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "My Recommended Reading for You"
+        }
+      ]
+    },
+    {
+      "type": "paragraphEmbed",
+      "attrs": {
+        "src": null,
+        "data": "{\"post\":{\"id\":\"0Y12mHsLPbYdg9RbCWDN\",\"slug\":\"the-power-of-stability\",\"title\":\"The Power of Stability\",\"cover_img\":{\"img\":{\"src\":\"https://storage.googleapis.com/papyrus_images/3c5cac859ba852b3ccdb68987d0120d0.jpg\",\"width\":3828,\"height\":1913},\"isHero\":true,\"base64\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAIAAAD4YuoOAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFi0lEQVR4nE2UbUxTZxTHn8xAGGFqIUAQAoS0E1gkRQY2XW0Kdtabkr5Ac1NqcTc3t129kabr6KV0tLSldpXdWsArbw20pEAptSMIVkABx0qcsKBj6owSo7glmji3mWUfthkWdxez5Plw8nw4v3PO/38O2AuqGICTCQ7nJokKUsSs3TJ2tkrAwlERiUspIzzktyWivtsUsdRrXuk1r1DEks+44MCievkALqU0kE/Jcx47YOQWYsUMRV4ylAmq0wE/HXD3gIp3QBnIANx0cDgLVOclQwUpYmaa5GCOWsDCVXwXLqX08v7R02uXBrbcJ6e9hjmfccFrmHNgUX9b4vnGTof2glrghrl2iN38QSFWlqksTBXn7Pow6zWD9zZ4Nw2UgPT/AEdyk0Q0oyxTyWfq3gCsyITXMO/Aoi7tlAefcZ+ctiITp3VT6xdeOrDoiWoPzLXTHbCzVcw0yb5dRzOBIB3w0gF3L6gC/0aHs98S5iaJcpNERani0gxYwMLVArda4DYph6d67kXJ79vRiAOLOrGYA4taGkepliWXdkov79dAvrpDbcISPScfLWYoClPFuUmiLHDkDQP8v/y8ZKgotZYGKDg2mGsfsl23IWGd+BxFLFmRsAObtDSGTMrAiHO9Sd6ngXyoiJRUmIUl+qo8pJih2L+njrVbVpBCY6ozgQBkgSMFKeKCFDGdnQbwirS15QQi7GyS99WWE5IKc5O8rx2NWBvHDPV+n3FudeKXj2rOaCCfWuCWVJiPHTDW7D/FK9LymTpekbYqDzmYoy7NgAtSxCAvGcpNEjHTJMw0SUGKuCi1tpih4BVpJRVmmGv34DM+4wIq6tSJeyyNo5bGUb28b/zzjXDnphbqapL3IcIvTlR7VHwX3bGCY6NhfKauKg8pzYBBMUNBt1aaAZdmwGXZDZx8VFiil1W21h1qs2OThnq/kufEpVQ7GnFiMaIhGHDeQEVkzf5TWqjLCA8RDUGduAcVkbQeCo5NwbHRQ2Nnq4CK30F/1ZYTMNeu5Dnp0iyNo6Q+fqZpFhF2qgVuilimiOXu5qsefCbm+8F9cpq2mRUJ25CwER7SQD46iYCFFzMUrN3SvGSomKEAvCKtgIXXlhN1h9ogdvPR9wwQu1lSYdZAXrpAlzb2sbjHioQN9X69vF8n7uluvtLdfNWsDmkgX205IatslVW2cvJRAQvn5KOlGTA7W3UwR83OVpVlKoGsslXBsar4LnpfIHazWuBW8V2yylaYZw951tqQcVnlZ4Z6v0kZoD3qNcyZlAFcSsFcuxbq0ol7aA0M9X5E+FotoiFIOxgVkcCBRdvRSDsaIfVxUh+n417zypDtxuXB7Tvzr1pUI8ISPUUshz2bUfJO2LM53X1/wJKQVbaiIjLk2gg61v1tCYpY9hkXPPgMqY9bkbD5eMjSOKqFugBFLNHPa5jzGub81tUoeTfe/2gl9GI99ocFCYrKPlFwrBfPby0Fnl0L/nx94mXXp1fe33ciC1QLWPhq+NfY2XtR8m7ItRGwrw22JQYsCZ9xoR2NmJSBFtUIcOumSP3lYfs3457vJsk7s70Pp7vvr4Re3Jz683FiJ9hxY6RjrUUVOEcs/rW1s/31zs7Lnb7Wr5hpEnpvwp7N6xO/xfu34/3bM+ceXup/NNX1YMT5Le0Ir2EO4FKqSd7nwKIDlsRFamvMfWvMfXN+8Mna5O/P1nco01I9x8otxNqQcb8tcXv271ePdxaHnzqwKC0bLqX81tV5/08z5x8uDj+9FnweO3uvu/lqD7FITwXAXJu0yqSusaPHPKYGv0MTGbAk/NbVMfetaerBYuCpB5+1ImEN5CMagvODP84PPpmmHjg1X7ajEVREKjg2Fd9lPh6iby2pj3vwGScWI/Vxr2HOpZ36B0OzhqVNYbYEAAAAAElFTkSuQmCC\"},\"publishedAt\":1750698989543,\"post_preview\":\"\\\"Sustainable development is impossible without peace and stability.\\\"Ban Ki-moon (Former UN Secretary-General)Last week, Lutra—one of our most insightful DAO members and our top in-house writer—shared an excellent article on stablecoins (linked below). He explored how stablecoins function, why they matter, and what gives them true significance in our ecosystem. Meanwhile, as global and societal stability feels increasingly uncertain, it’s more important than ever to focus on what we can shape:...\"},\"blog\":{\"name\":\"ALANA's ⚡NewsFlash⚡\",\"lowercase_url\":\"@the-alana-project\",\"logo_url\":\"https://storage.googleapis.com/papyrus_images/00e93324db397232b59d6fad530d1a09.jpg\"},\"hasCoins\":false,\"supporters\":[],\"supporterCount\":0}"
+      }
+    },
+    {
+      "type": "paragraphEmbed",
+      "attrs": {
+        "src": null,
+        "data": "{\"post\":{\"id\":\"8JArazF7YvBB7J6Db0YL\",\"slug\":\"web3-grants-explained\",\"title\":\"Web3 Grants Explained\",\"cover_img\":{\"img\":{\"src\":\"https://storage.googleapis.com/papyrus_images/3d8617198df8b78f89b7ba4611e7f397.jpg\",\"width\":3828,\"height\":1913},\"isHero\":true,\"base64\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAIAAAD4YuoOAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFdklEQVR4nE2Tf0wTZxjHL3OJf5k5NXNLzMxmnHGbMUuGP8Zkits0mjDZZOrEoG46NHZxEgeIwgAZQWSjDhEsera1XNcKRQqEAnfXXnvcyU+9FSqlWLBw3g967Vmv9oea5agxe/Lmzft83zfP532e532B6pxO/B8Oh9gecIbQc64e0Tcc4cefzTijfs+zcfuTodt+Qs/5hiOC94Xf84x3xzlXnB2VB6yePHcQ2r7219eBVRuWH8YNHKHnUA2DahgYpEkzEwgIwN6UkmvFBAzSlusPCQP3ryXovRP2DT3l3XHfcGSkK0h1BO62C85ucYaK8uPP2NE4744L3hdUV7D8eOu6d7PmAR8sBNZpywdJI4/pWBxiMR2Lgo/6zGxQDALJ7x/Jy9SAxSRh5N1YyAWLbiw0hoXGCck3HHFZH49hofs2WZmmojNUlKai7Gh8qHO2OseStCxrCbB56+oTV885+ow8aeRxSAYQeg7TMkOd/ng8Biybvz1lZfahbRcqFGaLytt/2091BChLwENIUwNhT6/kRETvQNhDSt6BME1FPYR0tyNQnWNZsSBt9aLv/jjeAoN0n5Hvb57tb54l5zCE4SUgFosAaUm5i4Dkj5fuObitouxYS5PSRbUJoz2i9054gpAmeqX79pATkRvDUFG8iekBH7ZfeXB051/p68+oS/s66qdQDUPoOTmunkuQ+ox8L8S9BFSebM9ILlwMbFoKpKYl5RYehtSld3CIHcdCVFfwXldwoldyW0PObvHIzgtvAsk/7aiqUJgPb79ouOi0qHx1BVhj+bBcFgNHGGTAYCIVA0/BogwwKceuFROn94GfvXf4DeCTZfO3p32ae+p7lbqEtEOcrZGpO2tTFTlO7KpZDHz+1YeKgixd5pay2nwUh9iWGndtPqoqwi0qH6aTGaSRf5WEMwHoqJ/SlA2oivAKhfnbDWfffm3rQmDdigVpKSuzT2ZcrVS0/X7EWHbMVHL0Vl6mpjYfPZ5WU5ClMynHEM0jk3JMXdpXdxZrUrpgkJYZc7WSGw5xFByUAaiW0V+krpyxNZYPa8oGavPR3P03MpILP1qSkbQsKy0pd9uak98k5f3wRenfuXCFwrw3peT0PlCRXgsWkzBIm5Rj2vKh9novDNKohnnF6H0FwHRsS824STmWONHdME0YOBikVUXEoW2Vqxftnnstu1NWZlfnWCpPth9ILT+QWp6+/owivRbTsTBIJ/oMg7RVy1i1MgOHWIeWfdlkQs+11ow3KV36i1ST0mWqcWMQSxr4odv+9npv3gHt/i3nj++qKc1uqivA6s7Yvl7zyzvzvty8KntPSnFj+VBf8yxh4BJx5RliMS2Dapnuhpn+NiYWjwK9EIeAjzpqJztqJ60aRv6NWqYHpLsbfJ31001/uusK7OrSgeuF5PmfmysVnVcKHDvWnn4LSN24/MeMjYXVOd09DXRn/XR3wwx6nXZo5bujGqarfsZunJIzuAcLA23+EVgcgUUnLA62yy5hYmCdF4Um21QjrSrn3MKpKum+WYXbjdM2g+9UZs2m1QcyNv92XqG7WYWjkBfRTzpuzdxp4fvN/n6znzDNDiOMJD0BBgf7Ky9UgiAI6SD1DXVrqzmcMOlpJBIJBAJW1Gq1YlYrhmEYgRNW1IrAiJNyCoKA4zjcg2BWDEEQ3IHbMbsds1tRq9c7GYvFxaAoSRJAkmRVVdWlS5cuX77c3NQckkLhSDgWi0SikVg89jj02OFwEASBYZjDMRcIxxEEefDggSRJJEnaMJtMlncdNsyG4w4EQVwu1/Pnz0VRjEQigOAXJjwTHo+HpumEJP3PQqEQO2c8z7Msy8xZwhVFMSHO6YkDXEIRBCEcDguCwLLsfyh1Nk3ooZJ2AAAAAElFTkSuQmCC\"},\"publishedAt\":1730319294000,\"post_preview\":\"We are currently in the midst of the Gitcoin GG22 Grant season, and it felt appropriate to tell you more about Web3-based grant systems. Similar to DeFi (Decentralized Finance), grants come with their native vocabulary, which is important to know in order for you to get involved. Generally, a grant is a financial award provided by an individual, organization, or government agency to a recipient, typically for a specific purpose, such as funding a project or research. Grants are a particular f...\"},\"blog\":{\"name\":\"ALANA's ⚡NewsFlash⚡\",\"lowercase_url\":\"@the-alana-project\",\"logo_url\":\"https://storage.googleapis.com/papyrus_images/00e93324db397232b59d6fad530d1a09.jpg\"},\"hasCoins\":false,\"supporters\":[],\"supporterCount\":0}"
+      }
+    },
+    {
+      "type": "embedly",
+      "attrs": {
+        "src": "https://coinlaw.io/decentralized-autonomous-organizations-statistics/",
+        "data": "{\"provider_url\":\"https://coinlaw.io\",\"description\":\"Explore Decentralized Autonomous Organizations stats, highlighting market growth, trends, etc. to navigate the evolving DAO landscape!\",\"title\":\"Decentralized Autonomous Organizations Statistics 2026 * CoinLaw\",\"author_name\":\"Steven Burnett\",\"url\":\"https://coinlaw.io/decentralized-autonomous-organizations-statistics/\",\"thumbnail_url\":\"https://storage.googleapis.com/papyrus_images/e5d944bae5db82b8aa9030e9596e2d160575261b1ec1181fa1be7521fdb7fd33.jpg\",\"thumbnail_width\":1792,\"version\":\"1.0\",\"provider_name\":\"CoinLaw\",\"type\":\"link\",\"thumbnail_height\":1024,\"image\":{\"base64\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAASCAIAAAC1qksFAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAFcUlEQVR4nG3VW0xTdxwH8N+5/FuqlJYVKPReWnpo6eWcnjs9p7SAA0RWboJbuDkgqw4Q4iVjU8bUGUVd5qKRucSHLdM555ZsZgkPXsfrNrOocSbG23wwWUx0L3uyy6HIYrbk+/7J9/f///5/cJCikxRdpOgiRDchenDRuxQfIfmXUoXJVUSCIuUAJgfxZBBTQrgawtQaTI2AGgOVhiQNSWYpcUiykOQgxUMyH7Aj0Y7EZYZYZvKGFxfzhg8kLyhhQ9oDNIXqKFgylpi8Ef2Pwa4A5UhYMgQ7Ka1U8SDRi15UwUVKJ7dEJNk8PtzyObdaYEGtwpeNfI/Iix70ywYHKahAfAXibTqNcZBaXKRYBrIVpEpC8OBiJSH4cWU4va+PP7Cj4/sBZrbZt7kS4kFCzSeMLxv/Oy6wEtyKYUOSEwnlmNQWYNKOSAUkvDrJQ/IuSPfXLow1nhxVTo2lvu0S9nkhGiAVCk8ECZVCagDlx6VEQMmPa4WBMpK1EmwFqRkOHVMIYqpGyJ12Xxs3eqDGBrSHFLxkwk+415TPHhp/EPQk3MDnT74Kl6tQrQJyI9RGyGQQ6mogVfNyFSjB42UkW6bjnRDCA2PV2x599sXCw0Nl18aNk1OfepvO2IFzayfPBdBrCdcmr172Ewk/IVWC6MdkF8RnKrPz9TM+4Hl7RHb5I8RL4wILxpTiTDHwJqAg8vGey7mbvz9dvLS4cO78rzduT+z/rQiSXh3nIiQnxjog6gbOS0acEF5Xt23jwFE5lNrQld2+fqov2DSWbTlweDhSyAQgEYLayNLtAgvBmIGtLosPxYpBnNs7m7tS8/iPod23v0zdOzeQnb5YBEmPnnWSolsv2kFao9DTuxXaGo0VtYrmtd1rh1oa+nuYrnd7J1vDmYl1G33AbbANpgxt1SDHQIWSAgYB2yv4c4crbM0zx8O5vaPX77kXbu4buvPjpi0zVwDSFhAdSHAisQLYNNN09KMjQSroNAWnEtNyYfrN6qIJfnXcyDU61bmBdh/E2kL9krmZgkQYV8GM4mYUt+jZarN7XXj+5+a/f+If30p/fXV/+43vpt6evrC3072n22YCxanTDDtIRqgafSc7uitLVWTW+tmrx16/PL91S8YnqT1K6v2Yv88G0QBoFyyEq2AiaDOKm3SsEYJvFJ8+fuL5/QsPFy/dWrxx89GfT0+cvj7baptMe00gO7VdWTJISaUH+6TujMkZ13Gbemfmdh5N+ZsaE8OnLtydmjiW5ZsCmEjhShBTwYjoIoIu0rPl4IPq2Z3f5HLPnzy7+/yvk7k79578cv0BVbnBAIzdIGg7b5BKILS+54OW9t31luj5g3Pr63iFZwwFHf6K3qAhUetsq/c2f7Ll/diqpB+TKUIGI0kbEW3Usxbwgee96Nnc/P2zuV3cI8ez3v4zzR0HHSbRSsZX9tGKc5XFdVRpfRkuhIvWdLib64XOsa1fdXbt94PcQ/Tz0ND76nh9VbcXWIqsBQMZKyRjRsQYdXQJ0IUjFx3HL/+glh6EhQJdgxm4UqC1RcnvI+KtWDxkawxaG1lf21Rmx+boW06sNh3uVqoyXhA+HDoyokz2JrOVIGgPJSaBAcUMpJZCxJggVLBKhtVtgKURJlnwaClBWwhtUUpxRjMQVwqMSGVEqj1obRzs2J4dnFGozpGe6Ymh3Q6Maxb6O5MjijfjJ5dfeyhAsQIUyzOrSMZERM14yEyGi1GsWMcW6+KvEIyFYPL7WEKwZTquBOhSYEqAtukF0Z+xQtxjVF16yYnxvKs1YmmwA73y2i8Dy4xWhS7UMfmTNyPtgv1rvKhi1WlVypFgJTTMrhdtOGcnBCcp2iBuB9aDpJW/6x8wrWnFAELQvAAAAABJRU5ErkJggg==\",\"img\":{\"width\":1792,\"height\":1024,\"src\":\"https://storage.googleapis.com/papyrus_images/e5d944bae5db82b8aa9030e9596e2d160575261b1ec1181fa1be7521fdb7fd33.jpg\"}}}",
+        "format": "small"
+      }
+    },
+    {
+      "type": "embedly",
+      "attrs": {
+        "src": "https://www.linkedin.com/posts/danmcm_you-might-be-eligible-for-free-equityfree-activity-7429857445382004736-CwK9",
+        "data": "{\"provider_url\":\"https://www.linkedin.com\",\"description\":\"You might be eligible for free, equity‑free funding in 2026. ​ Not a seed round. Not a loan. A grant. ​ If you're building dApps, tools, infrastructure, DeFi, public goods, or education in Web3, there are protocols and foundations that will fund you without taking ownership.\",\"title\":\"Free Web3 Funding Options for Builders in 2026 | Daniel M. posted on the topic | LinkedIn\",\"mean_alpha\":149,\"thumbnail_width\":1400,\"url\":\"https://www.linkedin.com/posts/danmcm_you-might-be-eligible-for-free-equityfree-activity-7429857445382004736-CwK9\",\"thumbnail_url\":\"https://storage.googleapis.com/papyrus_images/0a36cc6c5ab6304a92296a4d0a3bfe8a908b003991050d59086df0db2cbbd5fd.png\",\"version\":\"1.0\",\"provider_name\":\"LinkedIn\",\"type\":\"link\",\"thumbnail_height\":800,\"image\":{\"base64\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAASCAIAAAC1qksFAAAACXBIWXMAAAsTAAALEwEAmpwYAAABHklEQVR4nGNgkAygLWIYSRZIBYKQTBAIUd8CcT8GDncGVjcGJlcQKe5HVQvE/RgUwhlKZqq1LvOesp6hdj6DQiixdhAVMgJeDLpJTZuO7b326Puv3zdevGXQTmAQ8QFJUc0C/WTr3lUMIQ0MPpUarcsYTNJAgtS1IG7edoayWUnzdzpMWEslCyT8QUgygEHMl0E+lKFkJkvDAsb6+QxF0xBxAFFApgWQdCnpDyIl/Bm4PUAJidsDhECmg8WlCCVZnBJivgyq0QxGyQyGqQxGaQwGKSCGfjKDeiyINEpjME0DkSZpDMqR+FIUAftlQ0H6FUIRSDaYQTGMQS6YQSkChOSCCeQ7AhaI+yEQJEok/KFsZEGKUpEkZWjUAkkCCAA4kwR8/EQf4gAAAABJRU5ErkJggg==\",\"img\":{\"width\":1400,\"height\":800,\"src\":\"https://storage.googleapis.com/papyrus_images/0a36cc6c5ab6304a92296a4d0a3bfe8a908b003991050d59086df0db2cbbd5fd.png\"}}}",
+        "format": "small"
+      }
+    },
+    {
+      "type": "embedly",
+      "attrs": {
+        "src": "https://forklog.com/en/good-or-nothing-how-daos-are-faring-in-2026/",
+        "data": "{\"provider_url\":\"https://forklog.com\",\"description\":\"DAOs in 2026 face apathy, centralisation and reinvention. The experiment continues. Experts polled by ForkLog are split over the present and future of decentralised autonomous organisations. A few years ago, decentralised autonomous organisations (DAOs) seemed the first realisation of crypto-anarchist ideals: a future without hierarchies and bureaucracy, in which communities take decisions via smart contracts; code replaces the need to trust people; tokens apportion influence; votes displace politics.\",\"title\":\"'Good' or 'nothing'? How DAOs are faring in 2026 | ForkLog\",\"author_name\":\"ForkLog\",\"url\":\"https://forklog.com/en/good-or-nothing-how-daos-are-faring-in-2026/\",\"thumbnail_url\":\"https://storage.googleapis.com/papyrus_images/804a93f65eaf4f69e1e42a4e0eb92c6ce68b72944072f6856918879536a185a3.webp\",\"thumbnail_width\":1200,\"version\":\"1.0\",\"provider_name\":\"forklog.media\",\"type\":\"link\",\"thumbnail_height\":960,\"image\":{\"base64\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAaCAIAAABZ+cloAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAGOUlEQVR4nIVUfUxTVxR/hvQfYzSQSMqXTLEwi+2KH+0rLeEViqUUHMF2s6xv2Has4oCwEj6GFAEHG8hgImHqZFScXyTOZM5EMt3UjWzRgIwUCqwVA/KxVQe0fJZkb7n3to/OTPfLSXPufef+zjm/e26x8WXKsQpseJ7qmwG/jlXKvkj1O6nxZWrICXas89SwixqAfr8TfLXMUqNLnhj0ybEK/P5Z4E+7wXLaDT5hgNRFTa14I5xgCb7Ng9DRJcBlWwA+SOACy2GX1+Y9yabd1NgCqM++6CnXvgiWfTMUhgpHtU+7gVkhNSpt2GsWWBptKD1iH19e69ixCjL1OyGhC+xgqBcU0Q8bR0skwoCXizY6E93isAvUNO2mJtxgB9WKJHGsUph9cW0xDhkts6CKsYU1Fqs3h2V2LYF1Dl7PHBBwEqaxzILK6AtA9YE76JuBys57ekTiWOdA9CDsFF3jgJP6zUE9eLJE6zYEVbIteIJpMVAfiBabdntEHHYBlcCVOj0dDLuorkGqZxKkQQmu3e65e7/b/gyQoktGOcaXwK91jup/DsJsC4ATtYJNQtGRRKiEsQUQAQbURf0+R/30oO/eo8dPndTdXntx2THryJDFOjj7NzUyR1kcwFCkfREI5cszvgwvGfXSN+MZYdS7bYHqHpm93z/aMzxx5cZNY8UnPZah8sqqyppa68jQuXbzD3fvdT+yPpl63vd4ygYLssGzoIlZD6FnTFEe2iZgvzYnVVzbVFhlqm354u1sbU5x2c0799vOd4w9Hf/D8achN++M2Wy+/t2AbfSXAZv5xq93BmfGoCwTsA9kUyvgF3OsAG98GSgDptNB5ZZW6T/IIQuMxQ3N2sKSlEyVuiDHWFfZYDZ/2tpa03KyuqUpv9qk1GeVNzR8/7Cns+verYd9F77pssKHNroE2Gjl1yRCQ3nm2u3M9wyHi0oO6HRHjlW2Xr2mf//wobycNPJg88Wrzeavy+tPpJEHcz8qNlbXFH1c23z+XFNr65nLF+vOnr1w647FAXh8VQLvAEwnfAqTi5RwX7Jkf3pierpYnpiUnnqkpFSXV0Bm66sbP2vpuNR2vqP90tX65uaKqsoTp1pPtXXUn2xsaGo0Fhe1tplbTn/Za/sLXfLUCpzDee9LRkPZ84xKPaCJS9iXKJWnQrxDvnuspiEjI6OoqMRUXZudnX28pj43N1+hUGQfNuQZS+RyeVZWllar/bDoKElmXe9+gp7UhHcyMSv8L3owRXXe7m1o/JzNZrOjeZwYQXh4OJPJFImJtzSHQkJC4qVyWWqGmEh+U5UpJpKZTKaALxQTyQEBAUFBQREREXGSZA5vV35+/leXv/1x0AXGEmqO/fzY3Xalq6Kq2mQylZeXb9u2LTgk/LXtUZs2BbA5PPYbuyNYO/z8/KJ5fPZOrr+/P4PBiNq5K4IVxWaz+cI4pSqTHc0TiCR8YZxIJCorKyuHONF8+ka3vfc5hRVCGI1G5JAkuVcgjmTHsHZwYkXxe/j4+vXrY3bvSZDtx3Ecw7CgoKDg0FA+HqvX600mk4bUsV7nRHNjpFKpSqVCVAiFhYVHK45jBi9yIAwGg1qt3rJlC4PBwHFcJBJxOByTyVRQUCCTyTAIPz+/DRs2lJaWtre319XV8Xg8mUym1+t1Oh1ioKlycnIwEkKr1ep0OpIks7KySJJUKBRhYWH+/v4YhgUGBhIEoVart27dihJERkZiGKZSqTo7O9va2sRisVqtRjyIwRcgTqPRGAwGjUajUqmUEKmpqSwWSygU8vn8jRs3BgYGBkBgGMZgMDZv3sxkMrlcrlQqlUgkaWlp6enpSqVS5QXtK5VKTKFQqFQqLUSKF3K5PCUlJSEhISUlRSwWJyUl8Xi8devWsVisGAiCIJKSkmQymVwuV3iBzir+DYwgiISEBIlEIpVKCYKQQNCORCKJi4sjCCI+Pj4qKorFYkml0jgIhUJBQHjjE30P0g4m4Av5eCwuACbgCwV8IfI9huNoHxfE7hXiAoGAIAg+DndwHMQLBHQAfdZ3iXE5Mf9pnJ28l33ivtq4XC4nJpoLGKK5MVgEK4q1/UV7YdN3GRHB8vX/9zgWHBr6agsJCaP9oOCQoOCQl8X4RtL2D/kTgPiczc5XAAAAAElFTkSuQmCC\",\"img\":{\"width\":1200,\"height\":960,\"src\":\"https://storage.googleapis.com/papyrus_images/804a93f65eaf4f69e1e42a4e0eb92c6ce68b72944072f6856918879536a185a3.webp\"}}}",
+        "format": "small"
+      }
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "dont-break-out graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "dont-break-out graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "dont-break-out graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "dont-break-out graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "dont-break-out graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "dont-break-out graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "dont-break-out graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

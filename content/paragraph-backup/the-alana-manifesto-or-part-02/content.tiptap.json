@@ -1,0 +1,1021 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Rather than defining ourselves by what we’re against, what if we focused on what truly brings us together? At ALANA, our journey has always been about celebrating the values that connect us as a community. That’s why we created our free membership NFT, which encapsulates ALANA’s “"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://app.unlock-protocol.com/checkout?id=ed49cb2f-536c-45c6-9232-101abdad33b8",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "10 Principles of a Good Community"
+        },
+        {
+          "type": "text",
+          "text": ".” The inspiration for these principles came during a thoughtful conversation with "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.linkedin.com/in/daniele-nanni-90/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Dani"
+        },
+        {
+          "type": "text",
+          "text": ", a fellow DAO member, where we reflected on how "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.heurio.co/dieter-rams-10-principles-of-good-design",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Dieter Rams’ “10 Principles of Good Design”"
+        },
+        {
+          "type": "text",
+          "text": " distilled the essence of excellence. In the same spirit, we set out to capture the heart of what makes our community thrive."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Last month, I shared how we understand the first principle of "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/the-alana-manifesto-or-part-01?referrer=0xD2BC5cb641aE6f7A880c3dD5Aee0450b5210BE23",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Diversity and Inclusion"
+        },
+        {
+          "type": "text",
+          "text": " as a necessity for the ALANA community. In the next few weeks, we will walk you through the ALANA Manifesto number by number. Feel invited to follow along with this series and get to know us, maybe in more depth than ever before!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A Good Community is Transparent & Accountable"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Transparency equals trust, especially in digitally first communities such as The ALANA Project. The more we share about processes and how they are conducted, the more trust can be developed between members and sub-groups of an organization."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "According to "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.mindfulleader.org/frederic-laloux#:~:text=A%20former%20Associate%20Partner%20with,widely%20and%20speaks%20five%20languages.",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Frederic Laloux"
+        },
+        {
+          "type": "text",
+          "text": ", radical transparency matters not only on an organizational level but also on a self-management level when working in fields of distributed authority (such as DAOs—Decentralized Autonomous Organizations). In his work \""
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://en.wikipedia.org/wiki/Reinventing_Organizations",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Reinventing Organizations"
+        },
+        {
+          "type": "text",
+          "text": "\" (published in 2014), he speaks of so-called \"Teal Organisation(s).\" The point here is that before the first DAO was even built (2016) researchers with insight into organizational structures were aware that self-management, transparency and trust are essential for well-working organizations. "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "On the other side of this scale, we are talking about accountability, which naturally complements transparency by ensuring that commitments are honored from both ends, the individual to the organization, and vice versa. "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://en.wikipedia.org/wiki/Elinor_Ostrom",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Elinor Ostrom"
+        },
+        {
+          "type": "text",
+          "text": ", famous for \""
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.actu-environnement.com/media/pdf/ostrom_1990.pdf",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Governing the Commons"
+        },
+        {
+          "type": "text",
+          "text": "\" (1990), highlights the need and importance of both elements to ensure that self-regulation within communities is enabled. "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Transparency forms the foundation of The ALANA Project's operations. We are committed to clear, open governance and communication, actively involving members in decision-making, and maintaining a culture of accountability."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Practical Takeaways for The ALANA Project"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The ALANA Project started as a centralized project and continues to decentralize over time. The process is complex, full of obstacles and many tries and errors, but I am confident we will eventually get ourselves to this point. Here are some of the elements we have already put in place and some that are still missing:"
+        }
+      ]
+    },
+    {
+      "type": "taskList",
+      "content": [
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": true
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We start the list by naming the ALANA Manifesto as a tool for transparency and accountability. By creating the rules for a community together and making them accessible and transparent, I feel we are already heading in the right direction."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": true
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Since late last year, we have had a "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://snapshot.box/#/s:the-alana-project.eth",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "Snapshot governance space"
+                },
+                {
+                  "type": "text",
+                  "text": " for off-chain voting that allows active community members to put up proposals and cast their votes based on their activity level. "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We are actively working on the ALANA token evaluation to take that process to the next level and move to onchain (Blockchain-based) voting, making the process even more transparent."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": true
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "While creating the ALANA Manifesto, we also collectively created dedicated role designs. They are clear and detailed for anyone who is interested in joining. Every role comes with its dedicated membership NFT and ensures that people can be held accountable if they do not fulfill their promises."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": true
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Another tool for accountability is the freshly implemented Contribution Calculator. A tool that took months to design and uses a specific formula to evaluate repeated tasks for easier task point distribution. It helps with accountability and transparency at the same time."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": true
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Our Discord is openly accessible, and roles can be largely self-assigned, allowing access to and transparency on all information shared within the community and working groups."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We currently do not have a well-designed onboarding flow, but we hope to establish one when we create the new website!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "taskItem",
+          "attrs": {
+            "checked": false
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Feedback loops are currently not actively enforced, which is another topic that should be addressed sooner rather than later!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Why It Matters"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Principle two of the ALANA Manifesto provides crucial blueprint-like elements to building a community that can self-sustain, be long-lasting, and eventually not have to rely on a centralized figurehead, aka founder figure. If we strive to make our processes transparent, accessible, and, therefore, trustworthy, we can hold people accountable for their inaction or improper action without the need for one person to sanction them. This self-secures a community and what it stands for."
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "“The significant problems we face cannot be solved at the same level of thinking we were at when we created them.”"
+            },
+            {
+              "type": "hardBreak",
+              "marks": [
+                {
+                  "type": "bold"
+                },
+                {
+                  "type": "italic"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                },
+                {
+                  "type": "italic"
+                }
+              ],
+              "text": "— "
+            },
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://escotet.org/2010/11/interview-with-nobel-laureate-elinor-ostrom/",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer nofollow ugc",
+                    "class": "dont-break-out"
+                  }
+                },
+                {
+                  "type": "italic"
+                }
+              ],
+              "text": "Elinor Ostrom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Get Your ALANA Manifesto"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The ALANA 10 Principles of a Good Community NFT is powered by "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://unlock-protocol.com/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Unlock Protocol"
+        },
+        {
+          "type": "text",
+          "text": " and available as a free mint (wallet and email option) directly from the "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.optimism.io/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Optimism Blockchain"
+        },
+        {
+          "type": "text",
+          "text": ". If you agree with these principles, show us and get your Manifesto here:"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/8228aeee5dbfc2f9609f007a5b0d8264.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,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",
+            "nextheight": 2048,
+            "nextwidth": 2048
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "embedly",
+      "attrs": {
+        "src": "https://app.unlock-protocol.com/checkout?id=fc22b412-bd47-49bb-8b5c-7415f277a935",
+        "data": "{\"provider_url\":\"https://app.unlock-protocol.com\",\"description\":\"Unlock is a protocol which enables creators to monetize their content with a few lines of code in a fully decentralized way.\",\"title\":\"The ALANA Project Manifesto | Unlock App\",\"mean_alpha\":237.5,\"thumbnail_width\":1146,\"url\":\"https://app.unlock-protocol.com/checkout?id=fc22b412-bd47-49bb-8b5c-7415f277a935\",\"thumbnail_url\":\"https://storage.googleapis.com/papyrus_images/57f6e973fab8eaf08df4d2a7fb3ff80ec0984c9e88efd450c3afb22ec539f7e5.png\",\"version\":\"1.0\",\"provider_name\":\"Unlock-protocol\",\"type\":\"link\",\"thumbnail_height\":600,\"image\":{\"base64\":\"data:image/png;base64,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\",\"img\":{\"width\":1146,\"height\":600,\"src\":\"https://storage.googleapis.com/papyrus_images/57f6e973fab8eaf08df4d2a7fb3ff80ec0984c9e88efd450c3afb22ec539f7e5.png\"}}}",
+        "format": "small"
+      }
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Happy Week, ALANA Adventurers!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.bonfire.xyz/stellaachenbach",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Stella Achenbach"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/1aefc5c1868287861ee3b462ab5700c7.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAD8UlEQVR4nGVUf0wTZxh+W4lcW7ClRy1UUNIaVyBEEAQKNWwGEJASN38ky6bJ5tyGU5O5ZGqyf8yymUyXLW77SzPDH7pkmyhsorVAFwwJiy6BZa1NfxzN/WjvrvTC3fXuWjfj0p4hKM9fX94veZ/3eZ73+8AIDiO8YoKGJuuBvvpTdaZ9RmixQIcZWs3QjGqaiqC6p/1Q7klOURRJkjKrIIqiIAjLy8uSJMlrwPN8RhTBCM5yaHNXH7t06q73CvHdJ9Pu6mNm6KyALgt0WjVt68E+4D4yPnY7EAiM3rw5PjZ24/r1qcnJkWvX/H6/7/79ubk5RVFe6q4oCsdxqVQKTLB9s7Z3t+PkhwOXb10OYzPPxr8P12gGbNBdAa9VQhcCtb1tb4fDIf/09IOZmb8ePfrD71+Yn5/0+cLhcCwaTafTuVxurQJBEBRFATM0WTUdTv3r+5rP/fr1Y3z22ezPqWbz4UroqYI9m6AHgcb+9nef/JsTBVGSJJ7nWZZNp9MMw3AcJ4r5ooq1BLIsgwU6UGhBof2NnedO77/65fDtqRHyaN+lCtht1+6t1vbpYOeQe/jhwz8n7ty5NTo6MTHh8/n8fr/X6/Xeuzc9NSUIQi6Xy2azLxklCIIkSVABr6KwoxS29dedvvLZ7Ofv/TI5snj1/IMq6LOv89RoBwzg8riGOS69uLhIEATLsgRBkCSJ4ziGYTRNLy0tpViWoWmO42RZVqWoGXAcBzbotoLbDI21hv3vdF8cajrzw9mprz76vQb22rWDdu1gKXQOuY4LIk+RJF3okkgkaJqmKIos8CUTCZIgYtEowzBq6xcINuWN7i2D7Y7igSbTm56Gs/O/ZS6c+MkIrvrSQ44iT0me4ATD0qHHoXAo9PfCQiQSCQaDkUgEx/F4PI5hWDQajcViBEEkKIphGFXE85DLoGED2IvAaDd22ov3bDMMnnnrx8NdX6Cwo7t2eNfm93XgGnIdF0UhQeUHT6VSyWSSZVlZklaGlQrnbDarPpQXMkAA1YFFB+UIoAawbYCterA79P1maBxq/fhI1wU9tHnahwWBJ3AikUjgOJ63JZmkKArDMIok4/E4y7KqmmQymaRpdfbnW4TAxiqkvURj04EFARSBcj1YLdpWHdhPHvjmaPdFFHYNdnzAsEzgnwCGYbFoHpFwOBKJBAIBLJYvBIPBQjkaCoXy4lavKQLl5cVOtKjWALYyjbOgxmIAmxGcZevq2hwHHesH3S0Hnz79L5PJqOauLL4KRVFWrtQvZCUDlQBFAC2FLaWwxQROPVQiebs26sGqA6tBayuB+vOffqtkZYIgOY5b+yushiRJ6QI4juN5Xpbl/wH2WQuwOXRRFQAAAABJRU5ErkJggg==",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                },
+                {
+                  "type": "text",
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": " "
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

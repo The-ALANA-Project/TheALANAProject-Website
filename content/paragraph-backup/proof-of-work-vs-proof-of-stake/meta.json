@@ -1,0 +1,30 @@
+{
+  "id": "mTCqI5cprRPGYJxW4c8x",
+  "title": "Proof-of-Work vs Proof of Stake",
+  "subtitle": null,
+  "slug": "proof-of-work-vs-proof-of-stake",
+  "publishedAt": "1728315856000",
+  "updatedAt": "1750110697876",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/1a17efba5ab7086584bdee5dd470be86.jpg",
+  "categories": [
+    "pos",
+    "pow",
+    "consensusmechanism",
+    "blockchain",
+    "crypto"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/1a17efba5ab7086584bdee5dd470be86.jpg",
+      "file": "1a17efba5ab7086584bdee5dd470be86.jpg",
+      "bytes": 880567
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/b98d08b7c0673d7a118a150a6e77b3cb.png",
+      "file": "b98d08b7c0673d7a118a150a6e77b3cb.png",
+      "bytes": 581031
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

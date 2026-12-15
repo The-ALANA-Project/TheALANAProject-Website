@@ -1,0 +1,40 @@
+{
+  "id": "05NsWodshwtB51lc3Vc6",
+  "title": "ALANA's Safehouse - Web3 Risk Radar Edition",
+  "subtitle": "NewsFlash 08_25",
+  "slug": "title-x",
+  "publishedAt": "1759242602983",
+  "updatedAt": "1759183119712",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/51be520b7f4ffd6a7fb6f5f90201bf1af9535d755ed0882d17c18621fd33d458.jpg",
+  "categories": [
+    "risk",
+    "exploit",
+    "vulnerability",
+    "cybersecurity",
+    "creativity",
+    "blender3d",
+    "artists",
+    "designers",
+    "creators",
+    "guide"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/51be520b7f4ffd6a7fb6f5f90201bf1af9535d755ed0882d17c18621fd33d458.jpg",
+      "file": "51be520b7f4ffd6a7fb6f5f90201bf1af9535d755ed0882d17c18621fd33d458.jpg",
+      "bytes": 1322964
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/105170c91d20f7e691b1f9a67e57cd1c4e316c24c64ab6abe29eb9e2c8fa0212.png",
+      "file": "105170c91d20f7e691b1f9a67e57cd1c4e316c24c64ab6abe29eb9e2c8fa0212.png",
+      "bytes": 1959900
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/2f037b9c7113724b80ff559cc5df17b71cdcb591aed9c9c3d52c6ab0802ce167.png",
+      "file": "2f037b9c7113724b80ff559cc5df17b71cdcb591aed9c9c3d52c6ab0802ce167.png",
+      "bytes": 118886
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

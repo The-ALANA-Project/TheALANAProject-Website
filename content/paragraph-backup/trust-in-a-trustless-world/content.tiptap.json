@@ -1,0 +1,1223 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ],
+              "text": "\""
+            },
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                },
+                {
+                  "type": "italic"
+                }
+              ],
+              "text": "Blockchain doesn’t ask us to trust—it empowers us to verify, together."
+            },
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ],
+              "text": "\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This week, we explore how blockchain is redefining trust in an era of digital uncertainty. In a world where data breaches and centralized failures erode confidence, blockchain’s core attributes—decentralization, transparency, and immutability—are laying the foundation for a new kind of trust, one that doesn’t rely on intermediaries or single points of failure."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Web 3 Learning"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Vocabulary"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Decentralization"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Blockchain distributes data across a global network, eliminating single points of failure and reducing the risk of cyberattacks."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Transparency"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Every transaction is publicly verifiable and time-stamped, providing an auditable trail that boosts accountability and deters fraud."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Immutability"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Once data is recorded on the blockchain, it cannot be altered or deleted, ensuring data integrity for all participants."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Smart Contracts"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Automated, self-executing contracts on blockchain platforms reduce the need for trust in third parties, streamlining business processes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Quick Bites"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "start": 1
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "\""
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.forbes.com/councils/forbestechcouncil/2024/07/08/the-trust-protocol-how-blockchain-is-redefining-security-and-transparency-in-business/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "The Trust Protocol: How Blockchain Is Redefining Security And Transparency In Business"
+                },
+                {
+                  "type": "text",
+                  "text": "\" by Imane Adel for Forbes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "\""
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.weforum.org/stories/2024/12/tokenization-blockchain-assets-finance/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "How tokenization is transforming global finance and investment"
+                },
+                {
+                  "type": "text",
+                  "text": "\" by Yuval Rooz for the World Economic Forum"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Deep Dive - Blockchain Explained"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Traditional systems rely on central organizations to safeguard data and ensure compliance with established rules. Blockchain operates differently by utilizing special codes (cryptography) to protect information, allowing only authorized individuals to access it. Another important aspect is that blockchain utilizes a system where multiple computers collaborate to agree on what information is added (consensus mechanisms). Each block in the chain contains details about transactions, the time they occurred, and a unique code that links it to the previous block. This setup makes it almost impossible to change or mess with the information. "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.xyz/@the-alana-project/web3-wallets-your-keys,-your-house",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "READ MORE"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "emoji",
+          "attrs": {
+            "name": "point_down"
+          }
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "imageLink",
+          "attrs": {
+            "href": "https://paragraph.com/@the-alana-project/blockchain-explained"
+          },
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "src": "https://storage.googleapis.com/papyrus_images/e4008802d0b10f04621c12ce59b95dff.png",
+                "alt": null,
+                "title": null,
+                "blurdataurl": "data:image/png;base64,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",
+                "nextheight": 957,
+                "nextwidth": 1920
+              }
+            }
+          ]
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Creator Corner"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Quick Tuts"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "start": 1
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Learn how to build a glass dispersion shader for some trippy light refracting transparency on your Blender 3D Models. Abhishek from Motion Nations demonstrates an easy way to do it "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://youtu.be/7x9ge1cSmCU?si=2ttYMzuaD2g2K0Tu",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "in his tutorial"
+                },
+                {
+                  "type": "text",
+                  "text": ", which includes an example of animated 3D text."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Learn from scientific illustrator Ryo Mizuta how to utilize Blender Geometry nodes to create "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://youtu.be/nEZjfVPnhB4?si=_GMAgC69LUjHnkYQ",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "stunning circuit board animations"
+                },
+                {
+                  "type": "text",
+                  "text": ":"
+                }
+              ]
+            },
+            {
+              "type": "youtube",
+              "attrs": {
+                "videoId": "nEZjfVPnhB4",
+                "alt": null,
+                "title": null,
+                "blurDataURL": null,
+                "float": "none"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Showcase - "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.instagram.com/ryomizuta_graphics",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "@ryomizuta_graphics"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Bio"
+        },
+        {
+          "type": "text",
+          "text": " | Ryo Mizuta is a Senior Teaching Associate at Cambridge, who creates amazing science visuals with Blender that make complex ideas easy to understand. He shares his tips through workshops and online, helping researchers bring their science to life. I came across his account due to the circuit board tutorial above."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Follow him on "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.instagram.com/ryomizuta_graphics",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Instagram"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://x.com/Ryo_M_Graphics",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "X"
+        },
+        {
+          "type": "text",
+          "text": " and check out his full portfolio on "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://ryomizuta.com/about/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "his website"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "imageLink",
+          "attrs": {
+            "href": "https://ryomizuta.com/"
+          },
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "src": "https://storage.googleapis.com/papyrus_images/97595b280541dc63a22289ce4da1ac2d.png",
+                "alt": null,
+                "title": null,
+                "blurdataurl": "data:image/png;base64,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",
+                "nextheight": 1080,
+                "nextwidth": 1920
+              }
+            }
+          ]
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 1
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Pulse Check"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The blockchain space is always evolving, with small and large events constantly on the horizon. But no need to stress and have a fear of missing out (FOMO) because we've got your back. "
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://farcon.xyz/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "FarCon"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "FarCon 2025 is a curated, multi-day experience taking place in Brooklyn, New York, that brings together the "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.farcaster.xyz/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Farcaster community"
+        },
+        {
+          "type": "text",
+          "text": " for a full-day summit, lightning talks, AMAs, and numerous opportunities to connect and collaborate. With side events, networking sessions, and a vibrant atmosphere, FarCon 2025 is the perfect place to meet innovators, builders, and thinkers shaping the future of decentralized social networks."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://ethcdm.com/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "ETH Cinco de Mayo"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The event takes place from May 1st to May 4th in Mexico City. It is a free, all-inclusive conference and hackathon designed for web3 developers, students, entrepreneurs, and creatives, featuring workshops, competitions, and vibrant cultural experiences. With a strong focus on community, learning, and Latin American blockchain adoption, this event is the gateway for anyone eager to build, connect, and explore the future of decentralization in the region."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Partner Alliance - Become a Valuable Part of ALANA"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "We invite forward-thinking projects and brands to partner with us and showcase their products and services to our engaged audience."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Complete the form "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://xyz.us8.list-manage.com/track/click?u=fc76daa44647638a773d3c4d5&id=538de3a102&e=49734bc2bd",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "here"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Happy Week, ALANA Adventurers!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.bonfire.xyz/stellaachenbach",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Stella Achenbach"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/5ba9ac8849dfb182bd84cb103ba7edf2.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAADTElEQVR4nHVUTUgbQRSeZutudrs/7sZkA0EImosHPVR7sOChhDYptpRURVHbk0dPHrxIwUPu9SCVemsJlRa0UqS0VBFLtGmsomts/E3UmPhvjKhJFfPKbGK0Vh+Px+zM8L79vm9mEK0GwzCFhYVWq9VsNtM0LQgCx3Esy/I8jxAqt1bBNsASQEitmQxCMgCnAXX+v0wG8B7EMIwgCKWlpR0dHW63u729vaioiGVZURR5nhcEASH05EG9u3t50Q1f3kx9c/l7Xv/wfAx/eDXk7V0b7llRvh5cCXA8D3G/CmAwGMrKyhobGwcHBw8PD/v6+iQ1RFGURCnFYHcCPB/D45+3/AN/vL2bC0Pwoye86oH1XxCfAwhfRSKIK2JZVpIks9nscDj6+/sTicTY2FheXp4kSTqdLicnB2nQ4/s1sKtSDmFBjvyQmMP1ZAGSKa1C1wOkdOA4rrKysqmpqa2tzev11tXV8Twvy7I+R3+DQE8fPg+4YeDdzJe3vqH3iyM9Kz8/rbu7l93dS57eCG4UvoLEaVD1QBRFjuO0Wq3dbne5XE6nU1GUzs5OURSNRqNskG9m3XDY6mEVNsZgdxKOZnCNKrhujsP+NMRnsdYHv7Ho6VOgApzMw+kiIEmSBEHgeT4/P7+hocFms3V1dTmdTr1eL6uRRWoc9nqI4I4H01iWmA8PYlMYJu7Hn1EFm3HkB1g9Z3AyjzcjnRocx5lMpoKCgvLy8o2NjdbWVpqmLRaLUTZmkZqn9mfJACyPQNgLi98h4oXQCK47k7A7gZmt/8I1qsCeT4VZ+tdkrVar0Whyc3NlWbZYLC0tLVVVVTzPW63W4tvFGgKlGEQVrMPRLP7leKbLpVxSbc94EAKUdRYEQVAURdM0SZImk4lhmIqKiurqaqRJA2yN49Y749iGmA9iCvYgOgXbE3hmZxIP9qdh35dufQ5gMBgoisogURSVnZ1NEERzc3NtTe0tTvvEVncaxOJsnqkR8cLaKASH8XhtFKu3NoqXQh5VoosMCIIQRVEQBIqiWJZNYZAkyTAMx3ElJXcMRt29u49gL33sLr8WZ8r8s3TxHqQ6atVgGIYkyQzG2Tz18oULIvjkHC9cc6cueJCYw3k8n36j/gLcJgnGU/sQJAAAAABJRU5ErkJggg==",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                },
+                {
+                  "type": "text",
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": " "
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

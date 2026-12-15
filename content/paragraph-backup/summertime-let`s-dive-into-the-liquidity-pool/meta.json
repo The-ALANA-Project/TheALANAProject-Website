@@ -1,0 +1,38 @@
+{
+  "id": "5WMkEzkvU37h9iEZXeWE",
+  "title": "Summertime - Let's Dive into the Liquidity Pool",
+  "subtitle": "NewsFlash 07_25",
+  "slug": "summertime-let`s-dive-into-the-liquidity-pool",
+  "publishedAt": "1756217698311",
+  "updatedAt": "1756217883224",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/c81d4a380dcfe5e0be87c241e316a0f5.jpg",
+  "categories": [
+    "web3",
+    "creator",
+    "blender3d",
+    "defi",
+    "ai",
+    "liquditypools",
+    "3dart",
+    "blockchain"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/c81d4a380dcfe5e0be87c241e316a0f5.jpg",
+      "file": "c81d4a380dcfe5e0be87c241e316a0f5.jpg",
+      "bytes": 733712
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/9cb4f3a683fb9731a15d6adb8cbf0bc9.png",
+      "file": "9cb4f3a683fb9731a15d6adb8cbf0bc9.png",
+      "bytes": 1186037
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/8d1e562ac5024752ff6b21065743c80c.png",
+      "file": "8d1e562ac5024752ff6b21065743c80c.png",
+      "bytes": 594426
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

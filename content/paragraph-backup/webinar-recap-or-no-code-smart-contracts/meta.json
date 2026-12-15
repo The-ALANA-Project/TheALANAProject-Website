@@ -1,0 +1,39 @@
+{
+  "id": "1VLExfMSkrOdGWzK0i4u",
+  "title": "Webinar Recap | No Code Smart Contracts",
+  "subtitle": "What We Covered, What It Means for Creators",
+  "slug": "webinar-recap-or-no-code-smart-contracts",
+  "publishedAt": "1773153000248",
+  "updatedAt": "1778626123581",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/25c1b2e9a53f36fa1a372d0dbbbc91faff6f1e2a1fb84a59e5aebb8b71b75839.jpg",
+  "categories": [
+    "smartcontracts",
+    "unlockprotocol",
+    "onchain",
+    "creators",
+    "creatoreconomy",
+    "monetization",
+    "art",
+    "alanamagazine",
+    "airedition"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/25c1b2e9a53f36fa1a372d0dbbbc91faff6f1e2a1fb84a59e5aebb8b71b75839.jpg",
+      "file": "25c1b2e9a53f36fa1a372d0dbbbc91faff6f1e2a1fb84a59e5aebb8b71b75839.jpg",
+      "bytes": 804714
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/d763dc00ce9d6dfb81cda55a7664d41b21a5b224578cd09dd9afd23208343246.png",
+      "file": "d763dc00ce9d6dfb81cda55a7664d41b21a5b224578cd09dd9afd23208343246.png",
+      "bytes": 5015
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/4e74d6fcb848af42b55cea74d7a9e76f888896cb6db1f65b27cacd8722f37852.png",
+      "file": "4e74d6fcb848af42b55cea74d7a9e76f888896cb6db1f65b27cacd8722f37852.png",
+      "bytes": 384610
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

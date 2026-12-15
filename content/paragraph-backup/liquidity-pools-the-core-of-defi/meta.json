@@ -1,0 +1,34 @@
+{
+  "id": "doRnEL8TP7ufdI3jVNyA",
+  "title": "Liquidity Pools – The Core of DeFi",
+  "subtitle": "by Lutra",
+  "slug": "liquidity-pools-the-core-of-defi",
+  "publishedAt": "1755009003056",
+  "updatedAt": "1754920041087",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/c108d292cf99e0ecdadaaa963b35d8c1.jpg",
+  "categories": [
+    "crypto",
+    "blockchain",
+    "defi",
+    "lps",
+    "liquidity",
+    "pool",
+    "dex",
+    "amm",
+    "automatedmarketmaker"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/c108d292cf99e0ecdadaaa963b35d8c1.jpg",
+      "file": "c108d292cf99e0ecdadaaa963b35d8c1.jpg",
+      "bytes": 739379
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/f52aaf337da04e4f534de617478f4ebc.png",
+      "file": "f52aaf337da04e4f534de617478f4ebc.png",
+      "bytes": 711627
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

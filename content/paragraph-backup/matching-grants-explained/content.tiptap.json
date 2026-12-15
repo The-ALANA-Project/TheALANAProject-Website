@@ -1,0 +1,742 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In our last article, we discussed "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://mirror.xyz/the-alana-project.eth/TFljBipsTmpGsxHYbt9FN_o_IB5U0lLrk7pWSzJRsws?referrerAddress=0x83E2B1525becEeE48Bc00ABb192813859dF6b7A6",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Web3 grants"
+        },
+        {
+          "type": "text",
+          "text": " in general and how they can help you drive your project forward. Today, let’s dive deeper into one specific one: Matching Grants."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In the crypto space, grants fund projects, research, and development to advance blockchain technology, decentralized applications, and related ecosystems. Recently, more initiatives have been funded around creativity and marketing, as seen by "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://artizen.fund/index/p/alanamagazine",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Artizen"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://x.com/OctantApp/status/1853897717652799569",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Octant"
+        },
+        {
+          "type": "text",
+          "text": ". Matching grants are unique because they "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "foster fundraising"
+        },
+        {
+          "type": "text",
+          "text": " using a powerful economic incentive: the grantor will \"match\" the funds raised, typically up to a specified limit. In essence, matching grants are a financial instrument that can align the interests of both donors and recipients by amplifying resources, encouraging collaboration, and leveraging public attention to a project."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Once again, let’s imagine an art gallery seeking to showcase a groundbreaking exhibition. Matching Grants in this context would work like this:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A wealthy art patron says, \"For every dollar you raise from the community, I'll contribute an equal amount, up to $50,000.\" This arrangement serves as a powerful incentive, encouraging the gallery to engage with local art enthusiasts and businesses actively."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In the world of philanthropy and fundraising, Matching Grants operate on the same principle. A donor—often a foundation or major benefactor—pledges to match funds a nonprofit organization raises, typically up to a predetermined limit. This approach doubles the impact of each donation and motivates the organization to broaden its donor base and intensify its fundraising efforts."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "The beauty of Matching Grants lies in their ability to:"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "start": 1
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Amplify financial support"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Encourage community involvement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Validate the organization's mission"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Create a sense of urgency in fundraising campaigns"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Thus, the world of matching grants can easily be likened to the collaborative nature of the art scene. Just as creators often collaborate to create better products or art pieces, matching grants combine various funding sources to amplify support for diverse projects. And much like different art styles, there are different kinds of matching grants:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "1:1 Match |"
+                },
+                {
+                  "type": "text",
+                  "text": " For every dollar raised, the grantor contributes the same amount"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "2:1 Match |"
+                },
+                {
+                  "type": "text",
+                  "text": " Every dollar raised is matched with two dollars from the grantor"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Capped Match |"
+                },
+                {
+                  "type": "text",
+                  "text": " A maximum amount of grants set by the grantor, independent of how much is raised"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Another natural side effect of participating in a matching grant is that if a grant seeker can raise matching funds, this signals their credibility and commitment, as it demonstrates that they can engage stakeholders and mobilize resources. Seen from the perspective of a Grantor, matching grants might be a preferable way of supporting recipients because they see it as ensuring strong commitment and broad community support. Therefore, many organizations dedicated to the creative economy offer matching components, recognizing the power of collaborative funding to create a more significant and meaningful impact."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "If you want to learn more about how ALANAmagazine has been applying with "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://artizen.fund/index/p/alanamagazine",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Artizen"
+        },
+        {
+          "type": "text",
+          "text": " for Matching Grants, go and read the full story here:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.instagram.com/p/DB_k23kvQqX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "https://www.instagram.com/p/DB_k23kvQqX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "It is important to remember that by embracing matching grants, artists and projects can create a more vibrant and engaging \"exhibition\" of their work, bringing together diverse supporters and resources to make their creative visions a reality. Matching grants in the Web3 world are particularly impactful because they provide financial resources and foster a sense of shared responsibility among artists, donors, and communities. Matching grants enable Web3 projects to scale, reach broader audiences, and secure long-term viability, promoting creativity and innovation."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.linkedin.com/in/nils-otter-a23446131/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow",
+                "class": "graf markup--anchor markup--anchor-readOnly"
+              }
+            },
+            {
+              "type": "bold"
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "Nils Otter"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/e69e5b49ff7f15a32e372a01905ee2ce.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEHklEQVR4nG2UW0xbdRzH/8MNAxNZYKxAGdgxKAM6gkRow0XKneI2bi0wwO7SIjDKZSRFjZtinDgd6pZpoiYjixpHYG+kmdYHHsSEB3ggaw/tubH2XNr1nLanPZwS4xIDB9Bsfh9++d/y++R3+4MT0S3ZMW2K+POFSXqV1Phm5kCFrL8qa6RGPlojH6vJGX7j2MW+c1ORLUEQBJ7nQzsKh8PhUDjEhTiOCwQCPM9vvqBgMBgOh8HJQy05r+hOJ3SXJF8uTr6kiO+sPTVWmzOiyTfX54435o0rU4wm7a25udm1tbXZBw/m5+dn7s08+vXRD999b/3NarFYlpaWBEF4zrsgCCzLer1ekBXdmhvXUZjYq0w1VJ4YVEoN6qwhbcm14eZvNflmjcJcljY42HrTZn/8u9W6uLi4vLxstVpXVlYsFgsEQU6nk2GYra2tFyPgOE4QhD1Akl4Rf75JYZ7ovq9TTY603J0yzQ2dvVN3arwifciknY5sCRzHiYH7fD6/3+97+tTv94t5Ez0+lyjxPciKacuL6yhK0hcl9Z4+0q2SGvSVN4z1X4203/3w8o/bgAzTWPedpT//eDj/cGFhAcOwv589+2tPgiBEIhHRiov9E47jeJ4HOxXuLEjoqZAN1OdezTmszY5pVaYarr3984WazxvzzeUZV0Z0XzOMD8dwDMM8Hg/Lsm63m2EYkiRZlqVpWky3eMUwDE3TgUCAZVm/378NKEjokce2px3QqDOHStOM6syh97p/und9SVvyUX3u1dK0QZN22u9n3G6CIAiKonw+H4ZhFEW5XC6CIDY2NjweD0VR4sLr9ZIk6d8TkMe2v3bwrARUHQOVhYk9LUXvT3Td/3LUolNN5sV1VMtHVSl9V7RfkBRhe2zDMAxFUafTiSAIDMMQBNlsNmRHdrsdgiCHw+F2uUOhUCQS2S1ydkybBNSlRzXlvarVqz/rqfi0Wj6qUZi1Jder5cPlsv5iyaWBlpseL72+7kAQhCRJDMNwHHe73SiK4jhOEIRIJUlS3NI0zfP8bg1kB89JQFV6lEZ1XD/41jcTXTOtxe+mH2gyNt421E+Xy/oL4nv7mqcomoSgdRiG19e3LY7jDsc2jyAIkQfDsN1uRxCE53lxLHa7KBk0yA41J4PaRKAsSb1gqLv1yTuzlScHdMrJGvlwXpz29SN645kbJEWsrq46HE4URREEcTqdEATBMIxhGARBKIra7XaHw4Hj+P7Q7QNqpaAxBTQcBWVHQVkyqK3ONuXHdypTL2ZFt+YcbpO/rOtSfxAKcU+euMTOoWmaJEmPx0PTtM/nIwhi/7fg9/QvQAKqpaBRAtSJoFQK6hJBmQSoU0FDdmzb8agzGVFNspeab3/8Cy+EXC4Xy7L/+yv8d9aYHbEsGwwGNzc3/wGkYiI9nSiVtAAAAABJRU5ErkJggg==",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

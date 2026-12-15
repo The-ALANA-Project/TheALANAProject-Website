@@ -1,0 +1,29 @@
+{
+  "id": "sk3MFxvfcdQ5YYIwEWjT",
+  "title": "Blockchain Explained",
+  "subtitle": "A Visual Story About Blockchain Technology",
+  "slug": "blockchain-explained",
+  "publishedAt": "1721064036000",
+  "updatedAt": "1745261623178",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/2a163707899845563dc9a5f70dac0b1f.jpg",
+  "categories": [
+    "blockchain",
+    "technology",
+    "crypto",
+    "digitalfashion"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/2a163707899845563dc9a5f70dac0b1f.jpg",
+      "file": "2a163707899845563dc9a5f70dac0b1f.jpg",
+      "bytes": 609284
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/5ba9ac8849dfb182bd84cb103ba7edf2.png",
+      "file": "5ba9ac8849dfb182bd84cb103ba7edf2.png",
+      "bytes": 391454
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

@@ -1,0 +1,55 @@
+{
+  "id": "IeYyKgxj7gpy58H3S1c4",
+  "title": "Reading a Block Explorer",
+  "subtitle": "From One Newbie to Another",
+  "slug": "reading-a-block-explorer",
+  "publishedAt": "1786026600527",
+  "updatedAt": "1795004681375",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/dffb0f19c5873be241c8caffe1b29a22e6c2ae7704a80371b19c3d804267d5b6.jpg",
+  "categories": [
+    "web3",
+    "blockchain",
+    "blockexplorer",
+    "etherscan",
+    "basescan"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/dffb0f19c5873be241c8caffe1b29a22e6c2ae7704a80371b19c3d804267d5b6.jpg",
+      "file": "dffb0f19c5873be241c8caffe1b29a22e6c2ae7704a80371b19c3d804267d5b6.jpg",
+      "bytes": 629074
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/fc60acebb328b88e544e3a2ea766fe2b2a92aa975e4f3efa8e095c66579a9575.png",
+      "file": "fc60acebb328b88e544e3a2ea766fe2b2a92aa975e4f3efa8e095c66579a9575.png",
+      "bytes": 43961
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/08cdfb67a37e7faac870c14f3adfbf4bf5060ec9af91368ef0bd82eaefb5fc6c.png",
+      "file": "08cdfb67a37e7faac870c14f3adfbf4bf5060ec9af91368ef0bd82eaefb5fc6c.png",
+      "bytes": 220258
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/6cda0b68fa8813f5e597abffa96558c15af475d25d316b46c96df549981cf7c7.webp",
+      "file": "6cda0b68fa8813f5e597abffa96558c15af475d25d316b46c96df549981cf7c7.webp",
+      "bytes": 25966
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/bec6be52106ee31107cf95f16c94ee50a540618206f7fb56e913f67d6be4b3f6.png",
+      "file": "bec6be52106ee31107cf95f16c94ee50a540618206f7fb56e913f67d6be4b3f6.png",
+      "bytes": 36048
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/2b4defa8fd9fe742178e9b9b5167c0f4e2abce7c9fe9c3c7e2e20c14ebd11da0.png",
+      "file": "2b4defa8fd9fe742178e9b9b5167c0f4e2abce7c9fe9c3c7e2e20c14ebd11da0.png",
+      "bytes": 45304
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/fbdcf248ef3fd8f9c63c628dcef403b7f4baf03f538922812422849222c3a77a.avif",
+      "file": "fbdcf248ef3fd8f9c63c628dcef403b7f4baf03f538922812422849222c3a77a.avif",
+      "bytes": 45440
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

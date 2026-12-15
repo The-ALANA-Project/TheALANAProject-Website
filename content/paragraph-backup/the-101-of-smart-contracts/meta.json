@@ -1,0 +1,37 @@
+{
+  "id": "cHeJxGiRQMh1H1hQUr7c",
+  "title": "The 101 Of Smart Contracts",
+  "subtitle": "Secure Your Products & Sovereignty As A Creator",
+  "slug": "the-101-of-smart-contracts",
+  "publishedAt": "1770733800270",
+  "updatedAt": "1778626001815",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/a114feb5b1e93209c012d6e6219e73cbb414e83c8e45ccc52008c95c82776212.jpg",
+  "categories": [
+    "smartcontract",
+    "web3",
+    "web3knowledge",
+    "creatoreconomy",
+    "creators",
+    "creative",
+    "creativetooling",
+    "web3tooling",
+    "onchain",
+    "blockchain",
+    "crypto",
+    "nfts"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/a114feb5b1e93209c012d6e6219e73cbb414e83c8e45ccc52008c95c82776212.jpg",
+      "file": "a114feb5b1e93209c012d6e6219e73cbb414e83c8e45ccc52008c95c82776212.jpg",
+      "bytes": 644005
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/2c111c9e9de43cd61db1f9c155cc0bd1aecb727cc6c776d718f461ebb3e1ffeb.png",
+      "file": "2c111c9e9de43cd61db1f9c155cc0bd1aecb727cc6c776d718f461ebb3e1ffeb.png",
+      "bytes": 705547
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

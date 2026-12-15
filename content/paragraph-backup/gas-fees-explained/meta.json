@@ -1,0 +1,53 @@
+{
+  "id": "0Qx0jsy2N0gKcGkqUqGn",
+  "title": "Gas Fees Explained",
+  "subtitle": "From One Newbie to Another",
+  "slug": "gas-fees-explained",
+  "publishedAt": "1790086800435",
+  "updatedAt": "1790007168212",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/30afbb5ad6f109a2bf4f1523fe98f2eff454752de5d70d78b54f4d9371ded195.jpg",
+  "categories": [
+    "web3",
+    "gas",
+    "gasfee",
+    "gwei",
+    "network",
+    "blockchains",
+    "fusaka",
+    "mev",
+    "dencun",
+    "l2",
+    "base",
+    "optimism",
+    "fee"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/30afbb5ad6f109a2bf4f1523fe98f2eff454752de5d70d78b54f4d9371ded195.jpg",
+      "file": "30afbb5ad6f109a2bf4f1523fe98f2eff454752de5d70d78b54f4d9371ded195.jpg",
+      "bytes": 584419
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/ce561e30d9566e2b05c983b9199735400b8d2636a6ef1f7b9bb6c46f97a0c775.svg",
+      "file": "ce561e30d9566e2b05c983b9199735400b8d2636a6ef1f7b9bb6c46f97a0c775.svg",
+      "bytes": 1884
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/75b96f1092ac9527fca7efc1094c83fd9a9035b10f781ffb39254c101598c2d1.svg",
+      "file": "75b96f1092ac9527fca7efc1094c83fd9a9035b10f781ffb39254c101598c2d1.svg",
+      "bytes": 3296
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/7268628da0850cc1e301952a28aaefdd0912c1c26ef88ebe5e39afb0acacaf79.png",
+      "file": "7268628da0850cc1e301952a28aaefdd0912c1c26ef88ebe5e39afb0acacaf79.png",
+      "bytes": 998283
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/fbdcf248ef3fd8f9c63c628dcef403b7f4baf03f538922812422849222c3a77a.avif",
+      "file": "fbdcf248ef3fd8f9c63c628dcef403b7f4baf03f538922812422849222c3a77a.avif",
+      "bytes": 45440
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

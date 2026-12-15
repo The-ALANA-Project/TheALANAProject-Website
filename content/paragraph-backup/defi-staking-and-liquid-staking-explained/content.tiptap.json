@@ -1,0 +1,654 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Metaphors are useful tools for explaining novel concepts. In our last post, we explained Decentralized Finance (DeFi) through that method. Now, it is time to go one step further and learn what \"staking\" is and how it differs from \"liquid staking.\" Are you ready 👀?"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Imagine a prestigious art gallery in a big city. This gallery has strict rules:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Only certain people can buy or lend art."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The gallery decides the prices and manages all transactions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "If you lend your painting to the gallery, you can only access it once the gallery decides to return it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This is like traditional finance, where banks and financial institutions control transactions and access to financial services."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "👇👇👇"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Now, imagine a new kind of art gallery that operates differently:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "✨ "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Open to All:"
+        },
+        {
+          "type": "text",
+          "text": " Anyone can lend or borrow art without needing special permission."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "✨ "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Direct Transactions:"
+        },
+        {
+          "type": "text",
+          "text": " Artists and collectors can trade directly with each other."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "✨ "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Smart Contracts:"
+        },
+        {
+          "type": "text",
+          "text": " Instead of gallery managers, magical frames (smart contracts) automatically handle trades and loans based on transparent rules."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In this decentralized art gallery, you can lend your painting to the gallery. The gallery uses your painting to attract visitors, and in return, you earn a share of the ticket sales. However, your painting is locked up in the gallery for a set period, and you can't use it during that time."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This is like staking in DeFi. You \"lock up\" your cryptocurrency to support the network, and in return, you earn rewards, but you can't use your crypto for a set period."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Now, let's introduce a twist to our decentralized art gallery: When you lend your painting to the gallery, you receive a special \"Art Token\" that represents your painting's value.This token is magical because you can:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "✨ "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Keep it and still earn a share of the ticket sales."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "✨ "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Trade it with other art lovers if you want to get something else."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "✨ "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Use it to buy other artworks or services in the gallery."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "At any time, you can trade your token back for your original painting (or maybe even a more valuable one if the gallery does well). This is like liquid staking. You still earn rewards for supporting the network, but you also get a token that represents your staked assets. You can use this token in other ways while still earning staking rewards."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Happy Week, ALANA Adventurers!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.bonfire.xyz/stellaachenbach",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow",
+                "class": "graf markup--anchor markup--anchor-readOnly"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Stella Achenbach"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/720d09bcc8e0ab7387ce07da1a27161a.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAD6UlEQVR4nGWUa0xbZRzG/wUcvYClLbWjlbGVKRenHRtjLZewTGBcCnHL2CcwWVRMN7cPmDj5YrKYOCPqB9EvOkMWs5gYYWuUkK2sJcMomTMSkgKeXu05pz2X9qTn3qLLDD1ohvzyfng/nJPnfZ7/877wNNTqoa4CHA7Lmd5DlxoNr+jhmBmcRjhmhKMmVVMJVHc7z+U387IsS5Ik8MLWEgSB53lui2w2K4qitAuWZXmeBz3UV0JLe/XYx5fn73z159Tb/vbqN4zQthc6zdBqVjlLwN7f8arXezsYDM7OzHi93pvf3FxYWJieng74/b67vuXlZUX7SWRZZhiGpmmoAMezRT0nD1729E/dmkKi9x97P/9jv2rACt1VcLIKOtXQ0HN8ZAPZCAQCS0tLvz18uBgIrKysLPh8CIKEw+FMJpPP53c74DhOlmUwQpNF1VqvO3366MT3n6yhvzz++Tu6yThqhe5q6LVBtxocfa7zm39t8hwviCLLshRFZTIZkiQZhuF5XvyX3QKSJIEZWk3QbITjZ1omxs9ev+a5fe8G9nrvpAVetqsGaqBXC81D7Z4Hvz6Ym5u7NTs7Pz/v8/kWFxfvFPD7/RzH5fP5XC73v6A4jhNFEfbCCSM0lcPzfY3jX7730/tjMws3Ytev3rdBn73YvV/VrwPXoMvDMJlYLIaiKEVRKIpiGJZIJGKxGEEQ6XSapmmCIBiGkSRJsaLMgGEYsEKXBdqNcLhBN3y+a3LoyJUvJu59dPHHfSq3vXjQXjRQBm2Droscz+IYThBENptNJpMEQeA4jmEYTdOpVArDsEgkQpKkJEm5XG6HgA1O2aDHAC/VlvY5KkYGX3z39x+Ea299qwfXC+Xn7MXuMmgbcl0gKQLZQBAEWV1dDYVC6+vroVAoUSAajYbD4UgkgmFYMpkkSVIxsT1kAzj0cGAPVNj1bfbS3ud07isjX4+e+MCkOtLV4OnYN6YB15DrAs9zys/pdDqVStE0LYqiErosy8o+l8uJoigIwo4ZqMGoAbMGzGow6cBaDge1YK/V9hnh8FDL+GjnhxpwDTo9HM+iKJpKpRKJhBILjuPRaBTH8Xg8TlFUIpGIx+NEAeXs2y1SwzM2rbNMZdVApbK0YLEUtWjgwKWzn77WNWmADnfrmxRNBoPBWCwWKRAqEAwGlXzW1tbCBRAEoShqR03VUGkqrTc91VAGNkNRfcGNRQdVeqgzlDQ6a4dr97jbm4cfPfpb2LoG22X/r/tKOEosykYQtj/bFlDCKYeacqipgDotVBV8mLVg2VIqspbBoavvfCbnJBTFGIbZ/So8ecVEUcxkMkp/WJaVJOkfjlEMJBZC9gkAAAAASUVORK5CYII=",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1374 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "What we call the Web3 ecosystem—a compilation of decentralized finance, tooling, and governance—can be a dangerous place. One of the first articles we published by ALANA was about vetting Web3 projects, enabling users to make informed decisions about the projects they encounter through a step-by-step process. We recently felt this guide could use a hefty upgrade with more resources attached to it, and based on the latest knowledge available to us."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Understanding the Risks"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The digital space is full of risks, and so is the latest version of the internet, Web3. The only difference here is that in Web2, you can often get your money back or file a lawsuit against a legal entity. In contrast, in Web3, where autonomy is a significant pillar, this may not be a possibility."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Part of learning how to keep yourself safe is knowing the types of dangers that exist out here, so you can foresee them long before they launch their attack. The truth is that Web3 offers users freedom, but it also introduces numerous ways in which people can be taken advantage of:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "RUG PULL"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "The project creator(s) vanish with the invested funds after artificially raising (pump and dump) the value of a token connected to a protocol."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "PHISHING"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Scammers create fake websites, emails, or social profiles to trick people into giving away private keys or seed phrases. They often approach users via social media or email, claiming they have some surprising locked funds in a wallet they didn't know of. But phishing takes on many shapes and forms!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "ICE PHISHING"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Attackers manipulate transaction approvals within the wallet UI to gain access to assets without needing a seed phrase. It is not as common, but it has happened."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "AIRDROP SCAM/ FAKE GIVEAWAYS"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "You may have noticed random tokens being added to your wallet. Some of these encourage users to visit harmful sites and potentially connect their wallets."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FAKE NFT SCAM"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Fraudulent NFTs are often sold by copying the visuals and names of legitimate NFT collections. The price will be the same, but the value won't."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "DIRECT SEED PHRASE THEFT"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Individuals who lure users to scam sites or fake apps, prompting users to enter their recovery phrase, which enables total control over their assets."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "SPOOFING"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Scammers impersonate a real project, often posing as support staff, to gain trust and access personal information. These schemes can be short-term or long-term."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "CRYPTO DRAINER"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "These attacks often happen in a way that the user is entirely unaware. They visit a site, connect their wallet to a malicious smart contract (due to a fake website, for example), sign a transaction, and this is enough to drain the wallet of all of its assets."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Now you know all the scary things that can happen. But similar to understanding that car accidents are horribly common, it will not lead you to suddenly not drive your car or walk down the street to the next supermarket while crossing a lively street. While not precisely the same situation, it is worth learning more about the dangers of Web3 so you can navigate them like an experienced driver would!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "How to Stay Safe"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "At ALANA, we believe in the autonomy that Web3 provides to us, the users. This autonomy, while it gifts freedom, also asks users to take responsibility at the same time. Your responsibility is to not get scammed easily and prepare by learning about the dangers and what methods you can use to protect yourself against them:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INVESTIGATE"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Before investing your time and energy in a project, ensure that you thoroughly investigate it. Make sure to look at their various social media accounts and how legit they seem. Ask public questions, read their Whitepaper, and be inquisitive. It is your right to do that, so don't forfeit it! If possible, try to find the founders and their profiles on LinkedIn. Investigate their past businesses, failures, and successes. Twitter remains the primary social platform for Web3-related projects. We recommend investigating the project profiles and founder profiles on there as well."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "RESEARCH"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Especially if tokens and so-called tokenomics are involved, follow up on the tokens' purpose, distribution, early investor allocations (how evenly is the token distributed), and so-called vesting times (how long are tokens locked until they are released to investors and project founders). Especially with initial token allocations, it is vital to understand how much of the token will end up in the hands of a few vs. the community or public."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "GOVERNANCE"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Decentralized governance (ruling over a protocol, technology, and/or treasury) is often done with tokens in Web3. If the initial token allocation is done in a highly unbalanced manner, it typically leads to unbalanced and non-democratic governance. You have to decide if being part of such a system feels healthy to you. It doesn't mean those communities/projects are inherently bad; it just means that an inequitable system is in place that rules the technology/project you are interested in."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "REPORTING"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "If anything doesn't add up or you feel there are elements missing from their documentation, don't hesitate to ask for their smart contract audits (underlying piece of technology often embedded in Web3 projects and protocol technologies)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TECH STACK"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Some, but not all, Web3 projects are open-source. If so, the case provides an opportunity to investigate the project's "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://github.com/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "GitHub"
+                },
+                {
+                  "type": "text",
+                  "text": " repository. If you are not a coder, you can take a look at the consistency of the development activity on the platform."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "SOCIAL DYNAMICS"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "One of the most overlooked parts to investigate is the community itself. Join their Discord or Telegram channels, review their sentiment, value alignment, and especially in hype communities, be the one demanding constructive feedback instead of buying into the buzz!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "UPDATES"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "It may sound unusual, but when interacting with novel technologies, ensure that all your computer/phone software is regularly updated, two-factor authentication is active on all your devices, and you are not using insecure connections (such as hotel WiFi) to perform transactions or similar activities. I use "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.airalo.com/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Airalo"
+                },
+                {
+                  "type": "text",
+                  "text": " when traveling to ensure I always have a reliable and secure way to connect to the internet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "MARKET REVIEW"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "If the project you are interested in happens to have a token that has the primary use case of financial utility, make sure to review its market situation and liquidity. Many tokens don't exist for economic purposes but instead for governance and introducing democratic rule over a technology stack/protocol. Be aware of the difference here. If it is a financial first token, you can review the liquidity and broader market, for example, via "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.coingecko.com/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "coingecko"
+                },
+                {
+                  "type": "text",
+                  "text": " or "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://coinmarketcap.com/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "CoinMarketCap"
+                },
+                {
+                  "type": "text",
+                  "text": ". Thin liquidity with economically driven projects is a red flag. First, track their trading volume and historical performance before taking risky steps."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "RISK OVERLOAD"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "With every financial investment, there is risk. As long as you have all the information first, you can invest, but "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "never ever invest everything you have into anything"
+                },
+                {
+                  "type": "text",
+                  "text": ". Make small, incremental investments if you are getting started on the DeFi (decentralized finance) road of Web3 through a project you are interested in. Diversify early and stay small!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In general, at ALANA, we recommend investigating and researching before buying into hype, regardless of how much a good friend recommends \"get in early.\" This is exactly the point where bad things tend to happen, and we do not want that for you. Additionally, we suggest you hold more than one wallet. Hold one that you use with trusted resources such as Uniswap or deBridge, while using a second wallet to interact specifically with new protocols and technologies to test your way forward."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "How to Stay Informed"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "You are not the first nor the last person seeking out help in the digital space and the Web3 space to stay safe. Many resources aside from our educational materials here at ALANA have been created since I first joined Web3 almost six years ago. Here are some I have relied on quite a bit to stay informed and be in the know, not just about scams but also about the broader growth of Web3:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://rekt.news/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "rekt news"
+                },
+                {
+                  "type": "text",
+                  "text": " - Reports regularly on major scams, drains, exploits, and similar in the Web3 space. Worth following and staying attentive."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.web3sec.news/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Web3Sec"
+                },
+                {
+                  "type": "text",
+                  "text": " - A website with a newsletter that sends news around security risks and hacks directly to your inbox."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.web3isgoinggreat.com/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Web3 is Going Just Great"
+                },
+                {
+                  "type": "text",
+                  "text": " - A website plus an optional newsletter by Molly White on everything that is harming Web3 and making the good people there a bit sad."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://dfpi.ca.gov/consumers/crypto/crypto-scam-tracker/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Peer Tracker"
+                },
+                {
+                  "type": "text",
+                  "text": " - The Department of Financial Protection & Innovation has created a tracker that relies on consumers reporting incidents."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.alchemy.com/dapps",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Alchemy"
+                },
+                {
+                  "type": "text",
+                  "text": " - Provides an overview and filtering system of recognized dApps (decentralized applications) in the Web3 ecosystem. It is a reliable resource for much more and allows new users to quickly catch up."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://defillama.com/hacks",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "DefiLlama Hacks"
+                },
+                {
+                  "type": "text",
+                  "text": " - DefiLlama carries a sub-section on their website showcasing hacks and the volume they have bled out of the Web3 sector."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "http://growthepie.xyz/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Growthepie"
+                },
+                {
+                  "type": "text",
+                  "text": " - An analytics platform focused on Layer 2 blockchains under Ethereum (Layer 1) that provides deeper information on most, if not all, of the L2 blockchain networks. While it is not explicitly focused on hacks or exploits, it can help you understand the broader ecosystem."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Web3 is not for the faint-hearted, but it becomes incredibly useful and valuable once you start understanding it. The reasons are straightforward: ownership of your data, transparency on technology, heightened security (especially regarding the AI (artificial intelligence) era), and democratic rule over technology and its evolution. More on these at another time."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Stay safe, ALANA Adventurers!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.bonfire.xyz/stellaachenbach",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow",
+                "class": "graf markup--anchor markup--anchor-readOnly"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Stella Achenbach"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/7fc3aea33c50a6bd17316af54a0e0185926cc425e3768272c994747e25da26b4.png",
+            "alt": "post image",
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAD70lEQVR4nGWUXUxbZRjHnwKyHjroBx8FCoMUDQOngCBrKXNzDlihMCfBxCgmM1PHEBO5mFvizUxmdCFe4K6WGWK4WKISVjPGSEubyIzEcSEkLfP0M+ectueDnvScwzmnRZeZ9iBm43fx5s178f7f5/9/nhdKoKEEGnXQ0mJ8q+/FiSbdm1p4tRQsBug0QFupqi0fanssb+/sZGRZFkVxO4ey4XOkUilRFKV9cBwnCAJo4XAZdNpqP5z69N79m9h3k8u2mo900G2E4+Vgq1BZCsBs737f6bzj8/nm5uacTufs7Kzb7Z6ZmfF4PC6Xa3V1VZblZ26XZZllWYZhQActNare180TF+zT89No5MGTX278dQj6q6GnEk5WwokD0Nx79L1H6KbX611ZWVlbW/N6vevr6263G0XRYDCYTCYzmcz+Cniel2UZDNBeAbZG5OyZV678POXHf3/y2490i360CnpqoM8EvWpotVs+2Pk7I/DC9vY2x3E0TSeTSYqiWJYVhOyhmGO/gCRJUA5dpdBhAMvZjiuTw7eujd1Z/gE/33e9HE7V5Tlqwa6GjjPdYw8f/rGwsDA/P7+4uOhyubxe79LS0tL9Jc+yh+f5TCaTTqefMYrneVEUoRJOGKBdA42nmydvfvHgy/M/uWbCt67+WgWnzfmD9ap+DVgdXRdZNhmJRAmcoGkax3GCIDAMC4fDJElubW3RNE2SJMuykiQppSgZsCwL1dBTAccM0NqEDJ97Y2qo7dKNy+5vxu8eggFznqM+b6AYbIPWcV7gYkSMJMlUKhWPx0mSjMViBEEwDJNIJAiCCIVCFEVlr07LewKpVApMOaP10GIu7H9Z+47jyOU/ndtfjd8uAWtz8Yg5f/Ag2Iasn1A0iT5CURTd2NgIBAKb/s1AIIBhWDQaDYfDwWAwFAoRBJGIJ2iKVorYDVkHL5VAQyHo60ps9QX2F5CBz9/9fvT4NQO0nzw81l17AQHroHVcELh4PE5RlPJkhmFEUVRMV+ZDluV0Oq3Mx1MZqKEUASMCxgNQpgFTMTxfBGYzYjdA61DnZ6OvfZ3NwHKR4zkcxxOJBIZhDMPE4/FYLBYJR2JELBqNZoPB8Gg0msihvH23i9RgNKktB1UmRQaBsiIwlud1ImCeGP723Knrejjm6PqYpkmfzxeJREI5AoFAMBj0+XyKP36/P5gDRVGapp9qUzVUlBU2lRY0a6BGr2pSZDRQrYVGfX7z0YYR83OO7o6Rx4//EQRBMVfp+j1kWc6OgrS7UcbifwEEjGqoKIa6YqjTQmMRVCFQ/l81Rk2eqQiOXL00LaclHCdYlt3/K+ypKmsyB8uyHMdJkvQvFl8LpB84V9wAAAAASUVORK5CYII=",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "hardBreak"
+        }
+      ]
+    }
+  ]
+}

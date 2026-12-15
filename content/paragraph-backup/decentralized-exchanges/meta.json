@@ -1,0 +1,42 @@
+{
+  "id": "7YR0iNT0Cb2M8L61wFQg",
+  "title": "Decentralized Exchanges",
+  "subtitle": "NewsFlash 05_25",
+  "slug": "decentralized-exchanges",
+  "publishedAt": "1748290866128",
+  "updatedAt": "1748290864284",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/0b469a35d0dd9eb2a44c1ace62760a2c.jpg",
+  "categories": [
+    "blockchain",
+    "web3",
+    "dex",
+    "crypto",
+    "blockchain",
+    "creator",
+    "blender3d"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/0b469a35d0dd9eb2a44c1ace62760a2c.jpg",
+      "file": "0b469a35d0dd9eb2a44c1ace62760a2c.jpg",
+      "bytes": 724232
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/4e7a3cf5db715f6080d43bb0781ecc9d.png",
+      "file": "4e7a3cf5db715f6080d43bb0781ecc9d.png",
+      "bytes": 1263699
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/0f89c49dd5fd00304d64c6a881174f6f.png",
+      "file": "0f89c49dd5fd00304d64c6a881174f6f.png",
+      "bytes": 2719771
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/6545e43127713b57945e735bfe4caeda.png",
+      "file": "6545e43127713b57945e735bfe4caeda.png",
+      "bytes": 562842
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

@@ -1,0 +1,37 @@
+{
+  "id": "0Y12mHsLPbYdg9RbCWDN",
+  "title": "The Power of Stability",
+  "subtitle": "NewsFlash 06_25",
+  "slug": "the-power-of-stability",
+  "publishedAt": "1750698989543",
+  "updatedAt": "1755613001964",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/3c5cac859ba852b3ccdb68987d0120d0.jpg",
+  "categories": [
+    "web3",
+    "creator",
+    "blender3d",
+    "defi",
+    "stablecoins",
+    "ai",
+    "aiart"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/3c5cac859ba852b3ccdb68987d0120d0.jpg",
+      "file": "3c5cac859ba852b3ccdb68987d0120d0.jpg",
+      "bytes": 748283
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/b8c9180039ca78d4a9b85254f73aa455.png",
+      "file": "b8c9180039ca78d4a9b85254f73aa455.png",
+      "bytes": 1234469
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/fea1845aea03cb7a23a538a3b080fc0a.png",
+      "file": "fea1845aea03cb7a23a538a3b080fc0a.png",
+      "bytes": 581031
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

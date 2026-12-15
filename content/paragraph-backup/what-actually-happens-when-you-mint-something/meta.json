@@ -1,0 +1,59 @@
+{
+  "id": "A3ABnz1ieQLyEPoK64t0",
+  "title": "Minting Fully Explained",
+  "subtitle": "From One Newbie to Another",
+  "slug": "what-actually-happens-when-you-mint-something",
+  "publishedAt": "1795531020415",
+  "updatedAt": "1795270477341",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/562041d498716628b9d4206567bb7c1c4ab81524c4ae8a4172f49c69bce94cd7.jpg",
+  "categories": [
+    "zeroaddress",
+    "minting",
+    "nfts",
+    "nft",
+    "artwork",
+    "onchain",
+    "blockchain",
+    "l2",
+    "record",
+    "permanet",
+    "cryptopunks",
+    "lazyminting",
+    "manifold",
+    "unlockprotocol"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/562041d498716628b9d4206567bb7c1c4ab81524c4ae8a4172f49c69bce94cd7.jpg",
+      "file": "562041d498716628b9d4206567bb7c1c4ab81524c4ae8a4172f49c69bce94cd7.jpg",
+      "bytes": 478286
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/198453ace885faec0d1b9fceecba7ee0abda529bd8a4462a1c774dfbe0b0ecde.png",
+      "file": "198453ace885faec0d1b9fceecba7ee0abda529bd8a4462a1c774dfbe0b0ecde.png",
+      "bytes": 200370
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/e6bd767df5bdeac6d3768d92744b212ea4a51067f09ceebce4f5cd1b30cdd5a8.png",
+      "file": "e6bd767df5bdeac6d3768d92744b212ea4a51067f09ceebce4f5cd1b30cdd5a8.png",
+      "bytes": 588316
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/bdfc624e1d9f3b030e2552cded60b0add14dd1b6d9cd6d26836cf4f11ff1c675.jpg",
+      "file": "bdfc624e1d9f3b030e2552cded60b0add14dd1b6d9cd6d26836cf4f11ff1c675.jpg",
+      "bytes": 90058
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/660e9a81c1b8449bf4cd9e07dba33c82c2fae00709ab7d4786a60845c71c70fb.png",
+      "file": "660e9a81c1b8449bf4cd9e07dba33c82c2fae00709ab7d4786a60845c71c70fb.png",
+      "bytes": 136412
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/fbdcf248ef3fd8f9c63c628dcef403b7f4baf03f538922812422849222c3a77a.avif",
+      "file": "fbdcf248ef3fd8f9c63c628dcef403b7f4baf03f538922812422849222c3a77a.avif",
+      "bytes": 45440
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

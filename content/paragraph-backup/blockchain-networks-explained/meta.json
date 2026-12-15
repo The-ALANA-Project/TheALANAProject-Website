@@ -1,0 +1,33 @@
+{
+  "id": "Zgbv7vyL2bG26guzZBh6",
+  "title": "Blockchain Networks Explained",
+  "subtitle": "by stellaachenbach",
+  "slug": "blockchain-networks-explained",
+  "publishedAt": "1721871007000",
+  "updatedAt": "1747082614342",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/e912633f7146b2238b9c22b741475fce.jpg",
+  "categories": [
+    "blockchain",
+    "networks",
+    "ethereum",
+    "solana",
+    "bitcoin",
+    "cardano",
+    "consortium",
+    "hybrid"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/e912633f7146b2238b9c22b741475fce.jpg",
+      "file": "e912633f7146b2238b9c22b741475fce.jpg",
+      "bytes": 862056
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/a768c32095238fec26e62af67dcbdc69.png",
+      "file": "a768c32095238fec26e62af67dcbdc69.png",
+      "bytes": 704923
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

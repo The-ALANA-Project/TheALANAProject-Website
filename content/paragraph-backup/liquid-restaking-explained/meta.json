@@ -1,0 +1,32 @@
+{
+  "id": "UBQclJHnt0Qa0FOEv6lu",
+  "title": "Liquid Restaking Explained",
+  "subtitle": "by Lutra",
+  "slug": "liquid-restaking-explained",
+  "publishedAt": "1723558605000",
+  "updatedAt": "1750111509725",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/eea452f486d06c7a2ca17b40a2baaad0.jpg",
+  "categories": [
+    "liquidrestaking",
+    "lrt",
+    "tokenomics",
+    "defi",
+    "crypto",
+    "bitcoin",
+    "ethereum"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/eea452f486d06c7a2ca17b40a2baaad0.jpg",
+      "file": "eea452f486d06c7a2ca17b40a2baaad0.jpg",
+      "bytes": 529082
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/f52aaf337da04e4f534de617478f4ebc.png",
+      "file": "f52aaf337da04e4f534de617478f4ebc.png",
+      "bytes": 711627
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

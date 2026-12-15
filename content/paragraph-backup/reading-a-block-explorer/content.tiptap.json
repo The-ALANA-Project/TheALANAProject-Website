@@ -1,0 +1,2032 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Maybe you sent crypto and someone sent you some or you minted your first token. Either way, all you have to show for it is a long string of letters and numbers that means nothing to you. Let’s figure out in this short article the meaning of this string and how to better understand it and blockchain transactions in general!"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "The Tool"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "By the way, your reaction is normal. Blockchains are transparent by design. Every transaction, every wallet, every token transfer is recorded and visible to anyone, and each is made unique by a single identifier called an “address.” The only problem, though, is that “visible” doesn’t mean “readable.” Not without the right tool."
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "italic"
+                }
+              ],
+              "text": "That tool is a block explorer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Think of it like this: a blockchain is a massive public record book. A block explorer is the search engine that lets you actually find things in it. You paste in an address or a transaction # (hash), and it translates raw blockchain data into something a human can understand. Balances. Transfers. Fees. Timestamps. Everything that happened, in order, with receipts."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The most popular one for Ethereum is "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://etherscan.io/",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "Etherscan"
+        },
+        {
+          "type": "text",
+          "text": ". If you’re on Base (a layer-2 network built on Ethereum, which Stella Achenbach covered in her "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/blockchain-layers-explained",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "blockchain layers article"
+        },
+        {
+          "type": "text",
+          "text": "), you’d use "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://basescan.org/",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "BaseScan"
+        },
+        {
+          "type": "text",
+          "text": ". For Solana, there’s "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://solscan.io/",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "Solscan"
+        },
+        {
+          "type": "text",
+          "text": ". Different chains, different explorers, same idea."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A block explorer is not a wallet. It can’t move your money. It can’t reverse anything. It’s read-only. All it does is show you what actually happened on the blockchain. Something that has never existed in Web2 and therefore feels like a small learning curve to most of us."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Let’s walk through the main ‘ingredients’ you’ll see when you open a block explorer together, so it feels less intimidating to do it when you need it."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "The Address, Your Blockchain Identity"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "As mentioned above, an address in the context of blockchains is like a mailbox. It’s where crypto gets sent and received. On Ethereum and other EVM (Ethereum Virtual Machine) blockchains, it looks something like this:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "code"
+            }
+          ],
+          "text": "0x1234...abcd"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A long string starting with “0x” followed by a mix of forty letters and numbers. Every wallet has one. Every smart contract has one. If you’ve set up a wallet (and if you haven’t, check the ALANA "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/web3-wallets-your-keys,-your-house",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "wallet guide"
+        },
+        {
+          "type": "text",
+          "text": "), your public address is what you share when someone wants to send you something."
+        }
+      ]
+    },
+    {
+      "type": "paragraphEmbed",
+      "attrs": {
+        "src": "https://paragraph.com/@the-alana-project/web3-wallets-your-keys,-your-house",
+        "data": "{\"post\":{\"id\":\"C0hTiduv9UR7TOwi2ca9\",\"slug\":\"web3-wallets-your-keys,-your-house\",\"title\":\"Web3 Wallets - Your Keys, Your House\",\"cover_img\":{\"isHero\":true,\"img\":{\"width\":3445,\"height\":1722,\"src\":\"https://storage.googleapis.com/papyrus_images/d4feb3fa8d69cca57c504e98d425c304.jpg\"},\"base64\":\"data:image/png;base64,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\"},\"publishedAt\":1740425400842,\"post_preview\":\"There are sufficient articles on Web3 wallets, but I felt a simplified explanation that was highly relatable was missing. In this unique approach, let's imagine the Internet as a vast city. Web2 is the older, centralized downtown area controlled by a few major corporations, while Web3 is like a new, decentralized suburb where residents have more control over their properties and interactions. It's literally the cool kid's corner. Let's see which metaphors are relevant for capturing a Web3 wal...\"},\"blog\":{\"name\":\"ALANA's Blog\",\"lowercase_url\":\"@the-alana-project\",\"logo_url\":\"https://storage.googleapis.com/papyrus_images/00e93324db397232b59d6fad530d1a09.jpg\"},\"hasCoins\":false,\"supporters\":[{\"avatarUrl\":\"https://storage.googleapis.com/papyrus_images/c55026723d5ad81d36da90c450165653.png\",\"userId\":\"nSHIzJ6CM2UVOYQ9W5q7\"}],\"supporterCount\":1}"
+      }
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "When you paste a wallet address into a block explorer, you’ll see:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The balance (how much ETH or other currency the address holds)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A list of all transactions (sent and received)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Tokens held by that address"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "And any additional interactions with smart contracts"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/fc60acebb328b88e544e3a2ea766fe2b2a92aa975e4f3efa8e095c66579a9575.png",
+            "alt": "",
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAARCAIAAAAzPjmrAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFLElEQVR4nI2Tb2wTZRzHz3f6mjea8MbEFyTqC02UGIwBzKJmYniDCINsSuYEZDqJUAhjImQEGDBl/GsHY61wXUehu3VXSv+su7XrbFfWlrt2u+vawnpde9fdXXd3db2yPmYtwUF44Te/5Pklz5/v83me3w8CFUmSmEim8KkETk7jRMSBBTIMBwBYKpeXymWwQvFEEkWtNvvwC2G8g4TDUdRis9kdszTT1HRcEEQAACTLMgCgvmHX+o01jT/sSWcyS+UyvyDnBWEuGeeymblkvFAoAACUiux2u0ZzraPjvMPh0Op0CDKIoha9Hg74MDoVJ/AASYYDfo8VRatboBSdFSW5pfm3HTt3HT3wS++Vy/CNngEDfOXUyX1bNrfUffN97Wf+0VEijJNEdJ7LxxPJeCI5TVLpdKaSP5YksUttgF55F1q1Fnr1Pej1ddBr70Gr1uKRGY4ToCyT4zhBe63/RPvpX/f9eHD37oN79xxXHTiuUp1sa/v98KH21iNet9vrHSenyLks8+hxOkVns0wuRc9lmVwimZIk8YLaCEGrIegtCHoTgt6GoDUQtGYiOMXzFYMskwuGw5evanbU77pnc96zOW0Ol80+jKJWp2s5sTmxQdSKDFkHEORc161e2JJl2BQ9l6LnBEFcLCqiJBWLhXJZKRYLPJfNMbOyxFVPrhDwCzgRRYbQ6isvcHxeyIuSLEqSLBeSyUdanS4SicpyoRLLEiVZlgs8L8Bw37nznT5/YJbOMCyXorOxWJyIkCQ1U0WEMnNZUSqY+/s3bfik/ZCqQ3Xg6w/en8FDAIBSqQQAoOm0TveX2+PJC8LKcqr+4eEjbes31uzd19J27ARN08+mFovFLJNj2fmnBlaTqWln3amjrT2XLzkQhGOYZ0tZNndV3d3VddHlwnienyJJnCCYygKeF/z+wMjIiNfrHRkZCQaDLzFg2fn5HIcTUa3u5uCgeajvFu71LBYKpVJJUZRSqUTTadPAgFanc7kwiqIcDieKWigqVjHgFUV5AeslBHmxEPaPqxrrOo+1tjZ+Z7z0JwBPm0vfb3xIRG/ethnNmMsbChExHMdvG+9imKdKIMuyskIvMeA4oSBLbUc6Pvpw88WOC0Ztj7nfeN9sRgz9JoOhvaVZVb/97P6fzuxvUdVvv362I/gQD4XCOBGZDIbiiWQ6nVkZy9WVoqdJiqJiHCcslynHL/wjCxC0CoKg1W+8U/dV7ZYvvmxuaNi04dPNNTXNDQ3bamsbt25tqtv2+cfrfv624fSZc5rrN6739Hapu6mZ+HyOY9l5ll2+LE2naTrt8XhhGEZRC89XDKpDKjUbnHB7Rp02q9VqdaJms298XJJEAMrVWvo/ouk0ggwajXcoKsayy/37n0GWYT1jf59oP2212QAAQ7axyPTMgriAotYMwz3ASQCA2+OJJxKyLDMMUyoVE4l4lsktFpXF4tPXt7smQkRMURTE4mbZ+ecIaJr2+cPnL/ZZHeOKsrjcd8igKEm9sCUYImEY9vl8fn9ArdbAMKzV6ZIJMuDDTKhb12+zuyYqrMDj8cYTCQCAa8SdStEvGKTGfKGOS333XX5FWQyFwnq9QZRkjXYwiFM6nRbDsAeTDzo7/1CrNVfV3cnEtM87fHdotFtnNqFuUZKqiARBLJXLFosVJwhRkp4j8E8SGu2g3TWRF/IUFbNYrIIg3rxti0RnEATx+f2TwVBPT49er4f1hmRyxu8f05ucJtRtGBjGCfJJ6QmGYQMIIssFDMMikWiV4F+c4wVJIzmILAAAAABJRU5ErkJggg==",
+            "nextheight": 367,
+            "nextwidth": 700
+          }
+        },
+        {
+          "type": "figcaption",
+          "content": [
+            {
+              "type": "text",
+              "text": "Wallet address page on BaseScan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Addresses are pseudonymous. That means anyone can see the activity tied to an address, but they can’t automatically see who owns it. Your wallet address is not your name unless you provide an identifier on purpose ("
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://ens.domains/",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "e.g., an ENS domain"
+        },
+        {
+          "type": "text",
+          "text": "). It’s just a public-facing identifier. Some well-known addresses are labeled by the explorer (e.g., exchanges, famous smart contracts), but most aren’t."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "One thing to keep in mind: you might have multiple addresses. One for your main wallet, one for a hardware wallet, one for a specific project. Each one has its own history."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "The Transaction Hash, Your Receipt"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Every time something happens ‘onchain’ (abbreviation for ‘on the blockchain’), it generates a transaction hash (also called a tx hash or TxID). It’s a unique identifier for that specific transaction. It looks something like this:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "code"
+            }
+          ],
+          "text": "0x8badf00d..."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Another long string. When you paste it into a block explorer, you get the full picture of what happened. The key fields you’ll see:"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/08cdfb67a37e7faac870c14f3adfbf4bf5060ec9af91368ef0bd82eaefb5fc6c.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAASCAIAAAC1qksFAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEU0lEQVR4nKWUf0wTZxjHL0umCXMqLFNhoOiiSxwuy5y4LTiNQMAF+TFLAwMEwjZhy3RjCWMLlOEKuvCjJV5R28o10lqt0Sop1cW2NN21B4U7WgMlwet1QH8xuJMlkCsJpUt7rDTCyJJ98/zx5n3fvJ/3fb7v8wA0Tbtdf2CYRXFPbX5qhWEYkt4zGIfo9URR1E2pjNvUzG1qbmvn/drSykRbO6+e06C4e1cqkzc2XrTb7ZWVP7LzqwKBZWB+YX7foZMAENV8ua3n0WOV+hGCoNjwiNPlXjeGh60IYoaNJgQxRwZsNKGoZXR0DEHMQyimfqzV6Y2zJAks+mggpE9Z7LwzLE5DQyCwTFGk0+V2OCbWDY/H6/F4wwOny+3xeL3eGWbsdLk1Wp1OpyMIh8MxAdjtDpL802TU5+TkfFZcmpbJutwuut51h6Z9gf+gJb8/Mmjax0QgEGBuAzgcEyhq0Wr7hlBsHMef2ScGhqy2cdyKmmVicbdI1HXtmkQolIhFIhAUXukQgaAIBK928IRXOu7LumGNZsCgNxsMAwb9cD9C/aNZksTtxApgCMVudEFy+W0MwwKB5UVfkN8j7wYAIPH16I/fSUp9//ChhPictJMlrDPlbDbrk4zstNTivFzBJS7I/ZnPqYP4rXxOnawTjHwck+QgAEGQtnbe/MJC5DJqNm/fvvNsQWFB+omcYx/WlJ99ZnsawtPhPcxV/k0rAI/Hi2EWUCB4otVGLk8RxEdJ7x1PPnogcfeu6GhWVtaFLz6vKGC31NZA/DYBtxHity766EWfLzIiT2C+QBBAEA4sKEvkl5+Z9t4SC6XQDfUD5UOF/M5NSC6BlLdv6dUq3DZiNfdbzf30hloF2GxjSqUyZMCLPyTwP7QCcLrcFEUxUzS9mt8NtBQCr5uW9VM0MjoaNiDMgDWaU8fSP0g6mpGSnn0i8/jhlIyU9CMHk0tO5/I4P/E5dVMEEYnZyAMMs0CQRCqTq1SqMEDZDb25c09s9J7YrfFv703aH3cgbusbO6Lijrz1blF+FsNoqa3Rq1Wh7ctrXzBLkqseDKLoIIrCMIxhGMOYmZ7uUSjqv6qqriirKi6qKqm4UPEl5/z52q+/OVdYUlt5rrnme1kn2KuQ69UqfW+PUfNbr0LudTpfBJAURRAEc7pO16fR6hhLlvz+B0pl/KtbYl6OiQJiYrfFAgDw2uZdAAC8sjnh0sVf7sulRu0TWSco6wQlHTyFWCjp4E3a8TCApCiSooIAHMdNJlM4OTRNL/n9+t6eclZe8v59CZteKsvKLDuV2l5fM/i7oa/3IW4bCbu9phetahXAFBoESXA8yGe8kl0VMF12EwDsjd52MHF3aXaWQiyE+K0Qv1XAbQxVXLBDNFV/63VOrS3s58/ngoCwyTAMR/LHbbYidv7pzMwfqr+rra5m5+aVFhZeFwjGR0cm7bh9bAy3BQdTBDFpx/+am1tbaG53sI3/Dbx/Lf5Cij7UAAAAAElFTkSuQmCC",
+            "nextheight": 837,
+            "nextwidth": 1493
+          }
+        },
+        {
+          "type": "figcaption",
+          "content": [
+            {
+              "type": "text",
+              "text": "Transaction hash details"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Status"
+                },
+                {
+                  "type": "text",
+                  "text": ": Either “Success” (it went through) or “Fail” (it didn’t). A failed transaction means the blockchain tried to execute it, but something went wrong. Important: even if a transaction fails, you still pay the gas fee. More on that in a second."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "From"
+                },
+                {
+                  "type": "text",
+                  "text": ": The address that initiated the transaction."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "To"
+                },
+                {
+                  "type": "text",
+                  "text": ": The address that received it. If the “To” field shows a smart contract address instead of a regular wallet, it means the transaction was interacting with a contract (minting a token, swapping on a decentralized exchange, voting in a DAO)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Value"
+                },
+                {
+                  "type": "text",
+                  "text": ": How much ETH (or other currency) was sent."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Block"
+                },
+                {
+                  "type": "text",
+                  "text": ": The block number where this transaction was recorded. Think of it as the page number in the record book."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Timestamp"
+                },
+                {
+                  "type": "text",
+                  "text": ": When the transaction happened. Exact date and time."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A fun way to look at all of this and its workings is txStreet, an early tool that helped many newbies like us to visualize how the blockchain works:"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/6cda0b68fa8813f5e597abffa96558c15af475d25d316b46c96df549981cf7c7.webp",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAATCAIAAAB+9pigAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAEHklEQVR4nI2Uf0waZxjH3T9z+2f7e/1nWdkRjdFtkRXXWldxsbXV+nNb1rqdFT1B5OBQUEFFtNYf+BOP4+CoiHSgVKreKNWROKcoFm3nSGVLKtqlydSsIWuaOlNSt9irq4kmvW+evHnukvf55Hm/z/tGcDgcJpPJeK0A4FxGeuLJk+zjn8V8FMcAgNdvYTBSU1Mj3j2gz/OTz/DT9iIdFHLBS9zzWTmZ2XkZubuRmZ13PisnKzM3JyevhC9Izzj7xank1LRzp0+nHKwWcVDvMY4UwEUfJMVEmyo+GVN9bbxcLpUBABAfw0xPfD+FfTSFfZTDYkQzgaioKAzXc0vAC2dTlQPqms76CDqKjIzkcDjvfHgk7nody61OM10p5gkAAGAymR/Hs06wj7HZ7Jg4FgAAsbGxHd0anrD4ywsXy1pksBKmBYhKjGalHztTmp3kqk+eahFNGPTEVVgsQSSySnlDpbxBJldKKutEiFRWJbfa7EKYV8jlF3L5qsYmWgATSfaMzpI+N4hDRVpeM97cq8MxXK/V4dq9hFptNsLl7BcgYr7cwJcbwGIuLcDdeyt3g89XNh6COJTbKs8UO69dQ3crYoQWI6gE0xm1OryjtcU5ZlIqa0TWkMgaKpLW0gI452/e+2t5cuVnEIe0o+b1P//ou2rpRQ37m6A+0XaF09QBy5ukjn8rhp/TBdjIoYFRi3PBBeIQTyv0Lri9Xp93/lW4JyZ1BgLtVNkUCaRWVS2tFmj8Ao2/lCegBQgEAsFgcPXRGohDIA7N/Ta3ubm5s7MTDoe3trbC4fD29jaG4YGukt8dQv9Es0QuE6I+GF0oECC0AC7feCB0/6fg7hGBONR/0zo5NT3tmZv2zM3MemdmvU7XhB7rDNi+fTaS73K0qtEeZHBLbH1cJKF3DyykzTRsIn1OCtBm7Hg5Ni8cppJxh+kHvVwnzUd7ehFlm2TwiWTwSRFSQwvg9/uXl5fXNh5QAHVfJ+WqzkDsmowROgOhUV68rlO0133V0GiUIaLiekexys4r/I4W4NbCj/f/Dk6teijAFUJNFaUmB8P1mq62vg7BkrlqyNzXre4uq26U2J/K7E+5iIIWwHzDbL5hpqYI3OtA09X1ckwxorVeZmuvnusB77hF3xNquLZVMryN2P+h68Hi4uLSr3fWHj3c74F232VuV55Qwd8MmyBSFo+jvZVVDXD/Oty/XlpGb4rGF9yrj9dmHngPNdmCqn9xiJ3NNUNGY2hE4SFRuFxaqp4oVbsLIOiwem/sxZ4GRm1GO0HeJg8xGSPGrFqPo9JD1t4yXbrdU+EbaUKUbWJLSGwJHX5EScmnPj2ewEpgv/n2W9SfpRda3Vh51cH/TxCuJ9D6KiHcopDM43mXy/O13e2Isk3qCJcPP4MkhzwV/wFWnWeJsNz/lgAAAABJRU5ErkJggg==",
+            "nextheight": 437,
+            "nextwidth": 720
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://txcity.io/v/eth",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "Blockchain Transaction Visualizer — "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "http://Txcity.io",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "Txcity.io"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Think of the tx hash as your proof of payment. If you ever need to verify that a transfer happened, this is what you share. Not a screenshot. Not a ‘"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "italic"
+            }
+          ],
+          "text": "trust me"
+        },
+        {
+          "type": "text",
+          "text": ".’ The hash it is."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "The Gas, Your Cost of Doing Anything"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Gas is the fee you pay to use the blockchain. Every transaction costs gas. Sending ETH costs gas. Minting an NFT costs gas. Voting in a DAO costs gas. Even a failed transaction costs gas. Why? Because every transaction needs to be processed and verified by the network. Gas is what compensates the validators (the computers doing the verification work)."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "On Ethereum mainnet, gas can be expensive. On layer-2 networks like Base, Optimism, or Arbitrum, gas is much cheaper. Sometimes fractions of a cent. That’s one of the reasons many projects (including some of us in the ALANA community) build on layer-2 chains."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "When you look at a transaction on a block explorer, you’ll see a few gas-related fields:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Gas Price"
+                },
+                {
+                  "type": "text",
+                  "text": ": How much you paid per unit of gas (measured in “gwei,” which is a tiny fraction of ETH)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Gas Used"
+                },
+                {
+                  "type": "text",
+                  "text": ": How many units of gas the transaction consumed. Simple transfers use less gas. Complex smart contract interactions use more."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Transaction Fee"
+                },
+                {
+                  "type": "text",
+                  "text": ": The total cost. Gas Price multiplied by Gas Used. This is what came out of your wallet on top of whatever you were sending."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Since 2021, Ethereum uses a system called EIP-1559, which splits the fee into two parts: a base fee (set by the network and automatically burned) and a priority fee, or ‘tip’ (paid to validators). You’ll see both of these on Etherscan. The base fee varies based on network activity. As more people use Ethereum, the base fee increases. When it’s quiet, it drops. If you pay an additional fee, the network may prioritize your request."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The practical takeaway: if you’re not in a rush, you can wait for lower gas fees. Etherscan has a "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://etherscan.io/gastracker",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "Gas Tracker"
+        },
+        {
+          "type": "text",
+          "text": " that shows real-time estimates, and there is also another public good that can help with calculating gas fees in advance: "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://cryptoneur.xyz/en/gas-fees-calculator?usedGas=266996&txnType=ENS%3A+Register+Domain&gasPrice=standard",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "Cryptoneur: Empowering Crypto Entrepreneurs"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "The Token Transfer , All That Can Move"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Here’s where it gets interesting for us as creators."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "When you look at a transaction, the ‘Value’ field shows ETH (or the chain’s native token), the fiat value (e.g., US dollar), and even the historical fiat value at the time of the transaction. But most of the actions on Ethereum happen through tokens like USDC and DAI, which are ERC-20 (fungible), and ERC-721 tokens (non-fungible), which are most commonly known as NFTs. If you want to understand how these token standards work, the ALANA article on "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/tokens-and-standards-explained",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "tokens and standards"
+        },
+        {
+          "type": "text",
+          "text": " breaks it all down:"
+        }
+      ]
+    },
+    {
+      "type": "paragraphEmbed",
+      "attrs": {
+        "src": "https://paragraph.com/@the-alana-project/tokens-and-standards-explained",
+        "data": "{\"post\":{\"id\":\"QacBfnJu6hSL9v7sk2kj\",\"slug\":\"tokens-and-standards-explained\",\"title\":\"Token & Standards Explained\",\"cover_img\":{\"img\":{\"src\":\"https://storage.googleapis.com/papyrus_images/a97ef044779d2e6265c28a0bf514277eb74d8ddcacf63661185ee5388999ad32.jpg\",\"width\":3828,\"height\":1914},\"isHero\":true,\"base64\":\"data:image/png;base64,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\"},\"publishedAt\":1778681565844,\"post_preview\":\"The word \\\"token\\\" reminds me of coins or arcade games. So when I first heard it in the context of blockchain technology, I had a light reference, but I didn't feel I fully understood its meaning either. While the term seems obvious, I believe it actually feels rather vague. So let's start drawing a complete picture together, by unearthing the history and meaning of tokens and what exactly token standards and token usage look like in the blockchain world.A Brief Origin Story of TokensThe word \\\"...\"},\"blog\":{\"name\":\"ALANA's Blog\",\"lowercase_url\":\"@the-alana-project\",\"logo_url\":\"https://storage.googleapis.com/papyrus_images/00e93324db397232b59d6fad530d1a09.jpg\"},\"hasCoins\":false,\"supporters\":[],\"supporterCount\":0}"
+      }
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Token transfers show up in a separate section on the transaction page, usually labeled “ERC-20 Token Transfers” or “ERC-721 Token Transfers.”"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "For example, if someone bought a piece of digital art using USDC, the main transaction might show 0 ETH in the value field (because no ETH changed hands). But if you scroll down to the token transfers section, you’ll see the USDC moving from the buyer’s wallet to the seller’s, and the NFT moving from the seller to the buyer. Two transfers in one transaction. The ETH value looks empty, but a lot actually happened."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This is why checking only the “Value” field can be misleading. Always check the token transfers section to understand the full picture."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Something else to keep an eye on is the token’s contract address. This is important for safety. Anyone can create a token called “USDC” or “DAI.” The contract address is what tells you whether it’s the real thing or a fake. Block explorers like Etherscan mark verified, well-known contracts, but it’s a healthy habit to double-check:"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/bec6be52106ee31107cf95f16c94ee50a540618206f7fb56e913f67d6be4b3f6.png",
+            "alt": "",
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAARCAIAAAAzPjmrAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEu0lEQVR4nHVU3W/TVhy9b9PGHzBNQnuYNO1lD/wXaNKkTdMEL2OwAWIwVYKxFgQUOnUFVkILXTVoOy20ST9HEtVJ06QloTXOUiBOmybFSUhsaFwSh+Taia8T15HtKTYLH2JHP1lX9+v4nnPuBbquK4qymWM3kswjhkk8SiwEV6LraV3XGo2G/jryhcJiIDDv82OYZwnHvT7fLDY77/M7Xe4lPLyEEzMzznyh0N7e5/OFjJ0bQNf1m0MjH3/y6Vdf710OhVRNK0GhIkqqphmlqpqqGNB1PUKSk1PT3b/2BINBq9W6GFgK4KTbjfnmXfk8zRWeRsl/MunEon+O5wVzLaiKVRfm/fLzL344sO/apUszo7cWPVjQjYXuLNxfCmbSqXyByxcKZlEUlUhsREgyk81Go6tUMrOZ21oI3AM7doH3dgHwUbOxYxcAO8em5kSxspljActuZWnG/ufIwT17j+3ff+LwIUt399TIsOOvEfvAtYeh0LN8IZVKZ7L0Zo41K1/gzC/DPOE4jgivAvAhAO8D8C4AHwCwE4B3rg5OSKjKME8AQigejw8PD+/e/dn09Izfv+B0uhwOpwvzBAkCc895PB6Hw4lhHu+8d9TusAxO5AtcGUKOK5ZhExzHyXJN0xRNU2S5pqqyqsoIicYgBDwvMPRju7Xf47L6/f65eR+GYTeGhixXLGurqxBCmmYghKiJF2ta4LhiqVyqyzLLPss+zmaM8ni87tm5JwzzggAhxHHFK1f6Yuvruq7XJAkh1HIVIenm0DBBECbHG6GyDt88cuC72IOH99yz19uPX28/Pnj65z86T9ktl0Neb12WEUJAUZQyhEeOHWtra2vv6GjvONXb29vTc9Fqteq6hhCiKArHCYIgksnkqxyNRmOkr//bPd8f/OZod+dvl3/pu9hl6emyWLouUuSDhqpub8uKojRjCiFcxvEISTqcrggZbTQahiDNvaqimEqlKYpKpdLR6CrLsi2CuixDCGuSVJNqFaEi8Hz5eUng+aogGDJI5rQmgamJ/jZURfH/hkwF3jqkKMqbBNvbcqlc4jjuebFoxsM8RBlCnhdeLbOf5wWOa840neR5wfSc4zizpy7LLwku9Y8BAPYd7JiamvR4F672D5w80xkILpkmKwZazrf8N6C12ncCgXPnOs9fuHDb4cBxIl8ovCR4mst3nO2dnLrtdrvt9nG/fwEhVJdlVWuufwPmy0EQxMT4RDB4NxwOT0/PxOPxDYqKkNFAIEglUxEy2lKvSVCTJIZ+PDR0Y+D3gS02t0Fl8HCMJB9usTlmM1+Cgq7ra7FY62eNy5F9XiwKfFONeDy+jOOK0kBI4nmhJtWMTL/iQV2uZ2lmwrE4OumtiqgMeQzz+APE31gwkXh0a8wWXQmd/fHkicM/Wc6czyTWUkzONu3zBlZGJ700w+q6Fl65b7ON22zjYzY7TdOmti8JqqLYDGKGJqPrNM2YttdlmeerqqbdnXWNdJ270Xm6t+3o4OmOmcF+/4StIkoQViCsmBuVIVyLxSJk9O7y8mYul8nSrxGYx0wmk/F4PJVKmzEw35kyhFVRbIaqVqvV67V6vQwNXf5D2SiOK1LJlKk+lcysrydaHvwLVtdCGuh+YOkAAAAASUVORK5CYII=",
+            "nextheight": 364,
+            "nextwidth": 700
+          }
+        },
+        {
+          "type": "figcaption",
+          "content": [
+            {
+              "type": "text",
+              "text": "NFT token page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Internal Transactions, The Hidden Layer"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This one confuses people the most and understandably so."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "A regular transaction is something you initiate: you press “send” in your wallet, and a transaction is created. An internal transaction is something a smart contract triggers as part of executing your transaction."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Let’s say you interact with a decentralized exchange to swap Token A for Token B. You send one transaction. But under the hood, the smart contract might make several moves: pulling Token A from your wallet, sending Token B back, distributing a fee to the protocol, and maybe sending a referral reward somewhere. Each of those is an internal transaction."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Internal transactions don’t have their own tx hash. They live inside the parent transaction. On Etherscan, you’ll find them under a tab called “Internal Transactions” on the transaction page."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/2b4defa8fd9fe742178e9b9b5167c0f4e2abce7c9fe9c3c7e2e20c14ebd11da0.png",
+            "alt": "",
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAARCAIAAAAzPjmrAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFJElEQVR4nHWU7VMTRxzH87Kvnc44duof0JlOX3b6pn3T2tZCLfRBrUXFWnCqomCnUFooj/KgoJgcJmnMHZpwkkMh5uFEjjBHinAj5qDhEEgg3ERzF4RLuWwSbmHMdQK2WtHv7OzMzu7+Pvv77XdXA+EaQdh0yJVLxmvMhM/joS02MhwWVTUNt4hh7pnRDjPaYbHi1utdZrQDxwmLFdfq2oe8IzbihsWKT83MfbTrSGj+4WYEDYRw2/adr29/Iyf360QqCSGU44mNaGuqqkK4llIUCCEACQASViuOIEj5bxX91MCFCxftdruNIEx/GEl378wMR9PU2NiIh+pDTaaNvRlpIkL01LHyoqISG0FodYhWh5hRTG8wanVIS2uryYzOh3jnzZ4Hfi6ZSgmCsMCHF/hwRBAX+PB8iFeU5NGTtZotsvVSAIAFPpIBtLXpv/pm/74Dh9r1xpbWtna9UW80teuNbdoMz+nuc7r7KMqDWe03b3kiQjQiRBf4yL+9SFLDu3KP5+b9lL339Of7irP3nv7kyxM+dmppWYoI0QyAm542GM1nG5p97ATtHR4dvbe10d5hWzfZNzAiioubjIgQXVqW5DgAIKGq6XR6TVGSoVDQ7/eFQoH/1mgkKUaStxEEUV+mQCBYVvbLyOgohPD/174mx0FFZdXebw9YrLiPnUgpCgBJOQ5SihKLrYTDgihGRTGqiUaX+6mB7/LyamvrTFdMdrvjecCjSERvMHq9XgDAC2wIYWlZ+Ycff7rvwMHCwh9Zln1+agOwKIqLGlFcpIe8GIb1UxTLshsnfSaeD2MY1tDYZLc7eJ6nh7wuN8nzYVVVV2TZPznJsizHcWxG468EDNJD1VVV9TW14/4pkFrd9GVKUSKCODMbuGwwnW/VOdzUJDfdT1EWK85xU6qqSlJso/ovEYQwIkSfAWZmAxiG9XVb5qd9cfmxqqZVVQUA6I2mSW7aiN60u+mbzkE/F7jv85nRDo/Ho6rq0rIkSbGtj/HFDCQp5nC4+ylK89pbmxYuq2jEMOyS7nKv3YliFpeb7Om1m1HM5SY7u7rd5B03eaezq9vHTvB8OLTAB4PzweB8IBDk+TDLjtNDXq/3z4fhR5IUk6SYBoAE3nWjqu6sZse7G/G3lVe3tLS2VtXU2wjiXMsFg9Gs1bVXVFZbrHibFrlq6bRYcXPH1blQCAAgx0EylVpV4KoCU+vrzNj9dr3B4XInU6mnADmewPVIYU52+dH9jafzLRfrhpw9q8mk+kqlnx94XbcGe2/cIfAek6GppOjonqwz+YdNzY3dhvZQICjHgSa1vl5W8MPbb+x4Z+ebBTl7gn5/za8VgiBMcAF2PHOZAySpP3++6dTxyiMHqwsOIRVl/UTXiiyP+cZWZJljWW6MCQdnva5bn733QU1R0exf7MzEBEPTi9HFzRIBFzlUUFTXed2xvLykqiqKO692uWdnHxSXlAzfvct4qF3vZ+dm5eVm5SGNzY8jj56k0zNzcw2NTbW1dcUlZ0xm9Ek6k5beYDhVXMJNTz9Jp5elv5+WSJIk5v5kfQva46LjcVlV0xYb2eOi54LBhsYmhmHkONCZCBR3Gjp6bw8y62sZE8/xC3qDEUGQysrfrVZ80zwYhjU1NW98vUAQhKeAeFy2u+nd+4vrW9CoKEIIz2mvoRYHwzC7s7IJghDEpfzj1d+fqDlZek5nvK4oqwAkuECgoPBYQWHhFzk51TU1ACQgXPu5tPRwfj4ACUmKiWJ0E/APFZfQhxZH0kAAAAAASUVORK5CYII=",
+            "nextheight": 373,
+            "nextwidth": 700
+          }
+        },
+        {
+          "type": "figcaption",
+          "content": [
+            {
+              "type": "text",
+              "text": "internal transactions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Why does this matter? Two reasons."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "First, if you’re expecting to receive ETH from a smart contract (such as a DAO payout or a refund from a failed mint), it might appear as an internal transaction rather than a regular one. Your wallet balance changes, but if you’re only looking at the main transaction list, you might not see where it came from."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Second, internal transactions are where more complex activity lives. If you want to understand what a smart contract actually did when you interacted with it, this is where you look."
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "italic"
+                }
+              ],
+              "text": "You don’t need to understand every internal transaction. But knowing they exist, and where to find them, helps you not get confused when the numbers don’t seem to add up. At least that is what I am doing ;)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Putting It All Together"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Let’s walk through a real scenario. Say you minted a membership NFT using a smart contract (exactly like the process described in the ALANA "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/webinar-recap-or-no-code-smart-contracts",
+                "target": "_blank",
+                "rel": "noopener ugc nofollow",
+                "class": "as md"
+              }
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "no-code smart contracts webinar"
+        },
+        {
+          "type": "text",
+          "text": ")."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "You’d see:"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Your address in the “From” field. The smart contract address in the “To” field. The tx hash as the unique identifier for the whole thing. The gas fee you paid to process it. An ERC-721 token transfer showing the NFT moving from the contract to your wallet. And possibly an internal transaction if the contract distributed part of the payment somewhere else."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "All of this is public. All of this is verifiable. All of this is permanent. That’s the whole point. Blockchains don’t ask you to trust anyone. It asks you to verify. And a block explorer is the tool that makes verification possible for anyone, not just developers."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Where to Start"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Pick the explorer that matches the chain you’re using:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Ethereum: "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "http://etherscan.io",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "underline"
+                    }
+                  ],
+                  "text": "etherscan.io"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Polygon: "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "http://polygonscan.com",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "underline"
+                    }
+                  ],
+                  "text": "polygonscan.com"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Base: "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "http://basescan.org",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "underline"
+                    }
+                  ],
+                  "text": "basescan.org"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Optimism: "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "http://optimistic.etherscan.io",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "underline"
+                    }
+                  ],
+                  "text": "optimistic.etherscan.io"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Arbitrum: "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "http://arbiscan.io",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "underline"
+                    }
+                  ],
+                  "text": "arbiscan.io"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Solana: "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "http://solscan.io",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "underline"
+                    }
+                  ],
+                  "text": "solscan.io"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Now go find your own wallet address. Paste it in. Look at your transaction history. Check the gas you paid. See which tokens you hold. That’s your first read. And once you can read the chain, you don’t need to take anyone’s word for anything."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "And whenever you need a hand, the ALANA team and community are always here to help. Just reach out on any of our channels (listed below)."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Happy Week, ALANA Adventurers!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.linkedin.com/in/sogandnobahar/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "graf markup--anchor markup--anchor-readOnly"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Sogand Nobahar"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/fbdcf248ef3fd8f9c63c628dcef403b7f4baf03f538922812422849222c3a77a.avif",
+            "alt": "post image",
+            "title": null,
+            "blurdataurl": "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACkQBADs=",
+            "nextheight": 100,
+            "nextwidth": 100
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

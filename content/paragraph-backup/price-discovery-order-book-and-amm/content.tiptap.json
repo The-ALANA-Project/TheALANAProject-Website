@@ -1,0 +1,610 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Have you ever wondered how the price of an asset is determined? In economics, there is a simple answer to this: "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "The price is discovered by the interaction of buyers and sellers in a market"
+        },
+        {
+          "type": "text",
+          "text": ", e.g. a process driven by supply and demand. "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This process is facilitated by various market mechanisms and participants. This also applies to digital marketplaces like cryptocurrency exchanges or NFT trading platforms, where the interplay of buyers and sellers determines the prices of cryptocurrencies or other Web3 assets."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Two Mechanisms"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In Web3, "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Order Books"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Automated Market Makers (AMMs) "
+        },
+        {
+          "type": "text",
+          "text": "are two foundational mechanisms for trading assets on exchanges or trading platforms. "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/centralized-vs-decentralized-exchanges-explained?referrer=0xD2BC5cb641aE6f7A880c3dD5Aee0450b5210BE23",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Centralized Exchanges"
+        },
+        {
+          "type": "text",
+          "text": " (CEX, e.g., Binance, Coinbase) primarily use order books because they control the backend infrastructure, can efficiently match orders off-chain and facilitate high-frequency trading with low latency. "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In contrast, "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.com/@the-alana-project/centralized-vs-decentralized-exchanges-explained?referrer=0xD2BC5cb641aE6f7A880c3dD5Aee0450b5210BE23",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Decentralized Exchanges"
+        },
+        {
+          "type": "text",
+          "text": " (DEXs like Balancer, Uniswap) mainly use AMMs because smart contracts can automate trading without intermediaries or a centralized party. There is also no need for order matching or complex infrastructure, which is more suited to fully on-chain execution."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "An order book is a data structure that stores buy and sell orders from users, organized by price and quantity and displayed in a table-like format. The book is typically divided into a bid side (buy orders) and an ask side (sell orders), and the current market price is determined by the highest bid and lowest ask. The price discovery process is dynamic and reflects supply and demand directly from users. "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "On the other hand, an AMM is a decentralized exchange mechanism that allows users to trade two specific tokens, usually a base token and a quote token. The AMM creates a liquidity pool, which is a smart contract that stores both tokens and calculates the price based on the ratio of tokens in the pool. Prices are set by a deterministic pricing algorithm, typically the constant product formula: x * y = k."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The Metaphor"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "To explain these different price discovery mechanisms, let's think about our art gallery metaphor again. Imagine an art gallery hosting a live auction. The gallery has a book that contains a list of art-loving customers (buyers) and artists (sellers), each with their desired price for a particular artwork. Since this is an art auction, the auctioneer of the gallery facilitates the process of price discovery. He starts the bidding process, calling out the highest bid and incrementally increasing the price until a seller is willing to accept the bid. This is akin to matching buy and sell orders in an order book."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Now, let's imagine an art gallery that operates as a self-service art shop run by a smart robot. Instead of an auction, it uses a sophisticated algorithm to set prices for the artworks. This kind of gallery has a pool of artworks (liquidity pool) with a fixed ratio of different types of art (classical and modern art paintings). When a buyer wants to purchase a classical painting, the algorithm adjusts the price based on the current ratio of classical paintings to modern ones in the pool. If there are more classical paintings than modern paintings, the price of classical paintings will be lower, which will encourage more sales and maintain the ratio. This dynamic pricing ensures that the gallery always has a balanced pool of artworks, just like an AMM adjusts prices to maintain liquidity."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Conclusion"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In comparison, the primary purpose of an order book is to match buy and sell orders to execute trades. In contrast, the main purpose of an AMM is to provide liquidity to the market by automatically adjusting the price of the base and quote tokens. The price discovery is driven by market participants or a mathematical formula. And the liquidity of the market is either provided by the orders placed (order book), or the volume of the liquidity pool (AMM)."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In sum, both order book and AMM mechanisms are primarily used to find the asset price, also known as the market price or spot price. However, they achieve this in different ways and serve different purposes. An order book is a traditional mechanism used in TradFi and centralized exchanges. At the same time, an AMM is a decentralized exchange mechanism that uses a more complex algorithm to calculate the market price and provide liquidity."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://beacons.ai/lutra",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Lutra"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/cb0f7d7e5ff4e36bef3f07b0fcdf3ee2.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEE0lEQVR4nG2UbUxTVxjHj0S2wBCIgNSCXTqgFErVjYwXeYnFCrRboJbdDmGgICgltAwlspmIMUbnFph7iX7QD46YLRLwG2mYXdyXYeKSfnGlt+3tPbL7wr1we9veermQJSRLuYwY3T8nJ09OTp7fOf9zngcUJluKU636jPbynK7qvL56tb1ebW8ochiLnYmhdX64r/ds6431DUmSJFEUX76ieDwuCEI0GhVFce0NxWKxl/E4KEy2lKYhBzM7Kvf3VCh69Bntx7XDx7XD5rJRk+6CSXe+StHvQCZmZqb/ev58+uHDR7OzP92//+v8/L27d91ut8vlWlhYkCTpteySJPE8v7KyAoresuj2IIezOqqUvYbCwZq83oaiIaTqstNyx6S7YNaP1uYPDFq/Xlz0/uZ2//7kyZ/PnrkfP/Z4PC6XC0XRYDAYDoc3NjbevIEgCJIkAU1KAlCe06XPaDfrL451TtmOXHFa73zlmBls+bGxZKReNehAJtc3JEEQ5ItzHBeJRLjV1UgkIvsmZ3zNKHk/0KRYZUB5TtfBzI6avN5uw/X+plvDn9weP/NABox0/vD06R+PZmfn5uYghJubm//8J0mS1tfX5VkOdlYEQRBFMQEoS7cd2ttZr7Y3lZ4vSWvTpFqq8/oud/982viNuWy07oDdabsVDq9CCCGOsyzL8zxJEGGep2k6zHEMw8h2y0E4HGYZJhqNRraUABza26l9p021y2woGKrJ7zcUDH3Z+eDe+AJSOd5cOlKbP+C0TUYiPElSFEUtLy9zHAchZBiGIAiKopaWlliWpWlaDrjVVZqm5ewJQHGqVb27JRcYcsHR97M/O1F+aezk1Lefz9uqr+rSkGMaR/X+/iFkgl6mvV4vhDAUCgWDwRCGYcEgiqJerxfDsFAo5PP5UBT1+/0EQcTjcdki+ZGtCtCgSjKVpSOnDDe76q8bi51m/UWkcvxYsaNOPVCxr9d+4ia7wvj9fgzDKIpKeAUhQRChUOgFhBRJ4jgeCAQoinoBIUmSDMOIorj9BvLxVUmm6gOnBj++PXZyylrxhSrJfM70fV/TZJ164HBG19nWGwxDoyiKYZh/a4YQ7vBwHIcQYhjmW1zEMEwURbkstn+REjQXJLcqgDELVFUqT59pnLh2bvroe/ZPq68YtU7dHuSDzO7+lmsUTXo8nkAggOP4lj1Bn8+HBYM4jqMoim9ZFAgEIIQ7RbcNUABjPmhWgsZsUJMNahTA2KAZKku3VSl7ilIsJWlt2reRDsMlIR4j/iY4jqMoimEYiqJYlmUYZoVlSZLc6RZyL5HjbUAuMOSD5lxgyAZH8kBjFqjNBQYlaNakWlW7zO8mfaTe3frd1V/WpDhBEDzP/29XeLXWwlvieT4Wi62trf0L/iYhZCew5IwAAAAASUVORK5CYII=",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                },
+                {
+                  "type": "text",
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": " "
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

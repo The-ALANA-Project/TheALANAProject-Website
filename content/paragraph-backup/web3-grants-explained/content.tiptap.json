@@ -1,0 +1,957 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "We are currently in the midst of the "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.gitcoin.co/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Gitcoin GG22 Grant"
+        },
+        {
+          "type": "text",
+          "text": " season, and it felt appropriate to tell you more about Web3-based grant systems. Similar to DeFi ("
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://mirror.xyz/the-alana-project.eth/WsRzgIJOrkjiwbtrZ9HTkVCAZt9Pr1We7i-Hrd7d1W4?referrerAddress=0x83E2B1525becEeE48Bc00ABb192813859dF6b7A6",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Decentralized Finance"
+        },
+        {
+          "type": "text",
+          "text": "), grants come with their native vocabulary, which is important to know in order for you to get involved."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Generally, a grant is a financial award provided by an individual, organization, or government agency to a recipient, typically for a specific purpose, such as funding a project or research. Grants are a particular form of financial assistance aimed at supporting the recipient's efforts to achieve specific goals or for the provision of public goods. In contrast to loans, grants are non-repayable, but there is often an obligation to use the funds received for the specific purposes indicated during the application process. Unlike donations, which are usually given more freely and without any specific conditions, grants are typically awarded through a formal application process and come with conditions and requirements."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In the world of Web3, there are several platforms and communities that are known for giving out grants for a variety of purposes. Some examples include but are not limited to:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://ethereum.org/en/community/grants/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Ethereum Foundation Grants Program"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "This is one of the leading initiatives in the Web3 space, providing grants ranging from $10,000 to $500,000 for projects contributing to the Ethereum ecosystem."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.gitcoin.co/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Gitcoin"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "A decentralized platform that has become one of the largest and longest-running Web3 grant programs. It uses quadratic funding to support a wide range of projects in open-source software, Web3 community building, education, and climate solutions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://octant.build/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Octant"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Octant is a platform developed by the Golem Foundation that enables users to lock GLM tokens (Golem's native ERC-20 token), earn ETH rewards, and fund projects they care about. It aims to become the first self-sustaining global public goods funding ecosystem that balances public goods and individual financial empowerment."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "All of the above have their own unique twists when it comes to rewarding applying projects and donors at the same time. However, there are many more ways to receive grants. Currently, ALANA is applying for a “matching grant” via "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://artizen.fund/index/p/alanamagazine",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Artizen"
+        },
+        {
+          "type": "text",
+          "text": ", but also blockchains often run their own grant programs, such as "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://community.optimism.io/docs/governance/get-a-grant/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Optimism"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://arbitrum.foundation/grants",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Arbitrum"
+        },
+        {
+          "type": "text",
+          "text": ", or "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://solana.org/grants-funding",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Solana"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Important to note is that because in Web3, these grant systems are blockchain-based, they can use much better technology to guarantee a positive impact on the applying project and the ecosystem. Some vocabulary that is important to remember are:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Quadratic Funding"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "italic"
+                    }
+                  ],
+                  "text": "(individual article will follow soon)"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Quadratic funding is like a popularity contest where the number of fans matters more than how much each fan gives. It boosts small donations from many people, making them more powerful than a few big donations."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Matching Funds"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "italic"
+                    }
+                  ],
+                  "text": "(individual article will follow soon)"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Matching funds are like having a rich friend (often projects or interested third parties) who promises to chip in extra money for every donation you get. The more people donate to your project, the more extra money you get from this big pot of bonus cash."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Retroactive Funding"
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "italic"
+                    }
+                  ],
+                  "text": "(individual article will follow soon)"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Retroactive funding is like getting a bonus for work you've already done instead of a promise for future work. It rewards projects that have already made a positive impact, encouraging builders to focus on creating real value first."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "For the "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://artizen.fund/index/p/alanamagazine",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "ALANAmagazine Artizen round"
+        },
+        {
+          "type": "text",
+          "text": ", two of the above mechanisms apply: quadratic funding and matching funds. Combined, they are incredibly powerful tools for ensuring projects are rewarded, which create true impact and touch many people!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Now that you know how it works, join us in making history!"
+        },
+        {
+          "type": "text",
+          "text": " Your support can skyrocket our impact in the "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://artizen.fund/index/p/alanamagazine",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Artizen grants round for ALANAmagazine"
+        },
+        {
+          "type": "text",
+          "text": ". Here's your chance to dive into the exciting world of Web3 funding - it's easier than you think! Plus, we've got "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "an amazing offer"
+        },
+        {
+          "type": "text",
+          "text": ": mint an artifact and get the next digital edition of ALANAmagazine, and we'll send you a "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "FREE physical copy of the AIR Edition"
+        },
+        {
+          "type": "text",
+          "text": ". It's a win-win - you help us grow, and you get exclusive content in return. Don't miss out on this unique opportunity to be part of something big!"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/941b3b690b6173b5c6338ab636962788.png",
+            "alt": "ALANAmagazine Artizen Campaign!",
+            "title": null,
+            "blurdataurl": "data:image/png;base64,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",
+            "nextheight": 1626,
+            "nextwidth": 2512
+          }
+        },
+        {
+          "type": "figcaption",
+          "content": [
+            {
+              "type": "text",
+              "text": "ALANAmagazine Artizen Campaign!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "But for now, it is important to remember that in the crypto space, grants are used to fund projects, research, and development to advance blockchain technology, decentralized applications, and public goods. These grants are typically provided by blockchain foundations, DAOs, or crypto businesses to foster innovation and promote community growth."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.linkedin.com/in/nils-otter-a23446131/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow",
+                "class": "dont-break-out graf markup--anchor markup--anchor-readOnly"
+              }
+            },
+            {
+              "type": "bold"
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "Nils Otter"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/f52aaf337da04e4f534de617478f4ebc.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEE0lEQVR4nG2UbUxTVxjHj0S2wBCIgNSCXTqgFErVjYwXeYnFCrRboJbdDmGgICgltAwlspmIMUbnFph7iX7QD46YLRLwG2mYXdyXYeKSfnGlt+3tPbL7wr1we9veermQJSRLuYwY3T8nJ09OTp7fOf9zngcUJluKU636jPbynK7qvL56tb1ebW8ochiLnYmhdX64r/ds6431DUmSJFEUX76ieDwuCEI0GhVFce0NxWKxl/E4KEy2lKYhBzM7Kvf3VCh69Bntx7XDx7XD5rJRk+6CSXe+StHvQCZmZqb/ev58+uHDR7OzP92//+v8/L27d91ut8vlWlhYkCTpteySJPE8v7KyAoresuj2IIezOqqUvYbCwZq83oaiIaTqstNyx6S7YNaP1uYPDFq/Xlz0/uZ2//7kyZ/PnrkfP/Z4PC6XC0XRYDAYDoc3NjbevIEgCJIkAU1KAlCe06XPaDfrL451TtmOXHFa73zlmBls+bGxZKReNehAJtc3JEEQ5ItzHBeJRLjV1UgkIvsmZ3zNKHk/0KRYZUB5TtfBzI6avN5uw/X+plvDn9weP/NABox0/vD06R+PZmfn5uYghJubm//8J0mS1tfX5VkOdlYEQRBFMQEoS7cd2ttZr7Y3lZ4vSWvTpFqq8/oud/982viNuWy07oDdabsVDq9CCCGOsyzL8zxJEGGep2k6zHEMw8h2y0E4HGYZJhqNRraUABza26l9p021y2woGKrJ7zcUDH3Z+eDe+AJSOd5cOlKbP+C0TUYiPElSFEUtLy9zHAchZBiGIAiKopaWlliWpWlaDrjVVZqm5ewJQHGqVb27JRcYcsHR97M/O1F+aezk1Lefz9uqr+rSkGMaR/X+/iFkgl6mvV4vhDAUCgWDwRCGYcEgiqJerxfDsFAo5PP5UBT1+/0EQcTjcdki+ZGtCtCgSjKVpSOnDDe76q8bi51m/UWkcvxYsaNOPVCxr9d+4ia7wvj9fgzDKIpKeAUhQRChUOgFhBRJ4jgeCAQoinoBIUmSDMOIorj9BvLxVUmm6gOnBj++PXZyylrxhSrJfM70fV/TZJ164HBG19nWGwxDoyiKYZh/a4YQ7vBwHIcQYhjmW1zEMEwURbkstn+REjQXJLcqgDELVFUqT59pnLh2bvroe/ZPq68YtU7dHuSDzO7+lmsUTXo8nkAggOP4lj1Bn8+HBYM4jqMoim9ZFAgEIIQ7RbcNUABjPmhWgsZsUJMNahTA2KAZKku3VSl7ilIsJWlt2reRDsMlIR4j/iY4jqMoimEYiqJYlmUYZoVlSZLc6RZyL5HjbUAuMOSD5lxgyAZH8kBjFqjNBQYlaNakWlW7zO8mfaTe3frd1V/WpDhBEDzP/29XeLXWwlvieT4Wi62trf0L/iYhZCew5IwAAAAASUVORK5CYII=",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                },
+                {
+                  "type": "text",
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "  "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": " "
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

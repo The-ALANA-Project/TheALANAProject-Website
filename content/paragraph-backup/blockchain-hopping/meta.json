@@ -1,0 +1,39 @@
+{
+  "id": "uuSyFSYHToA2H7OSDBG2",
+  "title": "Blockchain Hopping",
+  "subtitle": "NewsFlash 03_25",
+  "slug": "blockchain-hopping",
+  "publishedAt": "1743451200657",
+  "updatedAt": "1743198421004",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/e1b05760beb90802152962ecb1dcac7c.jpg",
+  "categories": [
+    "cryptowallet",
+    "blockchain",
+    "metamask",
+    "web3"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/e1b05760beb90802152962ecb1dcac7c.jpg",
+      "file": "e1b05760beb90802152962ecb1dcac7c.jpg",
+      "bytes": 797142
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/65920a1021879d87a515836eb4677319.png",
+      "file": "65920a1021879d87a515836eb4677319.png",
+      "bytes": 4056685
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/11edce57d7b23a86030dabaac73b6c74.png",
+      "file": "11edce57d7b23a86030dabaac73b6c74.png",
+      "bytes": 5321372
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/98c1e82e43f4a5d7806dea89a1dddbe7.png",
+      "file": "98c1e82e43f4a5d7806dea89a1dddbe7.png",
+      "bytes": 750622
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}

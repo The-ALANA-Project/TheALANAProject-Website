@@ -1,0 +1,1144 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "textAlign": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ],
+              "text": "\"We build too many walls and not enough bridges.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Although the exact origin of this quote is uncertain, it is often attributed to Sir Isaac Newton (1643-1727). Fast forward 300 years, entering the blockchain space, and the quote still seems to hit the mark. As of 2024, there are approximately over 1,000 distinct blockchain networks in existence, encompassing a wide range of applications and industries. So, let's talk about blockchain ecosystems and how they interact."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Web 3 Learning"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Vocabulary"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "start": 1
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Permissionless"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "Blockchain networks are called permissionless (or public) when they allow open access, e.g. where anyone can participate without needing approval from a central authority."
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": " "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Public vs. Private vs. Consortium Blockchains"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "There are different types of blockchain networks that can be categorized as follows: "
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "1. Public Blockchains; "
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "2. Private Blockchains;  "
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "3. Consortium Blockchains; and"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": " 4. Hybrid Blockchains. "
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "These types mainly differ in terms of accessibility, control, and decentralization. For more details, consider reading "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://paragraph.xyz/@the-alana-project/blockchain-networks-explained?referrer=0xD2BC5cb641aE6f7A880c3dD5Aee0450b5210BE23",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "this former article"
+                },
+                {
+                  "type": "text",
+                  "text": " on blockchain networks."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Interoperability"
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "In the blockchain world, this refers to the ability of different blockchain networks to communicate, share data, and transfer assets seamlessly without intermediaries."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Quick Bites"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "start": 1
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "\""
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.paxos.com/blog/understanding-the-different-blockchain-types",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "Understanding the Different Blockchain Types"
+                },
+                {
+                  "type": "text",
+                  "text": "\" by Paxos"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "\""
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/watch?v=7rNq9i30KjE",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    }
+                  ],
+                  "text": "How do Crypto Bridges Actually Work?"
+                },
+                {
+                  "type": "text",
+                  "text": "\" by CoinGecko"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Deep Dive - Bridges - From One Chain to Another"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "This article presents a unique, relatable metaphor for understanding Web3 wallets. It compares the internet to a vast city, with Web2 as the centralized downtown and Web3 as a new, decentralized suburb. In this suburb, your Web3 wallet is your personal high-tech house. The article breaks down each fundamental element of Web3 wallets in digestible bits. "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://paragraph.xyz/@the-alana-project/web3-wallets-your-keys,-your-house",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "READ MORE"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/65920a1021879d87a515836eb4677319.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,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",
+            "nextheight": 1722,
+            "nextwidth": 3445
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Creator Corner"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Quick Tuts"
+        }
+      ]
+    },
+    {
+      "type": "orderedList",
+      "attrs": {
+        "start": 1
+      },
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "OpenAI has recently introduced a suite of next-generation audio models designed to enhance the development of AI voice applications. These models include advancements in both speech-to-text and text-to-speech technologies, offering developers improved tools for creating sophisticated voice agents.​ Interesting? Take a look at  Matthew Berman's explanation "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/watch?v=8JGa62LBjpY",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow ugc",
+                        "class": "dont-break-out"
+                      }
+                    },
+                    {
+                      "type": "underline"
+                    }
+                  ],
+                  "text": "here"
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "underline"
+                    }
+                  ],
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "This brings me to the next creative approach when it comes to bridges: Let's model one in Blender. MTR Animation is our featured artist in the third issue of the ALANA Newsflash in 2025. We came across his work due to a fantastic tutorial he put together on how to build a bridge with physics simulations in Blender. Have a go at it:"
+                }
+              ]
+            },
+            {
+              "type": "youtube",
+              "attrs": {
+                "videoId": "6xcErMzCjqs",
+                "alt": null,
+                "title": null,
+                "blurDataURL": null,
+                "float": "none"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Showcase - "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.youtube.com/@mtranimation",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "@MTRAnimation"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Bio"
+        },
+        {
+          "type": "text",
+          "text": " | MTR Animation is run by Thijs, a Dutch Blender artist who loves sharing his skills and experiences with everyone eager to learn Blender. He has a special interest in Geometry Nodes and loves creating realistic-looking renders with a touch of fantasy! "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Follow him on "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.youtube.com/@mtranimation",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "YouTube"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.linkedin.com/in/thijs-manders-615425194/?originalSubdomain=nl",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "LinkedIn"
+        },
+        {
+          "type": "text",
+          "text": " and check out the services he offers on "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://mtranimation.com/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "his website"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "imageLink",
+          "attrs": {
+            "href": "https://mtranimation.com/product/jungle-bridge-project-file/"
+          },
+          "content": [
+            {
+              "type": "image",
+              "attrs": {
+                "src": "https://storage.googleapis.com/papyrus_images/11edce57d7b23a86030dabaac73b6c74.png",
+                "alt": null,
+                "title": null,
+                "blurdataurl": "data:image/png;base64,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",
+                "nextheight": 1080,
+                "nextwidth": 1920
+              }
+            }
+          ]
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 1
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Pulse Check"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The blockchain space never sleeps, and small and large events are always around the corner. But no need to stress and have a fear of missing out (FOMO) because we got your back. "
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.youtube.com/watch?v=bpecQlnId2k",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "ALANAmagazine Podcast #5"
+        },
+        {
+          "type": "text",
+          "text": " - "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Guest Lorena Bello Ávila"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "In our fifth episode, Elahn welcomes Lorena Bello Ávila. Lorena transitioned from traditional fashion to digital in 2020, working with clients and teaching globally. Her work has been featured in renowned publications, including the New York Times, Vanity Fair, and Vogue."
+        }
+      ]
+    },
+    {
+      "type": "youtube",
+      "attrs": {
+        "videoId": "bpecQlnId2k",
+        "alt": null,
+        "title": null,
+        "blurDataURL": null,
+        "float": "none"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://consensus2025.coindesk.com/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "Consensus 2025"
+        },
+        {
+          "type": "text",
+          "text": " "
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Consensus is an event presented by CoinDesk that brings together influential voices in blockchain, Web3, and AI to drive innovation forward. In 2025, Consensus took place in Hong Kong (February 18-20, 2025) and will be held in Toronto from May 14-16, 2025. Check out some of the impressions "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://youtube.com/playlist?list=PLKUFh6u9RK_O6d9yMwDrSfH1dHRXSP1Ys&si=HkDRbq3GP_uI_Fm5",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "here"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Partner Alliance - Become a Valuable Part of ALANA"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "We invite forward-thinking projects and brands to partner with us and showcase their products and services to our engaged audience."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Complete the form "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://xyz.us8.list-manage.com/track/click?u=fc76daa44647638a773d3c4d5&id=538de3a102&e=49734bc2bd",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            }
+          ],
+          "text": "here"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Happy Week, ALANA Adventurers!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.linkedin.com/in/nils-otter-a23446131/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow",
+                "class": "graf markup--anchor markup--anchor-readOnly"
+              }
+            },
+            {
+              "type": "bold"
+            },
+            {
+              "type": "underline"
+            }
+          ],
+          "text": "Nils Otter"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/98c1e82e43f4a5d7806dea89a1dddbe7.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAADqUlEQVR4nH1UX0xbdRS+4b1NV0OBcRfb27J7e221FcZtuS3cktt/dMkksIQ5eCHp6h9qpG7CprhsjHQPamKiLvNJow9zyTLdy4x7YYtzgWak1MLIYG2lUMqfljAiW9Kux5xbYIuiN19OTn735nznfN/vXEKtVut0OlavN5tMFo5rtjfbbfZWh0MURSfC/XrDa+8HPoI8QFZC5gUsAqQlZPdCGr8hNBoNffCgwWBoPHSovr6eZVm3y+VyOn1tbV6Px+vxNnL1A8Hzo1ce/fk73Pw2duuH6WuX7o79lPnxy9HIjezd6+mpW1t7E6SgOAsEpaEYmjYajRaOE1paLBzX6nB0Hz/+QSjk9Xh9bYebeMvJdz7JR2Hs56XoL7mHo4XxGyuP7sC96wvZCKxFoZgEWN2LYBEjQVEUTdNms1mv17cfOXLu7Nk3j3UNDg5c+vqrYF+f2+W22/mB4HnY2JEiDcWE1F0CYH5HtOz/EjAMYzabTSbTKyxrszad8PvfCgTOnD4zMjLicrrsLfxQKDx3u/Tr91O/XUut/wHox9oOsi+0/485FiQPtJSWZVmjwSgIgtvlqqur01KUjbddvBju7e31tflsNv50/wVYhHwM1mMoK6Rg6wGUkvBkBmNBOikmoDCHSSklJfPbILRardFgpDRUbW1tq0OwcJzYKobD4atXrnZ2dHg93ibeMvjeMGRg8wFWfDqLtR7Hse7mNGzNwOMpZH3yEJPCHBQSmD8n0Ol0JEnKZTK5TGYymY52dl4YHv7m8uXOjg6GZkTR2cg1fBg8V0pC+h5sxHGOtSjkJjFm78PCGOa5SViKwPJ9WJlA1m1Xdj1QyBUkSeoZJhA40d3d7XI6D/t8XV1dguBotjc3NJhDbw/BPJbITaI463HE5jSSbUzhST4Gq1Fpmjj8NSOJVt6SLBAHyANyuYwkSd5qPXXq5NDQx+1vtNfU1IT6+/1+v423G1/V46LNQ2YcclFsMx9FM5YntvnQmzjmmXF89fxSlQlUlSq1+mWFQkEQBG+1Bvve/fyzT3me7+npEQSBofVGIxv0Dz5Lwtyd0soElivrsxTBcvkYZCMYlyKoz3r8X9dUqVRWV1W9pFRWSE9lZaUoijRNWzhOrVbTNKPTqXuP9cEqqlFMooFPZ1CN4iwaXkjgEOhnufHdv8gugUIur66qlslkFRUVVSoVQRCKfftUKpVWq91fs5+sJTUa9Xdf3IRVSdnyZi3/x2ZJBM+SeHchtb2YfwOoSDCM5AG3nwAAAABJRU5ErkJggg==",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "TELEGRAM"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": " "
+        },
+        {
+          "type": "text",
+          "text": "  "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.linkedin.com/company/the-alana-project/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "LINKEDIN"
+        },
+        {
+          "type": "text",
+          "text": "   "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://warpcast.com/~/channel/thealanaproject",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "FARCASTER"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "   "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "YOUTUBE"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": " "
+        },
+        {
+          "type": "text",
+          "text": "  "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://twitter.com/alana_xyz",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "X"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": " "
+        },
+        {
+          "type": "text",
+          "text": "  "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.instagram.com/the_alana_project/",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "INSTAGRAM"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "   "
+        }
+      ]
+    }
+  ]
+}

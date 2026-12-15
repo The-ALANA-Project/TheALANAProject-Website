@@ -1,0 +1,709 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "As you know from our last article, blockchain technology relies on "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://mirror.xyz/the-alana-project.eth/gdtwTDwjOiLMVi_8RIMh_CUKYM01GgpNLPmFw1ogIS8?referrerAddress=0x83E2B1525becEeE48Bc00ABb192813859dF6b7A6",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow ugc",
+                "class": "dont-break-out"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "consensus mechanisms"
+        },
+        {
+          "type": "text",
+          "text": " to validate transactions and maintain security. Two of the most prominent mechanisms are "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Proof-of-Work (PoW)"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Proof-of-Stake (PoS)"
+        },
+        {
+          "type": "text",
+          "text": ". To simplify these concepts, we will be using another set of metaphors from the creative world. Ready? Let’s go!"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Proof-of-Work: The Artisan's Craft"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Metaphor: A Master Artisan"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Imagine a master artisan creating a unique piece of art. This artisan must source rare materials, invest countless hours perfecting their craft, and face intense competition from other artisans. The process is laborious and requires significant resources, similar to how PoW functions."
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Energy and Resources"
+                },
+                {
+                  "type": "text",
+                  "text": ": In PoW, miners (the artisans) compete to solve complex mathematical problems, expending substantial computational power and energy. This is similar to an artisan using rare pigments or intricate techniques that require time and skill."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Security Through Effort"
+                },
+                {
+                  "type": "text",
+                  "text": ": Just as the artisan's effort ensures the uniqueness and value of their work, PoW secures the blockchain by making it costly for malicious actors to alter transaction records. The high energy costs act as a deterrent against fraud."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Current Use"
+                },
+                {
+                  "type": "text",
+                  "text": ": "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Bitcoin"
+                },
+                {
+                  "type": "text",
+                  "text": ", launched in 2009, is the most notable example of PoW. It has maintained its integrity through this mechanism for over a decade, despite criticisms regarding its environmental impact due to energy consumption."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "textAlign": "left",
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Proof-of-Stake: The Fashion Designer's Collection"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Metaphor: A Fashion Designer's Collection"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Now, envision a fashion designer preparing for a runway show. Instead of laboring over each piece individually, they curate a collection based on their previous successes and the current trends in fashion. They stake their reputation on the quality of their designs."
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Staking as Investment"
+                },
+                {
+                  "type": "text",
+                  "text": ": In PoS, validators (the designers) lock up a certain amount of cryptocurrency as collateral to participate in validating transactions. This is similar to a designer investing in high-quality fabrics upfront, betting on the success of their collection."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Random Selection"
+                },
+                {
+                  "type": "text",
+                  "text": ": Just as not every designer gets to showcase their collection at every show, PoS uses a random selection process weighted by the amount staked. This means that those who invest more have a higher chance of being chosen but are not guaranteed selection."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Efficiency and Environmental Impact"
+                },
+                {
+                  "type": "text",
+                  "text": ": PoS is often seen as more sustainable than PoW because it requires significantly less energy. This parallels how modern fashion aims for sustainability by using eco-friendly materials and production methods. "
+                },
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "Ethereum"
+                },
+                {
+                  "type": "text",
+                  "text": " transitioned from PoW to PoS in 2022, drastically reducing its energy consumption."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Both"
+        },
+        {
+          "type": "text",
+          "text": " Proof-of-Work and Proof-of-Stake serve crucial roles in the blockchain ecosystem. Through the metaphors of an artisan’s craft and a fashion designer’s collection, we can appreciate the complexities of these mechanisms. While PoW emphasizes resource-intensive security similar to traditional artistry, PoS offers a modern approach that mirrors contemporary fashion’s focus on sustainability and efficiency. As blockchain technology evolves, understanding these base concepts will be essential for grasping its future trajectory and emerging alternatives."
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "This article was authored by"
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.bonfire.xyz/stellaachenbach",
+                "target": "_blank",
+                "rel": "noopener noreferrer nofollow",
+                "class": "graf markup--anchor markup--anchor-readOnly"
+              }
+            },
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Stella Achenbach"
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": ","
+        },
+        {
+          "type": "text",
+          "text": " "
+        },
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "a DAO member of The ALANA Project."
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "attrs": {
+        "float": "none",
+        "width": null
+      },
+      "content": [
+        {
+          "type": "image",
+          "attrs": {
+            "src": "https://storage.googleapis.com/papyrus_images/b98d08b7c0673d7a118a150a6e77b3cb.png",
+            "alt": null,
+            "title": null,
+            "blurdataurl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAANCAIAAABHKvtLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAD6UlEQVR4nGWUa0xbZRzG/wUcvYClLbWjlbGVKRenHRtjLZewTGBcCnHL2CcwWVRMN7cPmDj5YrKYOCPqB9EvOkMWs5gYYWuUkK2sJcMomTMSkgKeXu05pz2X9qTn3qLLDD1ohvzyfng/nJPnfZ7/877wNNTqoa4CHA7Lmd5DlxoNr+jhmBmcRjhmhKMmVVMJVHc7z+U387IsS5Ik8MLWEgSB53lui2w2K4qitAuWZXmeBz3UV0JLe/XYx5fn73z159Tb/vbqN4zQthc6zdBqVjlLwN7f8arXezsYDM7OzHi93pvf3FxYWJieng74/b67vuXlZUX7SWRZZhiGpmmoAMezRT0nD1729E/dmkKi9x97P/9jv2rACt1VcLIKOtXQ0HN8ZAPZCAQCS0tLvz18uBgIrKysLPh8CIKEw+FMJpPP53c74DhOlmUwQpNF1VqvO3366MT3n6yhvzz++Tu6yThqhe5q6LVBtxocfa7zm39t8hwviCLLshRFZTIZkiQZhuF5XvyX3QKSJIEZWk3QbITjZ1omxs9ev+a5fe8G9nrvpAVetqsGaqBXC81D7Z4Hvz6Ym5u7NTs7Pz/v8/kWFxfvFPD7/RzH5fP5XC73v6A4jhNFEfbCCSM0lcPzfY3jX7730/tjMws3Ytev3rdBn73YvV/VrwPXoMvDMJlYLIaiKEVRKIpiGJZIJGKxGEEQ6XSapmmCIBiGkSRJsaLMgGEYsEKXBdqNcLhBN3y+a3LoyJUvJu59dPHHfSq3vXjQXjRQBm2Droscz+IYThBENptNJpMEQeA4jmEYTdOpVArDsEgkQpKkJEm5XG6HgA1O2aDHAC/VlvY5KkYGX3z39x+Ea299qwfXC+Xn7MXuMmgbcl0gKQLZQBAEWV1dDYVC6+vroVAoUSAajYbD4UgkgmFYMpkkSVIxsT1kAzj0cGAPVNj1bfbS3ud07isjX4+e+MCkOtLV4OnYN6YB15DrAs9zys/pdDqVStE0LYqiErosy8o+l8uJoigIwo4ZqMGoAbMGzGow6cBaDge1YK/V9hnh8FDL+GjnhxpwDTo9HM+iKJpKpRKJhBILjuPRaBTH8Xg8TlFUIpGIx+NEAeXs2y1SwzM2rbNMZdVApbK0YLEUtWjgwKWzn77WNWmADnfrmxRNBoPBWCwWKRAqEAwGlXzW1tbCBRAEoShqR03VUGkqrTc91VAGNkNRfcGNRQdVeqgzlDQ6a4dr97jbm4cfPfpb2LoG22X/r/tKOEosykYQtj/bFlDCKYeacqipgDotVBV8mLVg2VIqspbBoavvfCbnJBTFGIbZ/So8ecVEUcxkMkp/WJaVJOkfjlEMJBZC9gkAAAAASUVORK5CYII=",
+            "nextheight": 653,
+            "nextwidth": 1634
+          }
+        },
+        {
+          "type": "figcaption"
+        }
+      ]
+    },
+    {
+      "type": "horizontalRule"
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ],
+          "text": "Find The ALANA Project on:"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://t.me/+GFQH3yhIAJc0MTcy",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TELEGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.linkedin.com/company/the-alana-project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "LINKEDIN"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://warpcast.com/~/channel/thealanaproject",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "FARCASTER"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "YOUTUBE"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.instagram.com/the_alana_project/",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "INSTAGRAM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://www.tiktok.com/@the_alana_project",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "TIKTOK"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://twitter.com/alana_xyz",
+                        "target": "_blank",
+                        "rel": "noopener noreferrer nofollow",
+                        "class": "graf markup--anchor markup--anchor-readOnly"
+                      }
+                    },
+                    {
+                      "type": "bold"
+                    }
+                  ],
+                  "text": "X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "textAlign": "left"
+      }
+    }
+  ]
+}

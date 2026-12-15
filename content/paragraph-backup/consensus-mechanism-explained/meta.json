@@ -1,0 +1,29 @@
+{
+  "id": "bl93In5rzyikjTHXsSof",
+  "title": "Consensus Mechanism Explained",
+  "subtitle": "by Lutra",
+  "slug": "consensus-mechanism-explained",
+  "publishedAt": "1725889831000",
+  "updatedAt": "1750111006977",
+  "imageUrl": "https://storage.googleapis.com/papyrus_images/18d79d73f8f4e2bba5a76ad413bd041b.jpg",
+  "categories": [
+    "consensus",
+    "blockchain",
+    "verifiers",
+    "nodeoperators"
+  ],
+  "images": [
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/18d79d73f8f4e2bba5a76ad413bd041b.jpg",
+      "file": "18d79d73f8f4e2bba5a76ad413bd041b.jpg",
+      "bytes": 1121216
+    },
+    {
+      "url": "https://storage.googleapis.com/papyrus_images/3a666b321c52ab7e7052d7df898e3e8d.png",
+      "file": "3a666b321c52ab7e7052d7df898e3e8d.png",
+      "bytes": 711627
+    }
+  ],
+  "authors": [],
+  "coverImgUrl": null
+}
