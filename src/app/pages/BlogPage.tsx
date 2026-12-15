@@ -34,6 +34,8 @@ function AuthorAvatar({
         src={avatarUrl}
         alt={name}
         className={`${dim} rounded-full object-cover shrink-0`}
+        loading="lazy"
+        decoding="async"
       />
     );
   }

@@ -628,7 +628,7 @@ export function KnowledgeHubPage() {
                   >
                     {w.thumbnail_url ? (
                       <div className="w-full shrink-0">
-                        <img src={w.thumbnail_url.replace('hqdefault', 'mqdefault')} alt={w.title} className="w-full h-auto block" loading="lazy" />
+                        <img src={w.thumbnail_url.replace('hqdefault', 'mqdefault')} alt={w.title} width={320} height={180} className="w-full h-auto block" loading="lazy" decoding="async" />
                         <div className="w-full h-px bg-foreground" />
                       </div>
                     ) : (
@@ -686,10 +686,14 @@ export function KnowledgeHubPage() {
                   <div className="flex flex-col flex-1 p-5 gap-3">
                     <div className="flex items-start justify-between gap-2">
                       <img
-                        src={tool.logo}
+                        src={optimizedImageUrl(tool.logo, 64)}
+                        srcSet={`${optimizedImageUrl(tool.logo, 64)} 1x, ${optimizedImageUrl(tool.logo, 128)} 2x`}
                         alt={tool.name}
+                        width={32}
+                        height={32}
                         className="w-8 h-8 object-contain rounded-[4px] shrink-0"
                         loading="lazy"
+                        decoding="async"
                       />
                       <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground border border-foreground/20 px-1.5 py-0.5 shrink-0">
                         {tool.category}

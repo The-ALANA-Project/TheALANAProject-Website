@@ -1,19 +1,19 @@
-import { createContext, useCallback, useContext, useEffect, useState, ReactNode } from 'react';
-import { useAccount, useReadContracts, useSignMessage } from 'wagmi';
-import { optimism } from '@reown/appkit/networks';
-import { NFT_CONTRACTS, unlockKeyAbi } from '../config/web3';
 import {
-  clearStoredGuardianSession,
-  getStoredGuardianSession,
-  requestGuardianNonce,
-  storeGuardianSession,
-  validateGuardianSession,
-  verifyGuardianSignature,
-} from '../services/guardianApi';
+  createContext,
+  lazy,
+  Suspense,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+  ReactNode,
+} from 'react';
+import { clearStoredGuardianSession } from '../services/guardianApi';
 
 export type UserRole = 'visitor' | 'apprentice' | 'specialist' | 'guardian';
 
-interface AuthContextType {
+export interface Web3AuthState {
   role: UserRole;
   address: `0x${string}` | undefined;
   isAuthenticated: boolean;
@@ -21,155 +21,125 @@ interface AuthContextType {
   isLoading: boolean;
   guardianSessionStatus: 'idle' | 'checking' | 'authorizing' | 'authorized' | 'error';
   guardianSessionError: string | null;
+}
+
+export type WalletModalOptions = { view?: 'Account' | 'Connect' };
+
+export interface Web3Actions {
+  open: (options?: WalletModalOptions) => void;
+  disconnect: () => void;
+  authorizeGuardian: () => Promise<void>;
+  clearGuardianAuthorization: () => void;
+}
+
+interface AuthContextType extends Web3AuthState {
   authorizeGuardian: () => Promise<void>;
   clearGuardianAuthorization: () => void;
   hasRole: (requiredRole: UserRole | UserRole[]) => boolean;
+  /** Loads the wallet runtime if needed, then opens the connect modal. */
+  openWalletModal: (options?: WalletModalOptions) => void;
+  disconnectWallet: () => void;
+  /** Loads the wallet runtime without opening anything (e.g. for /admin). */
+  ensureWeb3: () => void;
+}
+
+// The wallet stack (wagmi + Reown AppKit) is large, so it is loaded on demand.
+const Web3Runtime = lazy(() => import('./Web3Runtime'));
+
+const INITIAL_STATE: Web3AuthState = {
+  role: 'visitor',
+  address: undefined,
+  isAuthenticated: false,
+  isConnected: false,
+  isLoading: false,
+  guardianSessionStatus: 'idle',
+  guardianSessionError: null,
+};
+
+const HIERARCHY: Record<UserRole, number> = {
+  visitor: 0,
+  apprentice: 1,
+  specialist: 2,
+  guardian: 3,
+};
+
+/** True when a wallet session was saved by a previous visit and should reconnect. */
+function hasSavedWalletSession() {
+  try {
+    if (localStorage.getItem('wagmi.recentConnectorId')) return true;
+    const raw = localStorage.getItem('wagmi.store');
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return Boolean(parsed?.state?.current);
+  } catch {
+    return false;
+  }
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const { address, isConnected } = useAccount();
-  const { signMessageAsync } = useSignMessage();
+  const [enabled, setEnabled] = useState(() => typeof window !== 'undefined' && hasSavedWalletSession());
+  const [state, setState] = useState<Web3AuthState>(INITIAL_STATE);
+  const actionsRef = useRef<Web3Actions | null>(null);
+  const pendingOpenRef = useRef<WalletModalOptions | null>(null);
 
-  const [guardianSessionStatus, setGuardianSessionStatus] =
-    useState<AuthContextType['guardianSessionStatus']>('idle');
-  const [guardianSessionError, setGuardianSessionError] = useState<string | null>(null);
-
-  const { data, isLoading: isReading } = useReadContracts({
-    allowFailure: true,
-    contracts: address
-      ? [
-          {
-            address: NFT_CONTRACTS.guardian,
-            abi: unlockKeyAbi,
-            functionName: 'getHasValidKey',
-            args: [address],
-            chainId: optimism.id,
-          },
-          {
-            address: NFT_CONTRACTS.specialist,
-            abi: unlockKeyAbi,
-            functionName: 'getHasValidKey',
-            args: [address],
-            chainId: optimism.id,
-          },
-          {
-            address: NFT_CONTRACTS.apprentice,
-            abi: unlockKeyAbi,
-            functionName: 'getHasValidKey',
-            args: [address],
-            chainId: optimism.id,
-          },
-        ]
-      : [],
-    query: { enabled: Boolean(address) },
-  });
-
-  let onChainRole: UserRole = 'visitor';
-  if (address && data) {
-    const [guardian, specialist, apprentice] = data;
-    if (guardian?.status === 'success' && guardian.result === true) onChainRole = 'guardian';
-    else if (specialist?.status === 'success' && specialist.result === true) onChainRole = 'specialist';
-    else if (apprentice?.status === 'success' && apprentice.result === true) onChainRole = 'apprentice';
-  }
-
-  const role: UserRole = onChainRole;
-  const isAuthenticated = role !== 'visitor';
-  const isLoading = isConnected && isReading;
-
-  const hasRole = (requiredRole: UserRole | UserRole[]) => {
-    if (Array.isArray(requiredRole)) return requiredRole.includes(role);
-    const hierarchy: Record<UserRole, number> = {
-      visitor: 0,
-      apprentice: 1,
-      specialist: 2,
-      guardian: 3,
-    };
-    return hierarchy[role] >= hierarchy[requiredRole];
-  };
-
-  const clearGuardianAuthorization = () => {
-    clearStoredGuardianSession();
-    setGuardianSessionStatus('idle');
-    setGuardianSessionError(null);
-  };
-
-  useEffect(() => {
-    const stored = getStoredGuardianSession();
-    if (!address || !stored || stored.walletAddress.toLowerCase() !== address.toLowerCase()) {
-      if (stored) clearStoredGuardianSession();
-      setGuardianSessionStatus('idle');
-      return;
+  const registerActions = useCallback((actions: Web3Actions | null) => {
+    actionsRef.current = actions;
+    if (actions && pendingOpenRef.current) {
+      const options = pendingOpenRef.current;
+      pendingOpenRef.current = null;
+      actions.open(options);
     }
-
-    let cancelled = false;
-    setGuardianSessionStatus('checking');
-    validateGuardianSession()
-      .then(() => {
-        if (!cancelled) setGuardianSessionStatus('authorized');
-      })
-      .catch((error) => {
-        if (!cancelled) {
-          clearStoredGuardianSession();
-          setGuardianSessionStatus('error');
-          setGuardianSessionError(error instanceof Error ? error.message : 'Guardian session expired');
-        }
-      });
-    return () => { cancelled = true; };
-  }, [address]);
-
-  useEffect(() => {
-    const handleSessionCleared = () => {
-      setGuardianSessionStatus('idle');
-      setGuardianSessionError('Guardian authorization expired. Reconnect when you are ready.');
-    };
-    window.addEventListener('alana-guardian-session-cleared', handleSessionCleared);
-    return () => window.removeEventListener('alana-guardian-session-cleared', handleSessionCleared);
   }, []);
 
-  const authorizeGuardian = useCallback(async () => {
-    if (!address || onChainRole !== 'guardian') {
-      throw new Error('An active Nucleus Guardian membership is required');
-    }
+  const ensureWeb3 = useCallback(() => setEnabled(true), []);
 
-    setGuardianSessionStatus('authorizing');
-    setGuardianSessionError(null);
-    try {
-      const { message } = await requestGuardianNonce(address);
-      const signature = await signMessageAsync({ message });
-      const session = await verifyGuardianSignature({
-        walletAddress: address,
-        message,
-        signature,
-      });
-      storeGuardianSession(session);
-      setGuardianSessionStatus('authorized');
-    } catch (error) {
-      clearStoredGuardianSession();
-      const message = error instanceof Error ? error.message : 'Guardian authorization failed';
-      setGuardianSessionStatus('error');
-      setGuardianSessionError(message);
-      throw error;
+  const openWalletModal = useCallback((options: WalletModalOptions = {}) => {
+    if (actionsRef.current) {
+      actionsRef.current.open(options);
+      return;
     }
-  }, [address, onChainRole, signMessageAsync]);
+    pendingOpenRef.current = options;
+    setEnabled(true);
+  }, []);
+
+  const disconnectWallet = useCallback(() => actionsRef.current?.disconnect(), []);
+
+  const authorizeGuardian = useCallback(async () => {
+    if (!actionsRef.current) throw new Error('Connect a wallet first');
+    await actionsRef.current.authorizeGuardian();
+  }, []);
+
+  const clearGuardianAuthorization = useCallback(() => {
+    if (actionsRef.current) actionsRef.current.clearGuardianAuthorization();
+    else clearStoredGuardianSession();
+  }, []);
+
+  const value = useMemo<AuthContextType>(
+    () => ({
+      ...state,
+      authorizeGuardian,
+      clearGuardianAuthorization,
+      openWalletModal,
+      disconnectWallet,
+      ensureWeb3,
+      hasRole: (requiredRole) =>
+        Array.isArray(requiredRole)
+          ? requiredRole.includes(state.role)
+          : HIERARCHY[state.role] >= HIERARCHY[requiredRole],
+    }),
+    [state, authorizeGuardian, clearGuardianAuthorization, openWalletModal, disconnectWallet, ensureWeb3],
+  );
 
   return (
-    <AuthContext.Provider
-      value={{
-        role,
-        address,
-        isAuthenticated,
-        isConnected,
-        isLoading,
-        guardianSessionStatus,
-        guardianSessionError,
-        authorizeGuardian,
-        clearGuardianAuthorization,
-        hasRole,
-      }}
-    >
+    <AuthContext.Provider value={value}>
       {children}
+      {enabled && (
+        <Suspense fallback={null}>
+          <Web3Runtime onState={setState} registerActions={registerActions} />
+        </Suspense>
+      )}
     </AuthContext.Provider>
   );
 }

@@ -4,7 +4,10 @@ import { SideShelfMenu } from './SideShelfMenu';
 import { CookieConsent } from './CookieConsent';
 import { GoogleAnalytics } from './GoogleAnalytics';
 import { Toaster } from 'sonner';
+import { optimizedImageUrl } from '../utils/image';
 import { SidebarSimple, X } from '@phosphor-icons/react';
+
+const LOGO_URL = 'https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafkreigbfdftxo3is42qjhskodw2llxngscv2rvjygdajx3m5ryxckfgwi';
 
 export function AppLayout() {
   const location = useLocation();
@@ -41,8 +44,13 @@ export function AppLayout() {
               aria-label="Return to home"
             >
               <img
-                src="https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafkreigbfdftxo3is42qjhskodw2llxngscv2rvjygdajx3m5ryxckfgwi"
+                src={optimizedImageUrl(LOGO_URL, 280)}
+                srcSet={`${optimizedImageUrl(LOGO_URL, 280)} 1x, ${optimizedImageUrl(LOGO_URL, 560)} 2x`}
                 alt="ALANA Logo"
+                height={28}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="h-[28px] w-auto max-w-[140px] object-contain"
               />
             </button>

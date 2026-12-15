@@ -4,13 +4,11 @@ import { Link } from 'react-router';
 import { Footer } from '../components/Footer';
 import { HeroScrambleHeading } from '../components/HeroScrambleHeading';
 import { Seo } from '../components/Seo';
-import { Button } from '../components/ui/button';
 import { siteConfig } from '../config/site';
 import { useHeroIntroSequence } from '../hooks/useHeroIntroSequence';
 import { fetchBlogPosts, BlogPost, getAuthorInitials, formatPubDate } from '../services/blogService';
 import { fetchTickerItems, fetchStoryFlags, fetchCommunityMembers, fetchCommunityTools, type CommunityMember, type CommunityTool } from '../services/communityAdminService';
 import { optimizedImageSrcSet, optimizedImageUrl } from '../utils/image';
-import { Plus } from '@phosphor-icons/react';
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 interface Member {
@@ -31,6 +29,7 @@ const communityQuotes = [
 ];
 
 const CONTRIBUTION_CALCULATOR_IMAGE_URL = 'https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafybeid5op27w5udlle4b4c6fcclicyiuaye4d3tpfhsteus7wbwdxtmbi';
+const ALANA_GOVERNANCE_IMAGE_URL = 'https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafybeifloa76gl7pefet2ubmccjvlvjnri2m4db5zreq7uhi4c7qhvkwfe';
 
 const alanaTools = [
   {
@@ -38,6 +37,12 @@ const alanaTools = [
     description: 'Track and visualise your contributions to the ALANA ecosystem. See how your work translates into recognition.',
     url: 'https://contributions.the-alana-project.xyz/',
     imageUrl: CONTRIBUTION_CALCULATOR_IMAGE_URL,
+  },
+  {
+    name: 'ALANA Governance',
+    description: 'Shape the future of The ALANA Project. Nucleus NFT holders vote on proposals using gasless off-chain signatures. Voting power is determined by your membership tier.',
+    url: 'https://governance.the-alana-project.xyz/',
+    imageUrl: ALANA_GOVERNANCE_IMAGE_URL,
   },
 ];
 
@@ -175,10 +180,13 @@ function MemberCard({ member }: { member: Member }) {
       >
         {member.imageUrl ? (
           <img
-            src={member.imageUrl}
+            src={optimizedImageUrl(member.imageUrl, 600)}
+            srcSet={optimizedImageSrcSet(member.imageUrl, [300, 600])}
+            sizes="(max-width: 767px) calc(100vw - 4rem), 300px"
             alt={member.name}
             className="h-full w-full grayscale object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
             loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-accent/30">
@@ -236,7 +244,7 @@ function AuthorAvatar({ name, avatarUrl, size = 'sm' }: { name: string; avatarUr
   const dim = size === 'md' ? 'w-9 h-9' : 'w-7 h-7';
   const text = size === 'md' ? 'text-xs' : 'text-[10px]';
   if (avatarUrl) {
-    return <img src={avatarUrl} alt={name} className={`${dim} rounded-full object-cover shrink-0`} />;
+    return <img src={avatarUrl} alt={name} className={`${dim} rounded-full object-cover shrink-0`} loading="lazy" decoding="async" />;
   }
   return (
     <div className={`${dim} ${text} rounded-full bg-accent text-[#262424] flex items-center justify-center font-mono font-semibold shrink-0`}>
@@ -253,7 +261,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
     >
       {post.imageUrl && (
         <div className="w-full shrink-0">
-          <img src={post.imageUrl} alt={post.title} className="w-full h-auto block" loading="lazy" />
+          <img src={optimizedImageUrl(post.imageUrl, 640)} alt={post.title} className="w-full h-auto block" loading="lazy" decoding="async" />
           <div className="w-full h-px bg-foreground" />
         </div>
       )}
@@ -385,15 +393,48 @@ export function CommunityPage() {
     setVisibleMemberCount(3);
   }, [search]);
 
+  // Lazy-load further members as the horizontal strip is scrolled near its end.
+  const memberScrollRef = useRef<HTMLDivElement>(null);
+  const memberSentinelRef = useRef<HTMLDivElement>(null);
+  const hasMoreMembers = visibleMemberCount < filteredMembers.length;
+  useEffect(() => {
+    const sentinel = memberSentinelRef.current;
+    const root = memberScrollRef.current;
+    if (!hasMoreMembers || !sentinel || !root) return;
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries.some(e => e.isIntersecting)) setVisibleMemberCount(count => count + 3);
+      },
+      { root, rootMargin: '0px 400px 0px 0px' },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMoreMembers, visibleMemberCount]);
+
   const allTicker = [...liveTickerItems, ...liveTickerItems];
 
   // Derive live tool lists, falling back to static data when Supabase returns nothing
   const liveAlanaTools = liveTools.filter(t => t.category === 'alana');
-  const resolvedAlanaTools    = liveAlanaTools.length > 0
-    ? liveAlanaTools.map(tool => tool.name === 'Contribution Calculator'
+  const defaultAlanaTools = alanaTools.map(t => ({
+    ...t,
+    id: t.name,
+    image_url: t.imageUrl,
+    author: null,
+    author_url: null,
+    category: 'alana' as const,
+    note: null,
+    active: true,
+    display_order: null,
+  }));
+  const liveAlanaToolNames = new Set(liveAlanaTools.map(tool => tool.name.toLowerCase()));
+  const resolvedAlanaTools = liveAlanaTools.length > 0
+    ? [
+      ...liveAlanaTools.map(tool => tool.name === 'Contribution Calculator'
       ? { ...tool, image_url: CONTRIBUTION_CALCULATOR_IMAGE_URL }
-      : tool)
-    : alanaTools.map(t => ({ ...t, id: t.name, author: null, category: 'alana' as const, note: null, active: true, display_order: null }));
+      : tool),
+      ...defaultAlanaTools.filter(tool => !liveAlanaToolNames.has(tool.name.toLowerCase())),
+    ]
+    : defaultAlanaTools;
   const resolvedCommunityTools = liveTools.filter(t => t.category === 'community').length > 0
     ? liveTools.filter(t => t.category === 'community')
     : communityTools.map(t => ({ ...t, id: t.name, image_url: t.imageUrl ?? null, author_url: t.author_url ?? null, category: 'community' as const, note: null, active: true, display_order: null }));
@@ -658,6 +699,7 @@ export function CommunityPage() {
 
         {filteredMembers.length > 0 ? (
           <div
+            ref={memberScrollRef}
             className="w-full max-w-full overflow-x-auto overscroll-x-contain"
             style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(38,36,36,0.2) transparent' }}
           >
@@ -667,18 +709,12 @@ export function CommunityPage() {
                   <MemberCard member={member} />
                 </div>
               ))}
-              {visibleMemberCount < filteredMembers.length && (
-                <Button
-                  type="button"
-                  onClick={() => setVisibleMemberCount(count => count + 3)}
-                  className="h-auto min-h-48 w-[180px] shrink-0 snap-start flex-col rounded-[8px] border border-dashed border-foreground/30 bg-transparent px-6 text-foreground/60 shadow-none hover:border-accent hover:bg-accent/10 hover:text-foreground"
-                  aria-label="Show more members"
-                >
-                  <span className="flex size-10 items-center justify-center rounded-full border border-dashed border-current">
-                    <Plus className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-xs">Show 3 more</span>
-                </Button>
+              {hasMoreMembers && (
+                <div
+                  ref={memberSentinelRef}
+                  aria-hidden="true"
+                  className="w-px shrink-0 self-stretch"
+                />
               )}
             </div>
           </div>
@@ -794,11 +830,14 @@ export function CommunityPage() {
                 >
                   {(tool as typeof tool & { imageUrl?: string; image_url?: string }).imageUrl || (tool as typeof tool & { imageUrl?: string; image_url?: string }).image_url ? (
                     <img
-                      src={(tool as typeof tool & { imageUrl?: string; image_url?: string }).imageUrl || (tool as typeof tool & { imageUrl?: string; image_url?: string }).image_url}
+                      src={optimizedImageUrl((tool as typeof tool & { imageUrl?: string; image_url?: string }).imageUrl || (tool as typeof tool & { imageUrl?: string; image_url?: string }).image_url || '', 560)}
                       alt={tool.name}
                       className="w-full object-cover block"
                       style={{ height: '140px' }}
+                      width={280}
+                      height={140}
                       loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     <div className="w-full bg-accent/20 flex items-center justify-center" style={{ height: '140px' }}>
@@ -864,11 +903,14 @@ export function CommunityPage() {
                   >
                     {(tool as typeof tool & { imageUrl?: string; image_url?: string }).imageUrl || (tool as typeof tool & { imageUrl?: string; image_url?: string }).image_url ? (
                       <img
-                        src={(tool as typeof tool & { imageUrl?: string; image_url?: string }).imageUrl || (tool as typeof tool & { imageUrl?: string; image_url?: string }).image_url}
+                        src={optimizedImageUrl((tool as typeof tool & { imageUrl?: string; image_url?: string }).imageUrl || (tool as typeof tool & { imageUrl?: string; image_url?: string }).image_url || '', 560)}
                         alt={tool.name}
                         className="w-full object-cover block"
                         style={{ height: '140px' }}
+                        width={280}
+                        height={140}
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <div className="w-full bg-accent/10 flex items-center justify-center" style={{ height: '140px' }}>

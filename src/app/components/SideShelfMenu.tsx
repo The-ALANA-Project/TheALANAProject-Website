@@ -1,8 +1,6 @@
 import { InstagramLogo, LinkedinLogo, YoutubeLogo, GithubLogo, TelegramLogo, Wallet, SignOut, CaretDown, Shield, TrendUp, Calculator, User } from '@phosphor-icons/react';
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { useAppKit } from '@reown/appkit/react';
-import { useDisconnect } from 'wagmi';
 import { siteConfig } from '../config/site';
 import { useAuth, UserRole } from '../contexts/AuthContext';
 
@@ -68,9 +66,7 @@ interface SideShelfMenuProps {
 
 export function SideShelfMenu({ isOpen, onClose, currentPath }: SideShelfMenuProps) {
   const navigate = useNavigate();
-  const { role, isConnected, address, isLoading } = useAuth();
-  const { open } = useAppKit();
-  const { disconnect } = useDisconnect();
+  const { role, isConnected, address, isLoading, openWalletModal: open, disconnectWallet: disconnect } = useAuth();
   const [walletExpanded, setWalletExpanded] = useState(false);
   const walletRef = useRef<HTMLDivElement>(null);
 

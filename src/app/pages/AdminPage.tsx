@@ -1071,6 +1071,13 @@ const TOOL_SEEDS: (Omit<CommunityTool, 'id'>)[] = [
     author: null, author_url: null, category: 'alana', note: null, active: true, display_order: 0,
   },
   {
+    name: 'ALANA Governance',
+    description: 'Shape the future of The ALANA Project. Nucleus NFT holders vote on proposals using gasless off-chain signatures. Voting power is determined by your membership tier.',
+    url: 'https://governance.the-alana-project.xyz/',
+    image_url: 'https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafybeifloa76gl7pefet2ubmccjvlvjnri2m4db5zreq7uhi4c7qhvkwfe',
+    author: null, author_url: null, category: 'alana', note: null, active: true, display_order: 1,
+  },
+  {
     name: 'Creator Pricing',
     description: 'A tool to help creators make their pricing transparent and fair — know your worth and communicate it clearly.',
     url: 'https://creatorpricing.com/',
@@ -1692,8 +1699,12 @@ export function AdminPage() {
     guardianSessionStatus,
     guardianSessionError,
     authorizeGuardian,
+    ensureWeb3,
   } = useAuth();
   const [activeTab, setActiveTab] = useState<'blog' | 'hub' | 'community'>('blog');
+
+  // The wallet runtime is loaded on demand; the Guardian Panel always needs it.
+  useEffect(() => { ensureWeb3(); }, [ensureWeb3]);
 
   if (role !== 'guardian') {
     return (

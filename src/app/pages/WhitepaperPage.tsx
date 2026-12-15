@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Pencil, Check, X, ChevronDown } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
@@ -6,7 +6,9 @@ import remarkGfm from 'remark-gfm';
 import { Footer } from '../components/Footer';
 import { HeroScrambleHeading } from '../components/HeroScrambleHeading';
 import { Seo } from '../components/Seo';
-import { WhitepaperCubeField } from '../components/WhitepaperCubeField';
+const WhitepaperCubeField = lazy(() =>
+  import('../components/WhitepaperCubeField').then(m => ({ default: m.WhitepaperCubeField })),
+);
 import { useAuth } from '../contexts/AuthContext';
 import { useHeroIntroSequence } from '../hooks/useHeroIntroSequence';
 import { fetchManagedResource, mutateGuardianResource } from '../services/guardianApi';
@@ -339,7 +341,9 @@ export function WhitepaperPage() {
         path="/whitepaper"
       />
       <div className="relative isolate min-h-[calc(100vh-160px)] w-full overflow-clip">
-        <WhitepaperCubeField />
+        <Suspense fallback={null}>
+          <WhitepaperCubeField />
+        </Suspense>
         <div className="relative z-10 w-full px-8 md:px-16 max-w-6xl mx-auto py-20">
           <header className="mb-16">
           <p className="font-mono text-sm text-muted-foreground mb-2">The ALANA Project</p>

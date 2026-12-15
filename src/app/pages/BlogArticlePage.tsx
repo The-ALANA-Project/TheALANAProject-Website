@@ -28,7 +28,7 @@ function AuthorAvatar({
   const dims = { sm: 'w-7 h-7 text-[10px]', md: 'w-10 h-10 text-xs', lg: 'w-12 h-12 text-sm' };
   const cls = dims[size];
   if (avatarUrl) {
-    return <img src={avatarUrl} alt={name} className={`${cls} rounded-full object-cover shrink-0`} />;
+    return <img src={avatarUrl} alt={name} className={`${cls} rounded-full object-cover shrink-0`} loading="lazy" decoding="async" />;
   }
   return (
     <div className={`${cls} rounded-full bg-accent text-accent-foreground flex items-center justify-center font-mono font-semibold shrink-0`}>

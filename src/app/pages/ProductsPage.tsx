@@ -36,7 +36,8 @@ function ProductVideo({
       loop
       muted
       playsInline
-      preload="auto"
+      preload="metadata"
+      onLoadedMetadata={onReady}
       onLoadedData={onReady}
       onError={onReady}
       className="h-full w-full object-cover"
