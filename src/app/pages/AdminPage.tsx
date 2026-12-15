@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { ArrowClockwise, Eye, EyeSlash, PencilSimple, PushPin, Trash, X as XIcon } from '@phosphor-icons/react';
 import { Footer } from '../components/Footer';
 import { Button } from '../components/ui/button';
+import { ParagraphImportPanel } from '../components/admin/ParagraphImportPanel';
 import { Seo } from '../components/Seo';
 import { fetchAllBlogPosts, formatPubDate, type BlogPost } from '../services/blogService';
 import {
@@ -1797,7 +1798,12 @@ export function AdminPage() {
           </div>
 
           {/* Tab content */}
-          {activeTab === 'blog' && <BlogCurationPanel />}
+          {activeTab === 'blog' && (
+            <>
+              <ParagraphImportPanel />
+              <BlogCurationPanel />
+            </>
+          )}
           {activeTab === 'hub' && <HubPanel />}
           {activeTab === 'community' && <CommunityPanel />}
         </div>

@@ -2,6 +2,7 @@
 // Guardians manage everything; "author" sessions (Specialists and Apprentices)
 // may only create and edit their own drafts and submit them for review.
 import sanitizeHtml from "npm:sanitize-html@2.17.0";
+import { imageSize } from "npm:image-size@2.0.2";
 
 type Role = "guardian" | "author";
 
@@ -29,6 +30,7 @@ const PINATA_GATEWAY = Deno.env.get("PINATA_GATEWAY") || "pink-quick-lizard-297.
 const MAX_MEDIA_BYTES = 10 * 1024 * 1024;
 const MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"]);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const INGEST_MAX_BYTES = 15 * 1024 * 1024;
 const ARWEAVE_TX_RE = /^[A-Za-z0-9_-]{43}$/;
 
 const LIST_FIELDS =
@@ -50,6 +52,10 @@ export function sanitizeArticleHtml(html: string): string {
       "*": ["class", "data-type", "data-align", "data-checked"],
       h1: ["id"], h2: ["id"], h3: ["id"], h4: ["id"], h5: ["id"], h6: ["id"],
       input: ["type", "checked", "disabled"],
+      // Attribute-only embed placeholders: the public page rebuilds the real
+      // player or card from these and must validate every URL before use.
+      div: ["data", "videoid", "src", "format"],
+      span: ["name"],
       col: ["span", "width"],
       a: ["href", "name", "target", "rel"],
       img: ["src", "alt", "title", "width", "height", "loading", "decoding", "srcset", "sizes"],
@@ -439,5 +445,150 @@ export function registerBlogRoutes(deps: BlogDeps) {
       await audit(wallet, "upload", "blog-media", null, false, requestId, message);
       return jsonError(c, 502, "Image upload failed");
     }
+  });
+
+  // ---------- Paragraph import (Guardian only)
+  // Copies one remote image to Pinata. Only the old Paragraph image hosts are allowed,
+  // so this cannot be used to make the function fetch arbitrary URLs.
+  function ingestSourceAllowed(value: string): boolean {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:") return false;
+      if (url.hostname === "storage.googleapis.com") return url.pathname.startsWith("/papyrus_images/");
+      return url.hostname === "img.paragraph.com" || url.hostname === "img.paragraph.xyz";
+    } catch {
+      return false;
+    }
+  }
+
+  app.post(`${P}/admin/media/ingest`, async (c: any) => {
+    const requestId = crypto.randomUUID();
+    const member = await requireMember(c);
+    if (!member || member.role !== "guardian") return jsonError(c, 401, "Guardian session is invalid or expired");
+    if (!(await enforceRateLimit(member.walletAddress, "ingest.blog-media", 300))) {
+      return jsonError(c, 429, "Too many requests");
+    }
+    const jwt = Deno.env.get("PINATA_JWT")?.trim();
+    if (!jwt) return jsonError(c, 503, "Image hosting is not configured");
+
+    const wallet = member.walletAddress.toLowerCase();
+    const body = await c.req.json().catch(() => ({}));
+    const sourceUrl = body.url;
+    if (typeof sourceUrl !== "string" || !ingestSourceAllowed(sourceUrl)) {
+      return jsonError(c, 400, "Image source is not allowed");
+    }
+    try {
+      const known = await supabase.from("blog_media")
+        .select("url,width,height").eq("source_url", sourceUrl).maybeSingle();
+      if (known.data) return c.json({ data: known.data });
+
+      const remote = await fetch(sourceUrl, { signal: AbortSignal.timeout(25_000) });
+      if (!remote.ok) throw new Error(`Source responded ${remote.status}`);
+      const type = (remote.headers.get("content-type") || "").split(";")[0].trim();
+      if (!MEDIA_TYPES.has(type)) throw new Error("Unsupported image type");
+      const bytes = new Uint8Array(await remote.arrayBuffer());
+      if (bytes.length === 0 || bytes.length > INGEST_MAX_BYTES) throw new Error("Image size is not allowed");
+
+      let width: number | null = null;
+      let height: number | null = null;
+      try {
+        const size = imageSize(bytes);
+        width = size.width ?? null;
+        height = size.height ?? null;
+      } catch {
+        // dimensions are optional
+      }
+
+      const upload = new FormData();
+      upload.append("file", new File([bytes], `${crypto.randomUUID()}.${type.split("/")[1]}`, { type }));
+      upload.append("network", "public");
+      upload.append("name", `alana-blog-import-${requestId}`);
+      const response = await fetch("https://uploads.pinata.cloud/v3/files", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${jwt}` },
+        body: upload,
+      });
+      if (!response.ok) throw new Error(`Pinata responded ${response.status}`);
+      const cid = (await response.json())?.data?.cid;
+      if (typeof cid !== "string" || !/^[a-zA-Z0-9]+$/.test(cid)) throw new Error("Invalid Pinata response");
+
+      const url = `https://${PINATA_GATEWAY}/ipfs/${cid}`;
+      const saved = await supabase.from("blog_media").upsert({
+        cid, url, mime_type: type, bytes: bytes.length, width, height,
+        uploaded_by: wallet, source_url: sourceUrl,
+      }, { onConflict: "cid" }).select("url,width,height").single();
+      if (saved.error) throw new Error("Unable to record image");
+      await audit(wallet, "ingest", "blog-media", cid, true, requestId);
+      return c.json({ data: saved.data });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Ingest failed";
+      await audit(wallet, "ingest", "blog-media", sourceUrl, false, requestId, message);
+      return jsonError(c, 502, message);
+    }
+  });
+
+  app.post(`${P}/admin/posts/import`, async (c: any) => {
+    const requestId = crypto.randomUUID();
+    const member = await requireMember(c);
+    if (!member || member.role !== "guardian") return jsonError(c, 401, "Guardian session is invalid or expired");
+    if (!(await enforceRateLimit(member.walletAddress, "import.posts", 90))) {
+      return jsonError(c, 429, "Too many requests");
+    }
+    const wallet = member.walletAddress.toLowerCase();
+    const post = (await c.req.json().catch(() => ({}))).post ?? {};
+    const paragraphId = typeof post.paragraph_id === "string" ? post.paragraph_id : null;
+    try {
+      if (!paragraphId || !/^[A-Za-z0-9]{10,40}$/.test(paragraphId)) throw new Error("Invalid Paragraph ID");
+      const title = cleanText(post.title, 300);
+      const slug = cleanText(post.slug, 160);
+      if (!title || !slug || /[\s/?#%]/.test(slug)) throw new Error("A title and a URL-safe slug are required");
+      const bodyHtml = typeof post.body_html === "string" ? post.body_html : "";
+      if (!bodyHtml || bodyHtml.length > 2_000_000) throw new Error("Invalid article content");
+      if (!post.body_json || typeof post.body_json !== "object") throw new Error("Invalid article content");
+
+      const row = {
+        paragraph_id: paragraphId,
+        slug,
+        title,
+        subtitle: cleanText(post.subtitle, 500),
+        body_json: post.body_json,
+        body_html: sanitizeArticleHtml(bodyHtml),
+        hero_image_url: cleanUrl(post.hero_image_url),
+        hero_image_width: cleanInt(post.hero_image_width),
+        hero_image_height: cleanInt(post.hero_image_height),
+        tags: Array.isArray(post.tags)
+          ? post.tags.slice(0, 40).map((t: unknown) => cleanText(t, 60)).filter(Boolean)
+          : [],
+        author_name: cleanText(post.author_name, 160) ?? "ALANA",
+        author_avatar_url: cleanUrl(post.author_avatar_url),
+        status: "published",
+        published_at: cleanDate(post.published_at) ?? new Date().toISOString(),
+        visible: post.visible !== false,
+        is_hero: post.is_hero === true,
+        display_order: cleanInt(post.display_order),
+        created_by: wallet,
+        updated_by: wallet,
+      };
+      const result = await supabase.from("posts")
+        .upsert(row, { onConflict: "paragraph_id" })
+        .select("id,slug").single();
+      if (result.error) throw new Error(result.error.code === "23505" ? "Slug or hero already in use" : "Unable to save post");
+      await audit(wallet, "import", "posts", result.data.id, true, requestId);
+      return c.json({ data: result.data });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Import failed";
+      await audit(wallet, "import", "posts", paragraphId, false, requestId, message);
+      return jsonError(c, 400, message);
+    }
+  });
+
+  app.post(`${P}/admin/blog/rebuild`, async (c: any) => {
+    const member = await requireMember(c);
+    if (!member || member.role !== "guardian") return jsonError(c, 401, "Guardian session is invalid or expired");
+    if (!(await enforceRateLimit(member.walletAddress, "rebuild.blog", 5))) {
+      return jsonError(c, 429, "Too many requests");
+    }
+    triggerBuild("manual rebuild");
+    return c.json({ data: { requested: Deno.env.get("NETLIFY_BUILD_HOOK_URL") ? true : false } });
   });
 }

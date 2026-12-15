@@ -149,3 +149,33 @@ export async function uploadGuardianMemberImage(file: File): Promise<string> {
   }, true);
   return response.url;
 }
+
+// ── Blog import (Guardian only) ──────────────────────────────────────────────
+export async function ingestBlogImage(
+  url: string,
+): Promise<{ url: string; width: number | null; height: number | null }> {
+  const response = await apiRequest<{ data: { url: string; width: number | null; height: number | null } }>(
+    '/admin/media/ingest',
+    { method: 'POST', body: JSON.stringify({ url }) },
+    true,
+  );
+  return response.data;
+}
+
+export async function importBlogPost(post: Record<string, unknown>): Promise<{ id: string; slug: string }> {
+  const response = await apiRequest<{ data: { id: string; slug: string } }>(
+    '/admin/posts/import',
+    { method: 'POST', body: JSON.stringify({ post }) },
+    true,
+  );
+  return response.data;
+}
+
+export async function requestBlogRebuild(): Promise<{ requested: boolean }> {
+  const response = await apiRequest<{ data: { requested: boolean } }>(
+    '/admin/blog/rebuild',
+    { method: 'POST', body: '{}' },
+    true,
+  );
+  return response.data;
+}
