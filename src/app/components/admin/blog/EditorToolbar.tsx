@@ -4,6 +4,7 @@ import {
   ArrowClockwise, ArrowCounterClockwise, ImageSquare, Link as LinkIcon, ListBullets, ListChecks,
   ListNumbers, Minus, Quotes, Table, TextB, TextItalic, TextStrikethrough, TextUnderline, YoutubeLogo, CaretCircleDown,
 } from './icons';
+import { askText, notify } from '../adminUiState';
 import { IMAGE_ACCEPT } from './prepareImage';
 
 function Btn({ label, active, disabled, onClick, children }: {
@@ -33,9 +34,9 @@ export function EditorToolbar({ editor, onPickImage }: { editor: Editor; onPickI
   const fileRef = useRef<HTMLInputElement>(null);
   const chain = () => editor.chain().focus();
 
-  function setLink() {
+  async function setLink() {
     const previous = editor.getAttributes('link').href as string | undefined;
-    const url = window.prompt('Link URL (leave empty to remove)', previous ?? 'https://');
+    const url = await askText('Link URL (leave empty to remove)', previous ?? 'https://', 'Set link');
     if (url === null) return;
     if (url.trim() === '') { chain().extendMarkRange('link').unsetLink().run(); return; }
     try {
@@ -43,15 +44,15 @@ export function EditorToolbar({ editor, onPickImage }: { editor: Editor; onPickI
       if (!['https:', 'http:', 'mailto:'].includes(parsed.protocol)) throw new Error();
       chain().extendMarkRange('link').setLink({ href: parsed.toString() }).run();
     } catch {
-      window.alert('Enter a full link starting with https://');
+      void notify('Enter a full link starting with https://');
     }
   }
 
-  function addYoutube() {
-    const url = window.prompt('YouTube link');
+  async function addYoutube() {
+    const url = await askText('YouTube link', '', 'Insert video');
     if (!url) return;
     const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
-    if (!match) { window.alert('That does not look like a YouTube link'); return; }
+    if (!match) { void notify('That does not look like a YouTube link'); return; }
     chain().insertContent({ type: 'youtube', attrs: { videoId: match[1] } }).run();
   }
 

@@ -3,7 +3,7 @@ import { EditorContent, useEditor } from '@tiptap/react';
 import type { Editor } from '@tiptap/core';
 import { toast } from 'sonner';
 import { CaretDown, CaretLeft, DotsThree, Gear, ImageSquare } from '@phosphor-icons/react';
-import { setAdminUi } from '../adminUiState';
+import { askConfirm, askText, setAdminUi } from '../adminUiState';
 import { blogEditorExtensions } from '../../../blog/editorExtensions';
 import {
   getPost, postAction, savePost, setPostStatus, uploadBlogMedia,
@@ -117,6 +117,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
   const editorRef = useRef<Editor | null>(null);
   const heroInput = useRef<HTMLInputElement>(null);
 
+  const userEdited = useRef(false);
   const touch = useCallback(() => setDirty(true), []);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -144,7 +145,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
   const insertImage = useCallback(async (file: File) => {
     try {
-      const alt = window.prompt('Describe the image for screen readers (optional)') ?? '';
+      const alt = (await askText('Describe the image for screen readers (optional)', '', 'Insert image')) ?? '';
       const img = await uploadImage(file);
       editorRef.current?.chain().focus().setImage({
         src: img.url, alt, ...(img.width ? { width: img.width } : {}), ...(img.height ? { height: img.height } : {}),
@@ -158,7 +159,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     extensions: blogEditorExtensions,
     content: (initial?.body_json as object | null) || initial?.body_html || '',
     shouldRerenderOnTransaction: true,
-    onUpdate: () => setDirty(true),
+    onFocus: () => { userEdited.current = true; },
+    onUpdate: () => { if (userEdited.current) setDirty(true); },
     editorProps: {
       handlePaste: (_view, event) => {
         const file = Array.from(event.clipboardData?.files ?? []).find(f => f.type.startsWith('image/'));
@@ -221,8 +223,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
   const saveDraft = () => run('Save', async () => { await save(); toast.success('Saved'); });
 
-  const changeStatus = (next: PostStatus, message: string, confirmText?: string) => {
-    if (confirmText && !window.confirm(confirmText)) return;
+  const changeStatus = async (next: PostStatus, message: string, confirmText?: string) => {
+    if (confirmText && !(await askConfirm(confirmText, 'Publish'))) return;
     return run(message, async () => {
       const saved = await save();
       const updated = await setPostStatus(saved.id, next, next === 'scheduled' ? fromLocalInput(scheduleAt) ?? undefined : undefined);
@@ -232,8 +234,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     });
   };
 
-  const unpublish = () => {
-    if (!id || !window.confirm('Move this post back to draft? It will disappear from the public blog.')) return;
+  const unpublish = async () => {
+    if (!id || !(await askConfirm('Move this post back to draft? It will disappear from the public blog.', 'Move to draft'))) return;
     return run('Moved to draft', async () => {
       const updated = await setPostStatus(id, 'draft');
       setStatus(updated.status);
@@ -242,8 +244,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     });
   };
 
-  const trash = () => {
-    if (!id || !window.confirm('Move this post to the trash? You can restore it later.')) return;
+  const trash = async () => {
+    if (!id || !(await askConfirm('Move this post to the trash? You can restore it later.', 'Move to trash'))) return;
     return run('Trash', async () => { await postAction(id, 'trash'); onChanged(); onClose(); });
   };
 
@@ -267,8 +269,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     }
   }
 
-  const leave = () => {
-    if (dirty && !window.confirm('You have unsaved changes. Leave without saving?')) return;
+  const leave = async () => {
+    if (dirty && !(await askConfirm('You have unsaved changes. Leave without saving?', 'Leave'))) return;
     onClose();
   };
 
@@ -281,11 +283,11 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     : { label: busy === 'Publish' ? 'Publishing…' : 'Publish', run: () => changeStatus('published', 'Published', 'Publish this post to the public blog now?') };
 
   return (
-    <div className="post-editor -mx-6 md:-mx-10 -mt-8">
+    <div className="post-editor -mt-8">
       <style>{editorCss}</style>
 
       {/* Slim action bar */}
-      <div className="sticky top-20 z-30 h-14 px-6 md:px-10 flex items-center gap-3 bg-background/95 backdrop-blur border-b border-foreground/10">
+      <div className="sticky top-20 z-30 h-14 flex items-center gap-3 bg-background/95 backdrop-blur border-b border-foreground/10">
         <button className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground" onClick={leave}>
           <CaretLeft size={14} /> Posts
         </button>
@@ -321,11 +323,11 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
       <div className="flex items-start">
         {/* Writing canvas */}
-        <div className="flex-1 min-w-0 px-6 md:px-10 py-10">
+        <div className="flex-1 min-w-0 py-10">
           <div className="max-w-[720px] mx-auto space-y-5">
             {hero.url ? (
               <div className="group relative">
-                <img src={hero.url} alt="" className="w-full max-h-[340px] object-cover rounded-[4px] border border-foreground/15" />
+                <img src={hero.url} alt="" className="w-full h-auto rounded-[4px] border border-foreground/15" />
                 <div className="absolute right-3 top-3 flex gap-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                   <button className={`${BUTTON} bg-background`} disabled={disabled} onClick={() => heroInput.current?.click()}>Replace</button>
                   <button className={`${BUTTON} bg-background`} disabled={disabled} onClick={() => { setHero({ url: '', width: null, height: null }); touch(); }}>Remove</button>

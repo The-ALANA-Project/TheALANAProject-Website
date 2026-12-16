@@ -18,7 +18,42 @@ export function useAdminUi(): UiState {
   );
 }
 
-/** Returns true when it is fine to navigate away. */
-export function confirmLeave(): boolean {
-  return !state.dirty || window.confirm('You have unsaved changes. Leave without saving?');
+// In-app replacements for window.confirm / window.prompt / window.alert, which
+// sandboxed frames (such as previews) block silently.
+export interface DialogRequest {
+  kind: 'confirm' | 'text' | 'notice';
+  message: string;
+  initial?: string;
+  confirmLabel?: string;
+  resolve: (value: string | boolean | null) => void;
+}
+let dialog: DialogRequest | null = null;
+const dialogListeners = new Set<() => void>();
+const setDialog = (d: DialogRequest | null) => { dialog = d; dialogListeners.forEach(l => l()); };
+
+export function useDialogRequest(): DialogRequest | null {
+  return useSyncExternalStore(
+    cb => { dialogListeners.add(cb); return () => { dialogListeners.delete(cb); }; },
+    () => dialog,
+  );
+}
+
+export function askConfirm(message: string, confirmLabel = 'Continue'): Promise<boolean> {
+  return new Promise(resolve => setDialog({ kind: 'confirm', message, confirmLabel, resolve: v => resolve(v === true) }));
+}
+export function askText(message: string, initial = '', confirmLabel = 'OK'): Promise<string | null> {
+  return new Promise(resolve => setDialog({ kind: 'text', message, initial, confirmLabel, resolve: v => resolve(typeof v === 'string' ? v : null) }));
+}
+export function notify(message: string): Promise<void> {
+  return new Promise(resolve => setDialog({ kind: 'notice', message, confirmLabel: 'OK', resolve: () => resolve() }));
+}
+export function closeDialog(value: string | boolean | null): void {
+  const d = dialog;
+  setDialog(null);
+  d?.resolve(value);
+}
+
+/** Resolves true when it is fine to navigate away. */
+export async function confirmLeave(): Promise<boolean> {
+  return !state.dirty || askConfirm('You have unsaved changes. Leave without saving?', 'Leave');
 }

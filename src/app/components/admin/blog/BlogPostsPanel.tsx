@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { setAdminUi } from '../adminUiState';
+import { askConfirm, setAdminUi } from '../adminUiState';
 import {
   listPosts, postAction, setPostStatus, type PostStatus, type PostSummary,
 } from '../../../services/blogAdminService';
@@ -38,13 +38,15 @@ const TITLES: Record<Filter, { title: string; hint: string }> = {
   trash: { title: 'Trash', hint: 'Restore a post to bring it back as a draft.' },
 };
 
-export function BlogPostsPanel({ filter = 'all', onCounts }: { filter?: Filter; onCounts?: (c: Record<string, number>) => void }) {
+export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onDone }: {
+  filter?: Filter; onCounts?: (c: Record<string, number>) => void; creating?: boolean; onDone?: () => void;
+}) {
   const [posts, setPosts] = useState<PostSummary[]>([]);
   const [trashed, setTrashed] = useState<PostSummary[]>([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [editing, setEditing] = useState<{ id: string | null } | null>(null);
+  const [editing, setEditing] = useState<{ id: string | null } | null>(creating ? { id: null } : null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -97,7 +99,7 @@ export function BlogPostsPanel({ filter = 'all', onCounts }: { filter?: Filter; 
         <PostEditor
           key={editing.id ?? 'new'}
           postId={editing.id}
-          onClose={() => { setEditing(null); void load(); }}
+          onClose={() => { setEditing(null); void load(); if (creating) onDone?.(); }}
           onChanged={() => void load()}
         />
       </Suspense>
@@ -121,7 +123,6 @@ export function BlogPostsPanel({ filter = 'all', onCounts }: { filter?: Filter; 
             placeholder="Search posts"
             className="font-sans text-sm bg-transparent border-b border-foreground/20 focus:border-foreground outline-none w-44"
           />
-          <button className={BUTTON} onClick={() => setEditing({ id: null })}>New post</button>
         </div>
       </div>
 
@@ -137,8 +138,8 @@ export function BlogPostsPanel({ filter = 'all', onCounts }: { filter?: Filter; 
         {rows.map(p => (
           <li key={p.id} className="py-3 flex flex-wrap items-center gap-4">
             {p.hero_image_url
-              ? <img src={p.hero_image_url} alt="" className="w-16 h-12 object-cover rounded-[4px] border border-foreground/20" loading="lazy" />
-              : <div className="w-16 h-12 rounded-[4px] border border-dashed border-foreground/20" />}
+              ? <img src={p.hero_image_url} alt="" className="h-14 w-auto max-w-[7rem] rounded-[4px] border border-foreground/20" loading="lazy" />
+              : <div className="w-20 h-14 rounded-[4px] border border-dashed border-foreground/20" />}
             <div className="min-w-0 flex-1">
               <button className="text-left font-sans text-base hover:text-accent truncate max-w-full" onClick={() => !p.deleted_at && setEditing({ id: p.id })}>
                 {p.title}
@@ -160,7 +161,7 @@ export function BlogPostsPanel({ filter = 'all', onCounts }: { filter?: Filter; 
                 <>
                   {p.status === 'in_review' && (
                     <button className={SMALL} disabled={busyId === p.id}
-                      onClick={() => window.confirm(`Publish "${p.title}" now?`) && act(p.id, () => setPostStatus(p.id, 'published'), 'Published')}>
+                      onClick={async () => (await askConfirm(`Publish "${p.title}" now?`, 'Publish')) && act(p.id, () => setPostStatus(p.id, 'published'), 'Published')}>
                       Approve
                     </button>
                   )}

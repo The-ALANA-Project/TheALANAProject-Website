@@ -203,7 +203,7 @@ function BlogCurationPanel() {
                 <img
                   src={post.imageUrl}
                   alt=""
-                  className="w-36 object-cover shrink-0"
+                  className="w-36 h-auto shrink-0"
                 />
               )}
 
@@ -1023,7 +1023,7 @@ function StoriesPanel() {
               }`}
             >
               {post.imageUrl && (
-                <img src={post.imageUrl} alt="" className="w-36 object-cover shrink-0" />
+                <img src={post.imageUrl} alt="" className="w-36 h-auto shrink-0" />
               )}
               <div className="flex-1 flex items-center gap-6 px-5 py-4 min-w-0">
                 <div className="flex-1 min-w-0">
@@ -1496,7 +1496,7 @@ function WebinarForm({
           <img
             src={values.thumbnail_url}
             alt="thumbnail"
-            className="w-28 h-16 object-cover rounded-[2px] shrink-0 border border-foreground/10"
+            className="w-28 h-auto self-start rounded-[2px] shrink-0 border border-foreground/10"
           />
         )}
         <div className="flex-1 min-w-0">
@@ -1619,7 +1619,7 @@ function WebinarsPanel() {
           ) : (
             <div className={`flex items-stretch border rounded-[8px] overflow-hidden transition-colors ${w.active ? 'border-foreground' : 'border-foreground/20 opacity-50'}`}>
               {w.thumbnail_url && (
-                <img src={w.thumbnail_url.replace('hqdefault', 'mqdefault')} alt={w.title} className="w-36 shrink-0 self-stretch object-cover" />
+                <img src={w.thumbnail_url.replace('hqdefault', 'mqdefault')} alt={w.title} className="w-36 h-auto shrink-0 self-start" />
               )}
               <div className="flex-1 flex items-center gap-4 px-5 py-4 min-w-0">
                 <div className="flex-1 min-w-0">
@@ -1761,7 +1761,10 @@ export function AdminPage() {
         {area === 'blog' && view === 'import' && <ParagraphImportPanel />}
         {area === 'blog' && view !== 'curation' && view !== 'import' && (
           <BlogPostsPanel
-            filter={view as 'all' | 'in_review' | 'draft' | 'scheduled' | 'published' | 'trash'}
+            key={view === 'new' ? 'new' : 'list'}
+            creating={view === 'new'}
+            onDone={() => selectSection('blog/all')}
+            filter={(view === 'new' ? 'all' : view) as 'all' | 'in_review' | 'draft' | 'scheduled' | 'published' | 'trash'}
             onCounts={c => setBadges(prev => (prev['blog/in_review'] === (c.in_review ?? 0) ? prev : { ...prev, 'blog/in_review': c.in_review ?? 0 }))}
           />
         )}

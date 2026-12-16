@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Icon } from '@phosphor-icons/react';
 import {
-  Article, CalendarBlank, CaretDown, CheckCircle, DownloadSimple, List, Megaphone, PencilSimple,
+  Article, CalendarBlank, CaretDown, CheckCircle, DownloadSimple, List, Megaphone, PencilSimple, PencilSimpleLine,
   Quotes, SidebarSimple, Star, Tray, Trash, User, UsersThree, VideoCamera, Wrench, X, Stack,
 } from '@phosphor-icons/react';
-import { confirmLeave, useAdminUi } from './adminUiState';
+import { closeDialog, confirmLeave, useAdminUi, useDialogRequest } from './adminUiState';
 
 export interface NavItem { id: string; label: string; icon: Icon; badge?: number }
 export interface NavGroup { id: string; label: string; icon: Icon; items: NavItem[] }
@@ -12,6 +12,7 @@ export interface NavGroup { id: string; label: string; icon: Icon; items: NavIte
 export const NAV: NavGroup[] = [
   {
     id: 'blog', label: 'Blog', icon: Article, items: [
+      { id: 'blog/new', label: 'New post', icon: PencilSimpleLine },
       { id: 'blog/all', label: 'All posts', icon: Stack },
       { id: 'blog/in_review', label: 'Review queue', icon: Tray },
       { id: 'blog/draft', label: 'Drafts', icon: PencilSimple },
@@ -38,6 +39,42 @@ export const labelFor = (id: string) => {
   return { group: 'Guardian Panel', item: '' };
 };
 
+function DialogHost() {
+  const req = useDialogRequest();
+  const [text, setText] = useState('');
+  useEffect(() => { setText(req?.initial ?? ''); }, [req]);
+  if (!req) return null;
+  const done = (v: string | boolean | null) => closeDialog(v);
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4" onClick={() => done(req.kind === 'confirm' ? false : null)}>
+      <div
+        role="dialog" aria-modal="true"
+        className="w-full max-w-md bg-background border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-6 space-y-4 shadow-xl"
+        onClick={e => e.stopPropagation()}
+        onKeyDown={e => { if (e.key === 'Escape') done(req.kind === 'confirm' ? false : null); }}
+      >
+        <p className="font-sans text-sm leading-relaxed">{req.message}</p>
+        {req.kind === 'text' && (
+          <input
+            autoFocus value={text} onChange={e => setText(e.target.value)}
+            onKeyDown={e => { if (e.key === 'Enter') done(text); }}
+            className="w-full font-sans text-sm bg-transparent border-b border-foreground/30 focus:border-foreground outline-none pb-1"
+          />
+        )}
+        <div className="flex justify-end gap-2">
+          {req.kind !== 'notice' && (
+            <button className="font-mono text-xs px-4 py-2 border border-foreground/40 rounded-[4px] hover:border-foreground" onClick={() => done(req.kind === 'confirm' ? false : null)}>Cancel</button>
+          )}
+          <button autoFocus={req.kind !== 'text'} className="font-mono text-xs px-4 py-2 border border-accent bg-accent text-accent-foreground rounded-[4px]"
+            onClick={() => done(req.kind === 'text' ? text : req.kind === 'confirm' ? true : null)}>
+            {req.confirmLabel ?? 'OK'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 interface Props {
   active: string;
   onSelect: (id: string) => void;
@@ -61,8 +98,8 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
   useEffect(() => { localStorage.setItem('alana-admin-collapsed', collapsed ? '1' : '0'); }, [collapsed]);
   useEffect(() => { setOpen(o => ({ ...o, [active.split('/')[0]]: true })); }, [active]);
 
-  const go = (id: string) => {
-    if (id !== active && !confirmLeave()) return;
+  const go = async (id: string) => {
+    if (id !== active && !(await confirmLeave())) return;
     onSelect(id);
     setMobileOpen(false);
   };
@@ -70,13 +107,14 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
   const here = labelFor(active);
 
   return (
-    <div className="flex w-full min-h-[calc(100vh-5rem)]">
+    <div className={`w-full min-h-[calc(100vh-5rem)] transition-[padding] duration-200 ${collapsed ? '' : 'lg:pl-64'}`}>
+      <DialogHost />
       {mobileOpen && <div className="fixed inset-x-0 bottom-0 top-20 z-40 bg-black/40 lg:hidden" onClick={() => setMobileOpen(false)} />}
 
       <aside
-        className={`z-50 flex flex-col border-r border-foreground/15 bg-background transition-[width] duration-200
+        className={`z-50 flex flex-col border-r border-foreground/15 bg-background transition-[width,transform] duration-200
           fixed top-20 bottom-0 left-0 w-72 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0
-          lg:sticky lg:top-20 lg:bottom-auto lg:h-[calc(100vh-5rem)] lg:self-start lg:shrink-0 ${collapsed ? 'lg:w-[60px]' : 'lg:w-64'}`}
+          ${collapsed ? 'lg:w-[60px]' : 'lg:w-64'}`}
         aria-label="Guardian Panel navigation"
       >
         <div className={`flex items-center h-14 px-3 border-b border-foreground/10 ${collapsed ? 'lg:justify-center' : 'justify-between'}`}>
@@ -108,7 +146,7 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
                   } ${collapsed ? 'lg:justify-center lg:px-0' : ''}`}
                   title={group.label}
                   onClick={() => {
-                    if (collapsed) { setCollapsed(false); setOpen(o => ({ ...o, [group.id]: true })); if (!groupActive) go(group.items[0].id); return; }
+                    if (collapsed) { setCollapsed(false); setOpen(o => ({ ...o, [group.id]: true })); if (!groupActive) void go(group.items[0].id); return; }
                     setOpen(o => ({ ...o, [group.id]: !o[group.id] }));
                   }}
                 >
@@ -154,7 +192,7 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
         </nav>
       </aside>
 
-      <div className="flex-1 min-w-0">
+      <div className="min-w-0">
         <div className="lg:hidden flex items-center gap-3 px-4 h-12 border-b border-foreground/10">
           <button className="h-8 w-8 flex items-center justify-center" onClick={() => setMobileOpen(true)} aria-label="Open menu">
             <List size={20} />
@@ -163,7 +201,7 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
             {here.group}{here.item ? ` / ${here.item}` : ''}
           </span>
         </div>
-        <div className="px-6 md:px-10 py-8 max-w-5xl mx-auto w-full">
+        <div className="px-8 md:px-16 py-8 max-w-6xl mx-auto w-full">
           <p className="hidden lg:block font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-6">
             {here.group}{here.item ? <> <span className="opacity-50">/</span> <span className="text-foreground">{here.item}</span></> : null}
           </p>
