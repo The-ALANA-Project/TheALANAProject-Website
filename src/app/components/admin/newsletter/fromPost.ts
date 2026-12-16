@@ -12,6 +12,8 @@ export function firstSentences(html: string, count = 5): string {
   return sentences.slice(0, count).join('').trim();
 }
 
+const todayLabel = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** The newsletter version of a post: teaser plus a READ NOW button that links to the article. */
@@ -24,9 +26,10 @@ export function issueFromPost(post: PostFull): IssueFields {
     title: post.title,
     subtitle: post.subtitle ?? '',
     author_name: post.author_name ?? '',
-    published_label: (post.published_at ? new Date(post.published_at) : new Date())
-      .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
-    body_html: teaser ? `<p>${escapeHtml(teaser)}</p>` : '',
+    // The date line is the day the newsletter goes out, not the article's publish date.
+    published_label: todayLabel(),
+    // The teaser always ends with one space and three dots.
+    body_html: teaser ? `<p>${escapeHtml(teaser)} ...</p>` : '',
     cta_url: `https://the-alana-project.xyz/blog/${post.slug}`,
     post_id: post.id,
   };

@@ -423,7 +423,9 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
   app.post(`${P}/admin/newsletter/preview`, async (c: any) => {
     const member = await requireGuardian(c);
     if (!member) return jsonError(c, 401, "Guardian session is invalid or expired");
-    const issue = issueFromBody(await c.req.json().catch(() => ({})));
+    const previewBody = await c.req.json().catch(() => ({}));
+    const issue = issueFromBody(previewBody);
+    issue.published_label = clean(previewBody.date_label, 80) ?? issue.published_label;
     const mail = renderNewsletter(issue, `${SITE_URL}/newsletter/unsubscribe?token=preview`);
     return c.json({ data: { html: mail.html } });
   });
@@ -437,6 +439,7 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
     const to = clean(body.to, 254)?.toLowerCase() ?? "";
     if (!EMAIL_RE.test(to)) return jsonError(c, 400, "Enter a valid email address");
     const issue = issueFromBody(body);
+    issue.published_label = clean(body.date_label, 80) ?? issue.published_label;
     if (!issue.subject || !issue.title) return jsonError(c, 400, "Add a subject and a title first");
     const mail = renderNewsletter(issue, `${SITE_URL}/newsletter/unsubscribe?token=test`);
     const sent = await resendSend({ to: [to], subject: `[Test] ${issue.subject}`, html: mail.html, text: mail.text });
@@ -460,6 +463,9 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
     const found = await supabase.from("newsletter_issues").select(ISSUE_FIELDS).eq("id", id).maybeSingle();
     if (found.error || !found.data) return jsonError(c, 404, "Issue not found");
     const issue = found.data;
+    // The date line is the day of sending.
+    issue.published_label = clean(body.date_label, 80) ??
+      new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     if (issue.status === "sent") return jsonError(c, 400, "This issue was already sent");
     if (!issue.subject || !issue.title) return jsonError(c, 400, "Add a subject and a title first");
     if (!resendKey() || !from()) return jsonError(c, 503, "Email sending is not configured");

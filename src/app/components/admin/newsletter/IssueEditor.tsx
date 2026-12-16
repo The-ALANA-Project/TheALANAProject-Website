@@ -9,7 +9,7 @@ import {
   RocketLaunch, TextB, TextItalic, TextUnderline,
 } from '@phosphor-icons/react';
 import {
-  getIssue, previewIssue, saveIssue, sendIssue, sendTestIssue, type IssueFields,
+  getIssue, previewIssue, saveIssue, sendIssue, sendTestIssue, todayLabel, type IssueFields,
 } from '../../../services/newsletterService';
 import { uploadBlogMedia } from '../../../services/blogAdminService';
 import { askConfirm, askText, setAdminUi } from '../adminUiState';
@@ -21,7 +21,7 @@ const LABEL = 'font-mono text-[10px] uppercase tracking-widest text-muted-foregr
 const BUTTON =
   'font-mono text-xs uppercase tracking-widest px-4 py-2.5 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] hover:bg-[#262424] hover:text-accent hover:border-accent transition-colors disabled:opacity-50 disabled:pointer-events-none';
 
-const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const today = todayLabel;
 const EMPTY: IssueFields = {
   subject: '', preheader: '', header_image_url: '', title: '', subtitle: '', author_name: '',
   published_label: today(), body_html: '', cta_url: '', post_id: null,
@@ -105,6 +105,7 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
 
   const payload = useCallback((): IssueFields => ({
     ...fields,
+    published_label: today(),
     body_html: editor?.getHTML() ?? fields.body_html,
     body_json: editor?.getJSON() ?? fields.body_json,
   }), [fields, editor]);
@@ -256,9 +257,8 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
         <input className="w-full bg-transparent font-sans text-4xl font-bold leading-tight outline-none placeholder:text-foreground/25" placeholder="Title" disabled={locked} value={fields.title} onChange={e => set('title', e.target.value)} />
         <input className="w-full bg-transparent font-sans text-xl text-muted-foreground outline-none placeholder:text-foreground/25" placeholder="Add a subtitle" disabled={locked} value={fields.subtitle} onChange={e => set('subtitle', e.target.value)} />
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           <div><label className={LABEL}>Author</label><input className={FIELD} disabled={locked} value={fields.author_name} onChange={e => set('author_name', e.target.value)} /></div>
-          <div><label className={LABEL}>Date line</label><input className={FIELD} disabled={locked} value={fields.published_label} onChange={e => set('published_label', e.target.value)} /></div>
           <div><label className={LABEL}>READ NOW button link</label><input className={FIELD} disabled={locked} value={fields.cta_url} onChange={e => set('cta_url', e.target.value)} placeholder="https://…" /></div>
         </div>
 
@@ -278,6 +278,16 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
           </div>
         )}
         <EditorContent editor={editor} />
+
+        {fields.cta_url && (
+          <div className="space-y-2">
+            <span className="inline-block px-7 py-3 border border-foreground bg-accent text-accent-foreground font-sans text-sm font-medium tracking-wide rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px]">
+              READ NOW
+            </span>
+            <p className="font-mono text-[10px] text-muted-foreground break-all">The button sits under the text and links to {fields.cta_url}</p>
+          </div>
+        )}
+        <p className="font-mono text-[10px] text-muted-foreground">The date line in the email is always the day you send it.</p>
       </div>
     </div>
   );

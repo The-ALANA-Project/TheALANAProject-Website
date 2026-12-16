@@ -87,10 +87,13 @@ export const getIssue = (id: string) =>
 
 export const saveIssue = (input: IssueFields & { id?: string | null }) => post<Issue>('/admin/newsletter/issues/save', input);
 export const deleteIssue = (id: string) => post<{ deleted: boolean }>('/admin/newsletter/issues/delete', { id });
-export const previewIssue = (fields: IssueFields) => post<{ html: string }>('/admin/newsletter/preview', fields);
-export const sendTestIssue = (fields: IssueFields, to: string) => post<{ sent: boolean }>('/admin/newsletter/test', { ...fields, to });
+// The date line in a newsletter is always the current date.
+export const todayLabel = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+export const previewIssue = (fields: IssueFields) => post<{ html: string }>('/admin/newsletter/preview', { ...fields, date_label: todayLabel() });
+export const sendTestIssue = (fields: IssueFields, to: string) => post<{ sent: boolean }>('/admin/newsletter/test', { ...fields, to, date_label: todayLabel() });
 export const sendIssue = (id: string) =>
-  post<{ done: boolean; sent: number; failed: number; recipients: number }>('/admin/newsletter/send', { id });
+  post<{ done: boolean; sent: number; failed: number; recipients: number }>('/admin/newsletter/send', { id, date_label: todayLabel() });
 
 // ── Public ─────────────────────────────────────────────────────────────────
 const publicPost = <T,>(path: string, body: unknown) =>

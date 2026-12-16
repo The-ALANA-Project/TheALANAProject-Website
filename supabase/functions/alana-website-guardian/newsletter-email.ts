@@ -18,7 +18,8 @@ const SOCIALS: [string, string][] = [
 
 const INK = "#262424";
 const MUTED = "#4f4b4b";
-const LAVENDER = "#DCC2FE"; // Digital Lavender, the brand accent
+const LAVENDER = "#DCC2FE"; // Digital Lavender, the brand accent: page background on the sides
+const PAPER = "#F3F3F3"; // ALANA off-white: the centre column
 const SANS = "Roboto, Helvetica, Arial, sans-serif";
 // Same shape as the website buttons (small top-left, square top-right, large bottom-right).
 // The dark outline keeps the lavender fill visible on the lavender email background.
@@ -132,7 +133,7 @@ ${opts.hero
     ? `<tr><td align="center" style="padding:0;font-size:0;line-height:0;"><img src="${esc(opts.hero)}" width="1200" alt="" style="display:block;width:100%;max-width:1200px;height:auto;border:0;" /></td></tr>`
     : ""}
 <tr><td align="center" style="padding:0 12px;">
-  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${PAPER};">
 ${opts.inner}
 ${footer(opts.unsubscribeUrl)}
   </table>
