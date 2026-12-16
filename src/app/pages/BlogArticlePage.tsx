@@ -2,8 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { Footer } from '../components/Footer';
 import { Seo } from '../components/Seo';
-import { BlogBeamReveal } from '../components/BlogBeamReveal';
-import { BlogLoadingBar } from '../components/BlogLoadingBar';
 import { BlogSubscribePanel } from '../components/BlogSubscribePanel';
 import { hydrateArticle } from '../blog/hydrateArticle';
 import { optimizedImageUrl, optimizedImageSrcSet } from '../utils/image';
@@ -11,6 +9,7 @@ import { optimizedImageUrl, optimizedImageSrcSet } from '../utils/image';
 const ARWEAVE_LOGO = 'https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafkreicni23kdxmdh2hgpwvzmo76l3fanlitymwgalzwged43sg4lucfty';
 import {
   fetchBlogPost,
+  getCachedBlogPost,
   lookupMemberAvatar,
   getAuthorInitials,
   formatPubDate,
@@ -46,8 +45,9 @@ export function BlogArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
 
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Start from the list entry when we have it: title and image appear immediately, the body follows.
+  const [post, setPost] = useState<BlogPost | null>(() => (slug ? getCachedBlogPost(slug) : null));
+  const [loading, setLoading] = useState(!post);
   const [error, setError] = useState<string | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -58,7 +58,9 @@ export function BlogArticlePage() {
 
   useEffect(() => {
     if (!slug) return;
-    setLoading(true);
+    const preview = getCachedBlogPost(slug);
+    setPost(preview);
+    setLoading(!preview);
     setError(null);
     fetchBlogPost(slug)
       .then(async (hydratedPost) => {
@@ -111,10 +113,11 @@ export function BlogArticlePage() {
       )}
       <div className="relative min-h-[calc(100vh-160px)] w-full px-8 md:px-16 max-w-6xl mx-auto py-12">
         {loading && (
-          <div className="absolute inset-0 flex items-center justify-center px-8 md:px-16">
-            <div className="w-full max-w-md">
-            <BlogLoadingBar label="Opening article" />
-            </div>
+          <div role="status" aria-label="Loading article" className="animate-pulse space-y-5">
+            <div className="h-11 w-36 rounded-[4px] bg-foreground/10" />
+            <div className="aspect-[16/7] w-full rounded-[4px] bg-foreground/10" />
+            <div className="h-9 w-2/3 rounded-[4px] bg-foreground/10" />
+            <div className="h-4 w-1/3 rounded-[4px] bg-foreground/10" />
           </div>
         )}
 
@@ -133,7 +136,7 @@ export function BlogArticlePage() {
         )}
 
         {!loading && post && (
-          <BlogBeamReveal>
+          <>
             <button
               onClick={() => navigate('/blog')}
               className="inline-flex items-center justify-center px-6 h-11 font-sans text-sm font-medium bg-accent text-[#262424] backdrop-blur-sm border border-accent shadow-lg rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] transition-all duration-300 hover:bg-[#262424] hover:text-accent hover:border-accent mb-10"
@@ -381,8 +384,13 @@ export function BlogArticlePage() {
               ref={bodyRef}
               dangerouslySetInnerHTML={{ __html: post.contentHtml }}
             />
+            {!post.contentHtml && !error && (
+              <div role="status" aria-label="Loading article text" className="animate-pulse space-y-3 max-w-2xl">
+                {[100, 92, 97, 60, 100, 88, 94, 45].map((w, i) => <div key={i} className="h-4 rounded-[4px] bg-foreground/10" style={{ width: `${w}%` }} />)}
+              </div>
+            )}
 
-          </BlogBeamReveal>
+          </>
         )}
       </div>
 

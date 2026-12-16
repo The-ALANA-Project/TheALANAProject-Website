@@ -31,6 +31,25 @@ const MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ARWEAVE_TX_RE = /^[A-Za-z0-9_-]{43}$/;
 
+function plainText(html: string): string {
+  return html
+    .replace(/<(script|style|figure|table)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<\/(p|h\d|li|blockquote|div)>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// The first two sentences, kept under ~300 characters, for the blog index.
+function excerptFrom(text: string): string | null {
+  if (!text) return null;
+  const sentences = text.match(/[^.!?]+[.!?]+(?:["')\]]+)?(?:\s|$)/g) ?? [text];
+  let out = sentences.slice(0, 2).join("").trim();
+  if (out.length > 300) out = out.slice(0, 300).replace(/\s+\S*$/, "") + "…";
+  return out || null;
+}
+
 const LIST_FIELDS =
   "id,slug,title,subtitle,hero_image_url,hero_image_width,hero_image_height,tags,author_name,author_avatar_url,writer_ids,status,published_at,scheduled_for,is_hero,visible,display_order,created_by,arweave_tx_id,arweave_version,deleted_at,created_at,updated_at";
 const PUBLIC_LIST_FIELDS =
@@ -331,12 +350,16 @@ export function registerBlogRoutes(deps: BlogDeps) {
         ? body.tags.slice(0, 30).map((t: unknown) => cleanText(t, 60)).filter(Boolean)
         : [];
 
+      const cleanBody = sanitizeArticleHtml(bodyHtml);
+      const plain = plainText(cleanBody);
       const row: Record<string, unknown> = {
         slug,
         title,
+        excerpt: excerptFrom(plain),
+        reading_time_min: Math.max(1, Math.round(plain.split(" ").filter(Boolean).length / 220)),
         subtitle: cleanText(body.subtitle, 500),
         body_json: bodyJson,
-        body_html: sanitizeArticleHtml(bodyHtml),
+        body_html: cleanBody,
         hero_image_url: cleanUrl(body.hero_image_url),
         hero_image_width: cleanInt(body.hero_image_width),
         hero_image_height: cleanInt(body.hero_image_height),

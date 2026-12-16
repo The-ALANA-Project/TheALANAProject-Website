@@ -117,6 +117,13 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
     content: '',
     shouldRerenderOnTransaction: true,
     editorProps: {
+      // The button is a real link; keep the browser from following it while editing.
+      handleDOMEvents: {
+        click: (_view, event) => {
+          if ((event.target as HTMLElement | null)?.closest?.('a')) event.preventDefault();
+          return false;
+        },
+      },
       handleClickOn: (_view, _pos, node, nodePos) => {
         if (node.type.name !== 'emailButton') return false;
         setButtonEdit({ pos: nodePos, label: node.attrs.label, href: node.attrs.href });

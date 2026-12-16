@@ -104,12 +104,28 @@ export function getAuthorInitials(name: string): string {
 // ── Public API ─────────────────────────────────────────────────────────────
 
 let cache: BlogPost[] | null = null;
+const STORE_KEY = 'alana-blog-posts-v1';
+
+// Posts from earlier in this browser session, so the blog opens instantly while fresh data loads.
+export function getCachedBlogPosts(): BlogPost[] | null {
+  if (cache) return cache;
+  try {
+    const raw = sessionStorage.getItem(STORE_KEY);
+    if (raw) { cache = JSON.parse(raw) as BlogPost[]; return cache; }
+  } catch { /* storage unavailable */ }
+  return null;
+}
+
+export function getCachedBlogPost(slug: string): BlogPost | null {
+  return getCachedBlogPosts()?.find(p => p.slug === slug) ?? null;
+}
 
 // Used by both the public index and individual article pages.
 export async function fetchBlogPosts(force = false): Promise<BlogPost[]> {
   if (cache && !force) return cache;
   const rows = await fetchPublicResource<FirstPartyRow>('posts');
   cache = rows.map(mapFirstPartyPost);
+  try { sessionStorage.setItem(STORE_KEY, JSON.stringify(cache)); } catch { /* storage full or unavailable */ }
   return cache;
 }
 
