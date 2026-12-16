@@ -50,11 +50,11 @@ export interface BlogPost {
 }
 
 // ── Blog source switch ─────────────────────────────────────────────────────
-// 'paragraph' keeps the legacy feed. 'first-party' reads the new posts table.
-// Flip DEFAULT_BLOG_SOURCE once the import is verified. For testing on any
-// deployment, open any page with ?blog=first-party (or ?blog=paragraph to undo);
-// the choice is remembered for the browser session.
-const DEFAULT_BLOG_SOURCE: 'paragraph' | 'first-party' = 'paragraph';
+// 'first-party' reads the new posts table and is the live source since the
+// cutover. 'paragraph' is the legacy feed, kept as a rollback: set
+// DEFAULT_BLOG_SOURCE back to 'paragraph', or open any page with
+// ?blog=paragraph to check it in one browser session (?blog=first-party undoes it).
+const DEFAULT_BLOG_SOURCE: 'paragraph' | 'first-party' = 'first-party';
 
 export function getBlogSource(): 'paragraph' | 'first-party' {
   try {
