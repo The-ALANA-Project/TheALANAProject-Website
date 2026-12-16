@@ -84,20 +84,6 @@ function FloatBtn({ label, onClick, disabled = false, active = false, primary = 
   );
 }
 
-function Accordion({ id, title, current, setCurrent, children }: {
-  id: string; title: string; current: string; setCurrent: (id: string) => void; children: React.ReactNode;
-}) {
-  return (
-    <section className="border-b border-foreground">
-      <button className="w-full flex items-center justify-between py-3 font-mono text-[11px] uppercase tracking-widest" onClick={() => setCurrent(current === id ? '' : id)} aria-expanded={current === id}>
-        {title}
-        <CaretDown size={12} className={`transition-transform ${current === id ? '' : '-rotate-90'}`} />
-      </button>
-      {current === id && <div className="pb-5 space-y-4">{children}</div>}
-    </section>
-  );
-}
-
 function MenuItem({ onClick, children, busy, close, danger = false, off = false }: {
   onClick: () => void; children: React.ReactNode; busy: boolean; close: () => void; danger?: boolean; off?: boolean;
 }) {
@@ -137,9 +123,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
   const userEdited = useRef(false);
   const touch = useCallback(() => setDirty(true), []);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [panel, setPanel] = useState<null | 'settings' | 'schedule'>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [section, setSection] = useState<string>('details');
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { setAdminUi({ dirty }); return () => setAdminUi({ dirty: false }); }, [dirty]);
@@ -289,7 +274,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
   const disabled = busy !== null || uploading;
   const canSave = title.trim().length > 0;
-  const openSection = (id: string) => { setSettingsOpen(true); setSection(id); setMenuOpen(false); };
+  const togglePanel = (name: 'settings' | 'schedule') => { setPanel(cur => (cur === name ? null : name)); setMenuOpen(false); };
 
   const primary = status === 'published'
     ? { label: busy === 'Save' ? 'Saving…' : 'Update', run: saveDraft }
@@ -308,13 +293,13 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
         </span>
 
         <div className="ml-auto flex items-center gap-1">
-          <FloatBtn label="Settings" active={settingsOpen} onClick={() => setSettingsOpen(o => !o)}><Gear size={18} /></FloatBtn>
+          <FloatBtn label="Settings" active={panel === 'settings'} onClick={() => togglePanel('settings')}><Gear size={18} /></FloatBtn>
           <FloatBtn label={status === 'published' ? 'Update' : 'Save draft'} disabled={disabled || !canSave} onClick={saveDraft}><FloppyDisk size={18} /></FloatBtn>
           {status === 'draft' && (
             <FloatBtn label="Submit for review" disabled={disabled || !canSave} onClick={() => changeStatus('in_review', 'Submitted for review')}><PaperPlaneTilt size={18} /></FloatBtn>
           )}
           {status !== 'published' && (
-            <FloatBtn label={status === 'scheduled' ? 'Reschedule' : 'Schedule'} disabled={disabled || !canSave} onClick={() => openSection('schedule')}><CalendarBlank size={18} /></FloatBtn>
+            <FloatBtn label={status === 'scheduled' ? 'Reschedule' : 'Schedule'} active={panel === 'schedule'} disabled={disabled || !canSave} onClick={() => togglePanel('schedule')}><CalendarBlank size={18} /></FloatBtn>
           )}
           {status !== 'published' && (
             <FloatBtn label="Publish" primary disabled={disabled || !canSave} onClick={() => changeStatus('published', 'Published', 'Publish this post to the public blog now?')}><RocketLaunch size={18} /></FloatBtn>
@@ -335,6 +320,65 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
           )}
         </div>
       </div>
+
+      {/* Menus open directly underneath the action bar */}
+      {panel === 'settings' && (
+        <div className="border-b border-foreground py-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
+          <section className="space-y-4">
+            <h4 className={LABEL}>Details</h4>
+          <div>
+            <label className={LABEL}>Slug</label>
+            <input className={FIELD} value={slug} onChange={e => { setSlug(e.target.value.toLowerCase()); setSlugTouched(true); touch(); }} placeholder="my-post-title" />
+            <p className="font-mono text-[10px] text-muted-foreground mt-1">/blog/{slug || '…'}</p>
+          </div>
+          <div>
+            <label className={LABEL}>Author</label>
+            <input className={FIELD} value={author} onChange={e => { setAuthor(e.target.value); touch(); }} />
+          </div>
+          <div>
+            <label className={LABEL}>Tags (comma separated)</label>
+            <input className={FIELD} value={tags} onChange={e => { setTags(e.target.value); touch(); }} placeholder="web3, wallets" />
+          </div>
+          <div>
+            <label className={LABEL}>Publish date</label>
+            <input type="datetime-local" className={FIELD} value={publishedAt} onChange={e => { setPublishedAt(e.target.value); touch(); }} />
+            <p className="font-mono text-[10px] text-muted-foreground mt-1">Leave empty to use the moment of publishing.</p>
+          </div>
+          <label className="flex items-center gap-2 font-mono text-xs">
+            <input type="checkbox" checked={visible} onChange={e => { setVisible(e.target.checked); touch(); }} />
+            Visible on the public blog
+          </label>
+          </section>
+          <section className="space-y-4">
+            <h4 className={LABEL}>Search and sharing</h4>
+          <div>
+            <label className={LABEL}>SEO title</label>
+            <input className={FIELD} value={seoTitle} maxLength={120} onChange={e => { setSeoTitle(e.target.value); touch(); }} placeholder={title || 'Defaults to the title'} />
+            <p className="font-mono text-[10px] text-muted-foreground mt-1">{seoTitle.length}/120</p>
+          </div>
+          <div>
+            <label className={LABEL}>SEO description</label>
+            <textarea className={`${FIELD} resize-none`} rows={3} value={seoDescription} maxLength={320} onChange={e => { setSeoDescription(e.target.value); touch(); }} placeholder="Defaults to the opening of the article" />
+            <p className="font-mono text-[10px] text-muted-foreground mt-1">{seoDescription.length}/320 (aim for 155)</p>
+          </div>
+          <div>
+            <label className={LABEL}>Share image URL</label>
+            <input className={FIELD} value={seoImage} onChange={e => { setSeoImage(e.target.value); touch(); }} placeholder="Defaults to the cover image" />
+          </div>
+          </section>
+        </div>
+      )}
+      {panel === 'schedule' && (
+        <div className="border-b border-foreground py-6 max-w-md space-y-4">
+          <h4 className={LABEL}>Schedule</h4>
+          <input type="datetime-local" className={FIELD} value={scheduleAt} onChange={e => setScheduleAt(e.target.value)} />
+          <button className={BUTTON} disabled={disabled || !canSave || !scheduleAt || status === 'published'}
+            onClick={() => changeStatus('scheduled', 'Scheduled')}>
+            {status === 'scheduled' ? 'Reschedule' : 'Schedule publishing'}
+          </button>
+          <p className="font-mono text-[10px] text-muted-foreground">Needs an active Guardian membership.</p>
+        </div>
+      )}
 
       <div className="flex items-start">
         {/* Writing canvas */}
@@ -384,61 +428,6 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
           </div>
         </div>
 
-        {/* Settings drawer: closed by default to keep the page calm */}
-        {settingsOpen && (
-          <aside className="fixed right-0 top-20 bottom-0 z-30 w-[340px] max-w-full overflow-y-auto border-l border-foreground bg-background px-5 shadow-xl">
-            <Accordion id="details" title="Details" current={section} setCurrent={setSection}>
-              <div>
-                <label className={LABEL}>Slug</label>
-                <input className={FIELD} value={slug} onChange={e => { setSlug(e.target.value.toLowerCase()); setSlugTouched(true); touch(); }} placeholder="my-post-title" />
-                <p className="font-mono text-[10px] text-muted-foreground mt-1">/blog/{slug || '…'}</p>
-              </div>
-              <div>
-                <label className={LABEL}>Author</label>
-                <input className={FIELD} value={author} onChange={e => { setAuthor(e.target.value); touch(); }} />
-              </div>
-              <div>
-                <label className={LABEL}>Tags (comma separated)</label>
-                <input className={FIELD} value={tags} onChange={e => { setTags(e.target.value); touch(); }} placeholder="web3, wallets" />
-              </div>
-              <div>
-                <label className={LABEL}>Publish date</label>
-                <input type="datetime-local" className={FIELD} value={publishedAt} onChange={e => { setPublishedAt(e.target.value); touch(); }} />
-                <p className="font-mono text-[10px] text-muted-foreground mt-1">Leave empty to use the moment of publishing.</p>
-              </div>
-              <label className="flex items-center gap-2 font-mono text-xs">
-                <input type="checkbox" checked={visible} onChange={e => { setVisible(e.target.checked); touch(); }} />
-                Visible on the public blog
-              </label>
-            </Accordion>
-
-            <Accordion id="seo" title="Search and sharing" current={section} setCurrent={setSection}>
-              <div>
-                <label className={LABEL}>SEO title</label>
-                <input className={FIELD} value={seoTitle} maxLength={120} onChange={e => { setSeoTitle(e.target.value); touch(); }} placeholder={title || 'Defaults to the title'} />
-                <p className="font-mono text-[10px] text-muted-foreground mt-1">{seoTitle.length}/120</p>
-              </div>
-              <div>
-                <label className={LABEL}>SEO description</label>
-                <textarea className={`${FIELD} resize-none`} rows={3} value={seoDescription} maxLength={320} onChange={e => { setSeoDescription(e.target.value); touch(); }} placeholder="Defaults to the opening of the article" />
-                <p className="font-mono text-[10px] text-muted-foreground mt-1">{seoDescription.length}/320 (aim for 155)</p>
-              </div>
-              <div>
-                <label className={LABEL}>Share image URL</label>
-                <input className={FIELD} value={seoImage} onChange={e => { setSeoImage(e.target.value); touch(); }} placeholder="Defaults to the cover image" />
-              </div>
-            </Accordion>
-
-            <Accordion id="schedule" title="Schedule" current={section} setCurrent={setSection}>
-              <input type="datetime-local" className={FIELD} value={scheduleAt} onChange={e => setScheduleAt(e.target.value)} />
-              <button className={BUTTON} disabled={disabled || !canSave || !scheduleAt || status === 'published'}
-                onClick={() => changeStatus('scheduled', 'Scheduled')}>
-                {status === 'scheduled' ? 'Reschedule' : 'Schedule publishing'}
-              </button>
-              <p className="font-mono text-[10px] text-muted-foreground">Needs an active Guardian membership.</p>
-            </Accordion>
-          </aside>
-        )}
       </div>
     </div>
   );

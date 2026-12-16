@@ -69,7 +69,7 @@ export const savePost = (input: PostDraftInput) => post<PostFull>('/admin/posts/
 export const setPostStatus = (id: string, status: PostStatus, scheduledFor?: string) =>
   post<PostSummary>('/admin/posts/status', { id, status, scheduled_for: scheduledFor });
 
-export const postAction = (id: string, action: 'trash' | 'restore' | 'setHero' | 'clearHero') =>
+export const postAction = (id: string, action: 'trash' | 'restore' | 'setHero' | 'clearHero' | 'hide' | 'show') =>
   post<PostSummary>('/admin/posts/action', { id, action });
 
 export async function uploadBlogMedia(blob: Blob, width: number | null, height: number | null): Promise<UploadedMedia> {

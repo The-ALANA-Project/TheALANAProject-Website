@@ -371,6 +371,10 @@ export function registerBlogRoutes(deps: BlogDeps) {
         result = await supabase.from("posts")
           .update({ is_hero: false, updated_by: wallet }).eq("id", id)
           .select(LIST_FIELDS).single();
+      } else if (action === "hide" || action === "show") {
+        result = await supabase.from("posts")
+          .update({ visible: action === "show", updated_by: wallet }).eq("id", id)
+          .select(LIST_FIELDS).single();
       } else if (action === "recordArchive") {
         const txId = body.txId;
         const hash = body.hash;

@@ -42,226 +42,9 @@ import {
   type HubWebinar,
 } from '../services/communityAdminService';
 
-// ── Blog Curation Panel ────────────────────────────────────────────────────
-
-function BlogCurationPanel() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [curations, setCurations] = useState<BlogCuration[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setLoadError(null);
-    try {
-      const [fetchedPosts, fetchedCurations] = await Promise.all([
-        fetchAllBlogPosts(),
-        fetchCurations(),
-      ]);
-      setPosts(fetchedPosts);
-      setCurations(fetchedCurations);
-    } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'Failed to load articles');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => { load(); }, [load]);
-
-  const workingList = useMemo(() => {
-    const map = new Map(curations.map(c => [c.guid, c]));
-    const merged = posts.map(p => ({
-      ...p,
-      curation: map.get(p.guid) ?? { guid: p.guid, visible: true, display_order: null, is_hero: false },
-    }));
-    return merged.sort((a, b) => {
-      const oa = a.curation.display_order ?? Infinity;
-      const ob = b.curation.display_order ?? Infinity;
-      return oa - ob;
-    });
-  }, [posts, curations]);
-
-  async function handleToggleVisible(guid: string) {
-    const current = curations.find(c => c.guid === guid);
-    const newVisible = !(current?.visible ?? true);
-    setSaving(true);
-    await upsertCuration({
-      guid,
-      visible: newVisible,
-      display_order: current?.display_order ?? null,
-      is_hero: current?.is_hero ?? false,
-    });
-    setCurations(prev => {
-      const exists = prev.find(c => c.guid === guid);
-      if (exists) return prev.map(c => c.guid === guid ? { ...c, visible: newVisible } : c);
-      return [...prev, { guid, visible: newVisible, display_order: null, is_hero: false }];
-    });
-    setSaving(false);
-    toast.success(newVisible ? 'Article now visible' : 'Article hidden');
-  }
-
-  async function handleSetHero(guid: string) {
-    setSaving(true);
-    const updatedCurations = await setHero(guid, curations);
-    setCurations(updatedCurations);
-    setSaving(false);
-    toast.success('Hero article pinned');
-  }
-
-  async function handleClearHero() {
-    setSaving(true);
-    await clearHero();
-    setCurations(prev => prev.map(c => ({ ...c, is_hero: false })));
-    setSaving(false);
-    toast.success('Hero unpinned');
-  }
-
-  if (loading) {
-    return (
-      <div className="space-y-3">
-        <div className="h-5 w-48 bg-muted animate-pulse" />
-        {[1, 2, 3, 4, 5].map(i => (
-          <div key={i} className="h-16 bg-muted animate-pulse rounded-[8px]" />
-        ))}
-      </div>
-    );
-  }
-
-  if (loadError) {
-    return (
-      <div className="border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-8 text-center space-y-3">
-        <p className="font-mono text-sm text-muted-foreground">{loadError}</p>
-        <button
-          onClick={load}
-          className="font-mono text-xs px-4 py-2 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] hover:bg-[#262424] hover:text-accent hover:border-accent transition-colors"
-        >
-          Retry
-        </button>
-      </div>
-    );
-  }
-
-  if (posts.length === 0) {
-    return (
-      <div className="border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-8 text-center space-y-3">
-        <p className="font-mono text-sm text-muted-foreground">No articles found in the Paragraph feed.</p>
-        <button
-          onClick={load}
-          className="font-mono text-xs px-4 py-2 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] hover:bg-[#262424] hover:text-accent hover:border-accent transition-colors"
-        >
-          Reload
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-6">
-      {/* Description */}
-      <p className="font-mono text-xs text-muted-foreground leading-relaxed">
-        Guardians shape what the community encounters first. Grant or revoke visibility and pin one piece to the hero position on the Blog page.
-      </p>
-
-      {/* Column headers */}
-      <div className="grid grid-cols-[1fr_auto_auto] gap-x-6 px-5 pb-2 border-b border-foreground">
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Article</span>
-          {saving
-            ? <span className="font-mono text-[10px] text-muted-foreground animate-pulse">Saving…</span>
-            : (
-              <button
-                onClick={load}
-                disabled={saving}
-                title="Reload feed"
-                className="text-muted-foreground hover:text-foreground hover:rotate-180 transition-all duration-300 cursor-pointer"
-              >
-                <ArrowClockwise size={14} aria-hidden="true" />
-                <span className="sr-only">Refresh</span>
-              </button>
-            )
-          }
-        </div>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground text-center">Pin</span>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground text-center">Show</span>
-      </div>
-
-      {/* Article rows */}
-      <div className="space-y-3">
-        {workingList.map((post) => {
-          const { is_hero, visible } = post.curation;
-          return (
-            <div
-              key={post.guid}
-              className={`flex items-stretch border rounded-[8px] overflow-hidden transition-colors ${
-                is_hero ? 'border-accent bg-accent/5' : !visible ? 'border-foreground opacity-50' : 'border-foreground'
-              }`}
-            >
-              {/* Image flush to left/top/bottom */}
-              {post.imageUrl && (
-                <img
-                  src={post.imageUrl}
-                  alt=""
-                  className="w-36 h-auto shrink-0"
-                />
-              )}
-
-              {/* Content */}
-              <div className="flex-1 flex items-center gap-6 px-5 py-4 min-w-0">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    {is_hero && (
-                      <span className="font-mono text-[9px] uppercase tracking-widest text-accent bg-accent/15 px-1.5 py-0.5 shrink-0">
-                        Hero
-                      </span>
-                    )}
-                    <p className="font-sans font-medium text-sm leading-snug truncate">{post.title}</p>
-                  </div>
-                  <p className="font-mono text-[11px] text-muted-foreground mt-1 truncate">
-                    {post.author} · {formatPubDate(post.pubDate)}
-                  </p>
-                </div>
-
-                {/* Pin hero */}
-                <button
-                  onClick={() => is_hero ? handleClearHero() : handleSetHero(post.guid)}
-                  disabled={saving}
-                  title={is_hero ? 'Unpin hero' : 'Pin as hero'}
-                  className={`flex items-center justify-center w-9 h-9 shrink-0 transition-colors ${
-                    is_hero ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  <PushPin size={18} weight={is_hero ? 'fill' : 'regular'} aria-hidden="true" />
-                  <span className="sr-only">{is_hero ? 'Unpin' : 'Pin'}</span>
-                </button>
-
-                {/* Visibility toggle */}
-                <button
-                  onClick={() => handleToggleVisible(post.guid)}
-                  disabled={saving}
-                  title={visible ? 'Hide article' : 'Show article'}
-                  className={`flex items-center justify-center w-9 h-9 shrink-0 transition-colors ${
-                    visible ? 'text-foreground hover:text-muted-foreground' : 'text-muted-foreground/40 hover:text-muted-foreground'
-                  }`}
-                >
-                  {visible ? <Eye size={18} aria-hidden="true" /> : <EyeSlash size={18} aria-hidden="true" />}
-<span className="sr-only">{visible ? 'Hide' : 'Show'}</span>
-                </button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-// ── Community Panel ────────────────────────────────────────────────────────
+// ── Ticker sub-panel ───────────────────────────────────────────────────────
 
 type CommunitySubTab = 'ticker' | 'members' | 'stories' | 'tools';
-
-// ── Ticker sub-panel ───────────────────────────────────────────────────────
 
 function TickerPanel() {
   const [items, setItems] = useState<TickerItem[]>([]);
@@ -1692,7 +1475,6 @@ function ComingSoonPanel({ title, description }: { title: string; description: s
 }
 
 const VIEW_HINTS: Record<string, string> = {
-  'blog/curation': 'Choose the featured article and the order of articles on the blog.',
   'blog/import': 'One-time tool to copy archived Paragraph articles into the new blog.',
   'hub/webinars': 'Webinars shown on the HUB page.',
   'community/ticker': 'Messages in the community ticker.',
@@ -1801,14 +1583,13 @@ export function AdminPage() {
       <Seo title="Guardian Panel" path="/admin" noIndex />
       <AdminShell active={section} onSelect={selectSection} badges={badges}>
         <ViewHeader section={section} />
-        {area === 'blog' && view === 'curation' && <BlogCurationPanel />}
         {area === 'blog' && view === 'import' && <ParagraphImportPanel />}
-        {area === 'blog' && view !== 'curation' && view !== 'import' && (
+        {area === 'blog' && view !== 'import' && (
           <BlogPostsPanel
             key={`${view}-${navNonce}`}
             creating={view === 'new'}
             onDone={() => selectSection('blog/all')}
-            filter={(view === 'new' ? 'all' : view) as 'all' | 'in_review' | 'draft' | 'scheduled' | 'published' | 'trash'}
+            filter={(view === 'new' ? 'all' : view) as 'all' | 'in_review' | 'draft' | 'scheduled' | 'trash'}
             onCounts={c => setBadges(prev => (prev['blog/in_review'] === (c.in_review ?? 0) ? prev : { ...prev, 'blog/in_review': c.in_review ?? 0 }))}
           />
         )}

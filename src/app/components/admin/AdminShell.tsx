@@ -10,13 +10,11 @@ export const NAV: NavGroup[] = [
   {
     id: 'blog', label: 'Blog', icon: Article, items: [
       { id: 'blog/new', label: 'New post' },
+      { id: 'blog/draft', label: 'Drafts' },
       { id: 'blog/all', label: 'All posts' },
       { id: 'blog/in_review', label: 'Review queue' },
-      { id: 'blog/draft', label: 'Drafts' },
       { id: 'blog/scheduled', label: 'Scheduled' },
-      { id: 'blog/published', label: 'Published' },
       { id: 'blog/trash', label: 'Trash' },
-      { id: 'blog/curation', label: 'Featured and order' },
       { id: 'blog/import', label: 'Paragraph import' },
     ],
   },

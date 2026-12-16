@@ -30,7 +30,7 @@ const dateText = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 
 const TITLES: Record<Filter, { title: string; hint: string }> = {
-  all: { title: 'All posts', hint: 'Every article, newest first.' },
+  all: { title: 'All posts', hint: 'Every article, newest first by publishing date. Feature or hide published articles right here.' },
   in_review: { title: 'Review queue', hint: 'Drafts submitted for a Guardian to approve.' },
   draft: { title: 'Drafts', hint: 'Work in progress. Not visible to readers.' },
   scheduled: { title: 'Scheduled', hint: 'Queued to go live at a set time.' },
@@ -81,9 +81,12 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
   const rows = useMemo(() => {
     const source = filter === 'trash' ? trashed : filter === 'all' ? posts : posts.filter(p => p.status === filter);
     const q = query.trim().toLowerCase();
-    return q
+    const matched = q
       ? source.filter(p => `${p.title} ${p.slug} ${p.author_name ?? ''}`.toLowerCase().includes(q))
       : source;
+    // Newest publishing date first; posts without one fall back to their last edit.
+    const when = (p: PostSummary) => Date.parse(p.published_at ?? p.scheduled_for ?? p.updated_at) || 0;
+    return [...matched].sort((a, b) => when(b) - when(a));
   }, [filter, posts, trashed, query]);
 
   async function act(id: string, task: () => Promise<unknown>, success: string) {
@@ -164,6 +167,18 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
                       onClick={async () => (await askConfirm(`Publish "${p.title}" now?`, 'Publish')) && act(p.id, () => setPostStatus(p.id, 'published'), 'Published')}>
                       Approve
                     </button>
+                  )}
+                  {p.status === 'published' && (
+                    <>
+                      <button className={SMALL} disabled={busyId === p.id}
+                        onClick={() => act(p.id, () => postAction(p.id, p.is_hero ? 'clearHero' : 'setHero'), p.is_hero ? 'Removed from featured' : 'Set as the featured post')}>
+                        {p.is_hero ? 'Unfeature' : 'Feature'}
+                      </button>
+                      <button className={SMALL} disabled={busyId === p.id}
+                        onClick={() => act(p.id, () => postAction(p.id, p.visible ? 'hide' : 'show'), p.visible ? 'Hidden from the blog' : 'Visible on the blog')}>
+                        {p.visible ? 'Hide' : 'Show'}
+                      </button>
+                    </>
                   )}
                   <button className={SMALL} onClick={() => setEditing({ id: p.id })}>Edit</button>
                 </>
