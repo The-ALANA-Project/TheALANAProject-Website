@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router';
 import { Footer } from '../components/Footer';
 import { Seo } from '../components/Seo';
 import { BlogSubscribePanel } from '../components/BlogSubscribePanel';
+import { ShareBar } from '../components/ShareBar';
 import { hydrateArticle } from '../blog/hydrateArticle';
 import { optimizedImageUrl, optimizedImageSrcSet } from '../utils/image';
 
@@ -384,6 +385,11 @@ export function BlogArticlePage() {
               ref={bodyRef}
               dangerouslySetInnerHTML={{ __html: post.contentHtml }}
             />
+            {post.contentHtml && (
+              <div className="mt-12 border-t border-foreground pt-8">
+                <ShareBar slug={post.slug} title={post.title} label="Share this article" />
+              </div>
+            )}
             {!post.contentHtml && !error && (
               <div role="status" aria-label="Loading article text" className="animate-pulse space-y-3 max-w-2xl">
                 {[100, 92, 97, 60, 100, 88, 94, 45].map((w, i) => <div key={i} className="h-4 rounded-[4px] bg-foreground/10" style={{ width: `${w}%` }} />)}

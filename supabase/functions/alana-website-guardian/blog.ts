@@ -204,6 +204,28 @@ export function registerBlogRoutes(deps: BlogDeps) {
   });
 
 
+  // Older posts were created before writers existed, so they carry a name but no link.
+  // Link each unlinked post to the writer whose handle matches (ignoring case, spaces and
+  // punctuation, so "Stella Achenbach" matches "stellaachenbach") and refresh its byline.
+  const norm = (v: unknown) => String(v ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  async function linkPostsToWriters(writers: { id: string; name: string; avatar_url: string | null }[], extraNames: Record<string, string[]> = {}): Promise<number> {
+    const posts = await supabase.from("posts").select("id,author_name,writer_ids").is("deleted_at", null).limit(2000);
+    if (posts.error) return 0;
+    let changed = 0;
+    for (const post of posts.data ?? []) {
+      if ((post.writer_ids ?? []).length > 0) continue;
+      const key = norm(post.author_name);
+      if (!key) continue;
+      const writer = writers.find((w) => norm(w.name) === key || (extraNames[w.id] ?? []).some((n) => norm(n) === key));
+      if (!writer) continue;
+      const up = await supabase.from("posts")
+        .update({ writer_ids: [writer.id], author_name: writer.name, author_avatar_url: writer.avatar_url })
+        .eq("id", post.id);
+      if (!up.error) changed++;
+    }
+    return changed;
+  }
+
   // ---------- Writers directory
   app.get(`${P}/admin/writers`, async (c: any) => {
     const member = await requireMember(c);
@@ -211,6 +233,10 @@ export function registerBlogRoutes(deps: BlogDeps) {
     const { data, error } = await supabase.from("blog_writers")
       .select("id,name,avatar_url,created_at").order("name", { ascending: true });
     if (error) return jsonError(c, 500, "Unable to load writers");
+    // Self-healing: keep older, unlinked posts in step with the directory.
+    if (member.role === "guardian" && (data ?? []).length > 0 && (await linkPostsToWriters(data!)) > 0) {
+      triggerBuild("writers linked to older posts");
+    }
     return c.json({ data: data ?? [] });
   });
 
@@ -233,13 +259,14 @@ export function registerBlogRoutes(deps: BlogDeps) {
         throw new Error(result.error.code === "23505" ? "A writer with that handle already exists" : "Unable to save writer");
       }
       // Renames and new avatars flow into every post that credits this writer.
+      const linked = await linkPostsToWriters([result.data]);
       if (id) {
         const posts = await supabase.from("posts").select("id,writer_ids").contains("writer_ids", [id]);
         for (const post of posts.data ?? []) {
           const author = await authorFromWriters(post.writer_ids ?? []);
           if (author) await supabase.from("posts").update(author).eq("id", post.id);
         }
-        if ((posts.data ?? []).length > 0) triggerBuild(`writer ${name} updated`);
+        if ((posts.data ?? []).length > 0 || linked > 0) triggerBuild(`writer ${name} updated`);
       }
       await audit(wallet, id ? "update" : "create", "writers", result.data.id, true, requestId);
       return c.json({ data: result.data });

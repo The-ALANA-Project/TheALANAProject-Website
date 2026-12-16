@@ -124,9 +124,16 @@ export function getCachedBlogPost(slug: string): BlogPost | null {
 export async function fetchBlogPosts(force = false): Promise<BlogPost[]> {
   if (cache && !force) return cache;
   const rows = await fetchPublicResource<FirstPartyRow>('posts');
-  cache = rows.map(mapFirstPartyPost);
+  cache = withAuthorAvatars(rows.map(mapFirstPartyPost));
   try { sessionStorage.setItem(STORE_KEY, JSON.stringify(cache)); } catch { /* storage full or unavailable */ }
   return cache;
+}
+
+// A post saved without an avatar borrows the one other posts by the same author already use.
+function withAuthorAvatars(posts: BlogPost[]): BlogPost[] {
+  const byAuthor = new Map<string, string>();
+  for (const p of posts) if (p.authorAvatarUrl) byAuthor.set(p.author.trim().toLowerCase(), p.authorAvatarUrl);
+  return posts.map(p => (p.authorAvatarUrl ? p : { ...p, authorAvatarUrl: byAuthor.get(p.author.trim().toLowerCase()) ?? null }));
 }
 
 export async function fetchAllBlogPosts(): Promise<BlogPost[]> {
@@ -136,7 +143,12 @@ export async function fetchAllBlogPosts(): Promise<BlogPost[]> {
 // One article with its body.
 export async function fetchBlogPost(slug: string): Promise<BlogPost> {
   const row = await fetchPublicItem<FirstPartyRow>(`posts/${encodeURIComponent(slug)}`);
-  return mapFirstPartyPost(row);
+  const post = mapFirstPartyPost(row);
+  if (!post.authorAvatarUrl) {
+    const known = (getCachedBlogPosts() ?? []).find(p => p.author === post.author && p.authorAvatarUrl);
+    if (known) post.authorAvatarUrl = known.authorAvatarUrl;
+  }
+  return post;
 }
 
 export function formatPubDate(dateStr: string): string {
