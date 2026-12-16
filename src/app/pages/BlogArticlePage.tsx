@@ -180,6 +180,20 @@ export function BlogArticlePage() {
                 <p className="font-sans font-medium text-sm">{post.author}</p>
                 <p className="font-mono text-xs text-muted-foreground">
                   {formatPubDate(post.pubDate)} · {post.readingTimeMin} min read
+                  {post.arweaveTxId && (
+                    <>
+                      {' · '}
+                      <a
+                        href={`https://arweave.net/${post.arweaveTxId}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-accent"
+                        title="A permanent copy of this article is stored on Arweave"
+                      >
+                        Archived on Arweave
+                      </a>
+                    </>
+                  )}
                 </p>
               </div>
             </div>

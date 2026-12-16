@@ -21,6 +21,7 @@ export interface PostSummary {
   visible: boolean;
   display_order: number | null;
   arweave_tx_id: string | null;
+  arweave_version?: number | null;
   deleted_at: string | null;
   updated_at: string;
 }
@@ -34,6 +35,9 @@ export interface PostFull extends PostSummary {
   seo_title: string | null;
   seo_description: string | null;
   seo_image_url: string | null;
+  content_hash?: string | null;
+  arweave_version?: number | null;
+  arweave_archived_at?: string | null;
 }
 
 export interface PostDraftInput {
@@ -100,3 +104,6 @@ export const saveWriter = (input: { id?: string | null; name: string; avatar_url
   post<Writer>('/admin/writers/save', input);
 
 export const deleteWriter = (id: string) => post<{ deleted: boolean }>('/admin/writers/delete', { id });
+
+export const recordArchive = (id: string, txId: string, hash: string) =>
+  post<PostSummary & { arweave_version?: number | null }>('/admin/posts/action', { id, action: 'recordArchive', txId, hash });
