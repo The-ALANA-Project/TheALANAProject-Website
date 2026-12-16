@@ -3,14 +3,13 @@ import { withSupabase } from "jsr:@supabase/server@^1";
 import { Hono } from "npm:hono";
 import { logger } from "npm:hono/logger";
 import { createClient } from "jsr:@supabase/supabase-js@2.49.8";
-import { load } from "npm:cheerio@1.1.2";
-import sanitizeHtml from "npm:sanitize-html@2.17.0";
 import {
   createPublicClient,
   http,
 } from "npm:viem@2.52.0";
 import { optimism } from "npm:viem@2.52.0/chains";
 import { registerBlogRoutes } from "./blog.ts";
+import { registerNewsletterRoutes } from "./newsletter.ts";
 
 const ROUTE_PREFIX = "/alana-website-guardian";
 const GUARDIAN_CONTRACT = "0x1093a86C1dcB9F8346ce7657C766802326598D8d";
@@ -21,100 +20,6 @@ const APPRENTICE_CONTRACT = "0x89216a198344d198eA26325C400F8417b6dc9D8C";
 const SESSION_MINUTES = 60 * 24 * 30;
 const NONCE_MINUTES = 5;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-const PARAGRAPH_CACHE_MS = 5 * 60_000;
-const PARAGRAPH_CONTENT_CACHE_MS = 15 * 60_000;
-const PARAGRAPH_MAX_PAGES = 20;
-const PARAGRAPH_POSTS_URL =
-  "https://public.api.paragraph.com/api/v1/posts?publicationSlug=the-alana-project";
-
-let paragraphPostsCache: {
-  data: Record<string, unknown>[];
-  expiresAt: number;
-} | null = null;
-let paragraphPostsRequest: Promise<Record<string, unknown>[]> | null = null;
-const paragraphContentCache = new Map<string, {
-  contentHtml: string;
-  expiresAt: number;
-}>();
-
-interface ParagraphPreviewCard {
-  url: string;
-  imageUrl: string;
-  title: string;
-}
-
-function extractParagraphPreviewCards(html: string): ParagraphPreviewCard[] {
-  const cards: ParagraphPreviewCard[] = [];
-  const pattern =
-    /\\"href\\":\\"(https:\/\/paragraph\.com\/@the-alana-project\/[^\\"]+)\\"[\s\S]{0,900}?\\"coverImg\\":\{\\"src\\":\\"([^\\"]+)\\"[\s\S]{0,500}?\\"text\\":\\"([\s\S]*?)\\",\\"priority\\":/g;
-  let match: RegExpExecArray | null;
-
-  while ((match = pattern.exec(html)) !== null) {
-    if (cards.some((card) => card.url === match![1])) continue;
-    try {
-      cards.push({
-        url: match[1],
-        imageUrl: match[2],
-        title: JSON.parse(`"${match[3]}"`),
-      });
-    } catch {
-      // Ignore malformed streamed metadata and remove its loading skeleton below.
-    }
-  }
-
-  return cards;
-}
-
-const paragraphPostFields = [
-  "id",
-  "title",
-  "slug",
-  "url",
-  "canonicalUrl",
-  "subtitle",
-  "excerpt",
-  "description",
-  "content",
-  "contentHtml",
-  "body",
-  "html",
-  "imageUrl",
-  "coverImage",
-  "cover_image",
-  "image",
-  "thumbnail",
-  "publishedAt",
-  "published_at",
-  "createdAt",
-  "created_at",
-  "authorName",
-  "author_name",
-  "tags",
-] as const;
-
-function sanitizeParagraphPost(
-  post: Record<string, unknown>,
-): Record<string, unknown> {
-  const clean: Record<string, unknown> = {};
-  for (const field of paragraphPostFields) {
-    if (post[field] !== undefined) clean[field] = post[field];
-  }
-
-  if (Array.isArray(post.authors)) {
-    clean.authors = post.authors.flatMap((author) => {
-      if (!author || typeof author !== "object" || Array.isArray(author)) return [];
-      const value = author as Record<string, unknown>;
-      return [{
-        name: value.name,
-        avatarUrl: value.avatarUrl,
-        avatar_url: value.avatar_url,
-      }];
-    });
-  }
-
-  return clean;
-}
-
 const guardianAbi = [{
   inputs: [{ name: "_user", type: "address" }],
   name: "getHasValidKey",
@@ -320,7 +225,6 @@ async function requireGuardian(c: any): Promise<{
 }
 
 type ManagedResource =
-  | "curations"
   | "ticker"
   | "members"
   | "story-flags"
@@ -334,11 +238,6 @@ const resourceConfig: Record<ManagedResource, {
   key: string;
   fields: readonly string[];
 }> = {
-  curations: {
-    table: "blog_curations",
-    key: "guid",
-    fields: ["guid", "visible", "display_order", "is_hero"],
-  },
   ticker: {
     table: "community_ticker_items",
     key: "id",
@@ -480,11 +379,6 @@ function sanitizePayload(
 
 async function fetchPublicResource(resource: string, anchor?: string) {
   switch (resource) {
-    case "curations":
-      return supabase
-        .from("blog_curations")
-        .select("guid,visible,display_order,is_hero")
-        .order("display_order", { ascending: true, nullsFirst: false });
     case "ticker":
       return supabase
         .from("community_ticker_items")
@@ -543,203 +437,11 @@ async function fetchAdminResource(resource: ManagedResource) {
     resource === "members" ||
     resource === "tools" ||
     resource === "webinars" ||
-    resource === "onboarding" ||
-    resource === "curations"
+    resource === "onboarding"
   ) {
     query = query.order("display_order", { ascending: true, nullsFirst: false });
   }
   return query;
-}
-
-async function fetchParagraphPosts(): Promise<Record<string, unknown>[]> {
-  if (paragraphPostsCache && paragraphPostsCache.expiresAt > Date.now()) {
-    return paragraphPostsCache.data;
-  }
-  if (paragraphPostsRequest) return paragraphPostsRequest;
-
-  paragraphPostsRequest = (async () => {
-    const apiKey = Deno.env.get("PARAGRAPH_API_KEY")?.trim();
-    if (!apiKey) throw new Error("Paragraph API is not configured");
-
-    const posts: Record<string, unknown>[] = [];
-    const seenCursors = new Set<string>();
-    let cursor: string | null = null;
-
-    for (let pageNumber = 0; pageNumber < PARAGRAPH_MAX_PAGES; pageNumber += 1) {
-      const url = new URL(PARAGRAPH_POSTS_URL);
-      url.searchParams.set("limit", "50");
-      url.searchParams.set("includeContent", "true");
-      if (cursor) url.searchParams.set("cursor", cursor);
-
-      const response = await fetch(url, {
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          Accept: "application/json",
-        },
-        signal: AbortSignal.timeout(15_000),
-      });
-      if (!response.ok) {
-        throw new Error(`Paragraph API returned ${response.status}`);
-      }
-
-      const body = await response.json() as Record<string, unknown>;
-      const rawPage = Array.isArray(body.posts)
-        ? body.posts
-        : Array.isArray(body.items)
-        ? body.items
-        : [];
-      const page = rawPage
-        .filter((item): item is Record<string, unknown> =>
-          !!item && typeof item === "object" && !Array.isArray(item)
-        );
-      posts.push(...page.map(sanitizeParagraphPost));
-
-      const pagination =
-        body.pagination && typeof body.pagination === "object"
-          ? body.pagination as Record<string, unknown>
-          : {};
-      const nextCursorValue = pagination.nextCursor ?? pagination.cursor;
-      const nextCursor =
-        typeof nextCursorValue === "string" && nextCursorValue
-          ? nextCursorValue
-          : null;
-      const hasMore = pagination.hasMore === true;
-
-      if (!hasMore || page.length === 0 || !nextCursor || seenCursors.has(nextCursor)) {
-        break;
-      }
-      seenCursors.add(nextCursor);
-      cursor = nextCursor;
-    }
-
-    if (posts.length === 0) throw new Error("Paragraph API returned no posts");
-    paragraphPostsCache = {
-      data: posts,
-      expiresAt: Date.now() + PARAGRAPH_CACHE_MS,
-    };
-    return posts;
-  })();
-
-  try {
-    return await paragraphPostsRequest;
-  } finally {
-    paragraphPostsRequest = null;
-  }
-}
-
-async function fetchParagraphPostContent(slug: string): Promise<string> {
-  if (
-    !slug ||
-    slug.length > 200 ||
-    /[/?#\\]/.test(slug)
-  ) {
-    throw new Error("Invalid article slug");
-  }
-
-  const cached = paragraphContentCache.get(slug);
-  if (cached && cached.expiresAt > Date.now()) return cached.contentHtml;
-
-  const response = await fetch(
-    `https://paragraph.com/@the-alana-project/${encodeURIComponent(slug)}`,
-    {
-      headers: {
-        Accept: "text/html",
-        "User-Agent": "The ALANA Project website",
-      },
-      signal: AbortSignal.timeout(15_000),
-    },
-  );
-  if (!response.ok) throw new Error(`Paragraph article returned ${response.status}`);
-
-  const pageHtml = await response.text();
-  const previewCards = extractParagraphPreviewCards(pageHtml);
-  const $ = load(pageHtml);
-  const article = $(".webrender").first();
-
-  const previewSkeletons = article.find(".not-prose.my-5").filter((_index, element) =>
-    $(element).find(".animate-pulse").length > 0
-  );
-  previewSkeletons.each((index, element) => {
-    const preview = previewCards[index];
-    if (!preview) {
-      $(element).remove();
-      return;
-    }
-
-    const card = $("<a>")
-      .addClass("paragraph-preview-card")
-      .attr({
-        href: preview.url,
-        target: "_blank",
-        rel: "noopener noreferrer",
-      });
-    card.append(
-      $("<img>")
-        .addClass("paragraph-preview-image")
-        .attr({
-          src: preview.imageUrl,
-          alt: "",
-          loading: "lazy",
-        }),
-    );
-
-    const content = $("<span>").addClass("paragraph-preview-content");
-    content.append(
-      $("<span>")
-        .addClass("paragraph-preview-kicker")
-        .text("ALANA's Blog"),
-    );
-    content.append(
-      $("<strong>")
-        .addClass("paragraph-preview-title")
-        .text(preview.title),
-    );
-    content.append(
-      $("<span>")
-        .addClass("paragraph-preview-action")
-        .text("Read on Paragraph →"),
-    );
-    card.append(content);
-    $(element).replaceWith(card);
-  });
-
-  const rawContent = article.html();
-  if (!rawContent) throw new Error("Paragraph article content was not found");
-
-  const contentHtml = sanitizeHtml(rawContent, {
-    allowedTags: [
-      ...sanitizeHtml.defaults.allowedTags,
-      "img",
-      "figure",
-      "figcaption",
-      "video",
-      "source",
-    ],
-    allowedAttributes: {
-      "*": ["class"],
-      a: ["href", "name", "target", "rel"],
-      img: ["src", "alt", "title", "width", "height", "loading"],
-      video: ["src", "poster", "controls", "playsinline"],
-      source: ["src", "type"],
-    },
-    allowedSchemes: ["http", "https", "mailto"],
-    transformTags: {
-      a: (_tagName, attribs) => ({
-        tagName: "a",
-        attribs: {
-          ...attribs,
-          rel: "noopener noreferrer",
-        },
-      }),
-    },
-  });
-  if (!contentHtml.trim()) throw new Error("Paragraph article content was empty");
-
-  paragraphContentCache.set(slug, {
-    contentHtml,
-    expiresAt: Date.now() + PARAGRAPH_CONTENT_CACHE_MS,
-  });
-  return contentHtml;
 }
 
 const app = new Hono();
@@ -773,7 +475,7 @@ app.use("*", async (c, next) => {
 app.get(`${ROUTE_PREFIX}/health`, (c) => c.json({ status: "ok" }));
 
 // Blog routes must be registered before the generic /public/:resource route.
-registerBlogRoutes({
+const routeDeps = {
   app,
   routePrefix: ROUTE_PREFIX,
   supabase,
@@ -781,7 +483,9 @@ registerBlogRoutes({
   enforceRateLimit,
   audit,
   jsonError,
-});
+};
+registerBlogRoutes(routeDeps);
+registerNewsletterRoutes(routeDeps);
 
 app.post(`${ROUTE_PREFIX}/auth/nonce`, async (c) => {
   const origin = c.req.header("Origin") || "";
@@ -897,28 +601,6 @@ app.post(`${ROUTE_PREFIX}/auth/verify`, async (c) => {
   return c.json({ token, walletAddress, expiresAt, role });
 });
 
-app.get(`${ROUTE_PREFIX}/public/blog-posts`, async (c) => {
-  try {
-    const data = await fetchParagraphPosts();
-    c.header("Cache-Control", "public, max-age=300, stale-while-revalidate=600");
-    return c.json({ data });
-  } catch (error) {
-    console.error("Unable to load Paragraph posts", error);
-    return jsonError(c, 503, "Blog feed is temporarily unavailable");
-  }
-});
-
-app.get(`${ROUTE_PREFIX}/public/blog-posts/:slug`, async (c) => {
-  try {
-    const contentHtml = await fetchParagraphPostContent(c.req.param("slug"));
-    c.header("Cache-Control", "public, max-age=900, stale-while-revalidate=1800");
-    return c.json({ data: { contentHtml } });
-  } catch (error) {
-    console.error("Unable to load Paragraph article", error);
-    return jsonError(c, 502, "Article content is temporarily unavailable");
-  }
-});
-
 app.get(`${ROUTE_PREFIX}/public/:resource`, async (c) => {
   const result = await fetchPublicResource(
     c.req.param("resource"),
@@ -1007,14 +689,6 @@ app.post(`${ROUTE_PREFIX}/admin/mutate`, async (c) => {
         .single();
       if (result.error) throw result.error;
       data = result.data;
-    } else if (action === "upsertMany" && resource === "curations") {
-      if (!Array.isArray(payload) || payload.length > 250) {
-        throw new Error("Invalid curation list");
-      }
-      const clean = payload.map((item) => sanitizePayload(resource, item));
-      const result = await supabase.from(config.table).upsert(clean);
-      if (result.error) throw result.error;
-      data = null;
     } else if (action === "delete") {
       if (!payload || typeof payload !== "object") throw new Error("Missing record ID");
       const keyValue = (payload as Record<string, unknown>)[config.key] ??
@@ -1024,20 +698,6 @@ app.post(`${ROUTE_PREFIX}/admin/mutate`, async (c) => {
       }
       recordId = keyValue;
       const result = await supabase.from(config.table).delete().eq(config.key, keyValue);
-      if (result.error) throw result.error;
-      data = null;
-    } else if (action === "setHero" && resource === "curations") {
-      const guid = (payload as Record<string, unknown> | undefined)?.guid;
-      if (typeof guid !== "string" || guid.length > 2_048) throw new Error("Invalid article ID");
-      recordId = guid;
-      const result = await supabase.rpc("guardian_set_blog_hero", { target_guid: guid });
-      if (result.error) throw result.error;
-      data = null;
-    } else if (action === "clearHero" && resource === "curations") {
-      const result = await supabase
-        .from("blog_curations")
-        .update({ is_hero: false })
-        .eq("is_hero", true);
       if (result.error) throw result.error;
       data = null;
     } else {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Icon } from '@phosphor-icons/react';
-import { Article, CaretDown, List, SidebarSimple, UsersThree, VideoCamera, X } from '@phosphor-icons/react';
+import { Article, CaretDown, EnvelopeSimple, List, SidebarSimple, UsersThree, VideoCamera, X } from '@phosphor-icons/react';
 import { closeDialog, confirmLeave, useAdminUi, useDialogRequest } from './adminUiState';
 
 export interface NavItem { id: string; label: string }
@@ -16,7 +16,13 @@ export const NAV: NavGroup[] = [
       { id: 'blog/scheduled', label: 'Scheduled' },
       { id: 'blog/trash', label: 'Trash' },
       { id: 'blog/writers', label: 'Writers' },
-      { id: 'blog/import', label: 'Paragraph import' },
+    ],
+  },
+  {
+    id: 'newsletter', label: 'Newsletter', icon: EnvelopeSimple, items: [
+      { id: 'newsletter/subscribers', label: 'Subscribers' },
+      { id: 'newsletter/new', label: 'New issue' },
+      { id: 'newsletter/issues', label: 'Issues' },
     ],
   },
   { id: 'hub', label: 'HUB', icon: VideoCamera, items: [{ id: 'hub/webinars', label: 'Webinars' }] },

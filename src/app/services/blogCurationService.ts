@@ -1,41 +1,10 @@
-import { fetchManagedResource, mutateGuardianResource } from './guardianApi';
-
+// Curation rules for the blog index. Posts carry their own visibility, order and
+// hero flag, so the rules are derived from the posts themselves.
 export interface BlogCuration {
   guid: string;
   visible: boolean;
   display_order: number | null;
   is_hero: boolean;
-}
-
-export async function fetchCurations(): Promise<BlogCuration[]> {
-  try {
-    return await fetchManagedResource<BlogCuration>('curations');
-  } catch {
-    return [];
-  }
-}
-
-export async function upsertCuration(entry: BlogCuration): Promise<void> {
-  await mutateGuardianResource('upsert', 'curations', entry);
-}
-
-export async function upsertManyCurations(entries: BlogCuration[]): Promise<void> {
-  if (entries.length === 0) return;
-  await mutateGuardianResource('upsertMany', 'curations', entries);
-}
-
-// Clears any existing hero, then pins the given guid.
-export async function setHero(guid: string, currentCurations: BlogCuration[]): Promise<BlogCuration[]> {
-  await mutateGuardianResource('setHero', 'curations', { guid });
-
-  return currentCurations
-    .map(c => ({ ...c, is_hero: false }))
-    .map(c => c.guid === guid ? { ...c, is_hero: true } : c)
-    .concat(currentCurations.find(c => c.guid === guid) ? [] : [{ guid, visible: true, display_order: null, is_hero: true }]);
-}
-
-export async function clearHero(): Promise<void> {
-  await mutateGuardianResource('clearHero', 'curations');
 }
 
 // Applies curation rules to a raw post list:

@@ -4,19 +4,13 @@ import { toast } from 'sonner';
 import { ArrowClockwise, Eye, EyeSlash, PencilSimple, PushPin, Trash, X as XIcon } from '@phosphor-icons/react';
 import { Footer } from '../components/Footer';
 import { Button } from '../components/ui/button';
-import { ParagraphImportPanel } from '../components/admin/ParagraphImportPanel';
 import { AdminShell, NAV, labelFor } from '../components/admin/AdminShell';
+import { SubscribersPanel } from '../components/admin/newsletter/SubscribersPanel';
+import { IssuesPanel } from '../components/admin/newsletter/IssuesPanel';
 import { WritersPanel } from '../components/admin/blog/WritersPanel';
 import { BlogPostsPanel } from '../components/admin/blog/BlogPostsPanel';
 import { Seo } from '../components/Seo';
-import { fetchBlogPosts, fetchAllBlogPosts, formatPubDate, type BlogPost } from '../services/blogService';
-import {
-  fetchCurations,
-  upsertCuration,
-  setHero,
-  clearHero,
-  type BlogCuration,
-} from '../services/blogCurationService';
+import { fetchBlogPosts, formatPubDate, type BlogPost } from '../services/blogService';
 import {
   fetchTickerItems,
   upsertTickerItem,
@@ -1477,7 +1471,8 @@ function ComingSoonPanel({ title, description }: { title: string; description: s
 
 const VIEW_HINTS: Record<string, string> = {
   'blog/writers': 'Handles and avatars used for bylines. Pick them in the article editor.',
-  'blog/import': 'One-time tool to copy archived Paragraph articles into the new blog.',
+  'newsletter/subscribers': 'Everyone who receives the newsletter. Add people, import a CSV, or export the list.',
+  'newsletter/issues': 'Drafts and sent newsletters.',
   'hub/webinars': 'Webinars shown on the HUB page.',
   'community/ticker': 'Messages in the community ticker.',
   'community/members': 'People shown in the community directory.',
@@ -1585,9 +1580,8 @@ export function AdminPage() {
       <Seo title="Guardian Panel" path="/admin" noIndex />
       <AdminShell active={section} onSelect={selectSection} badges={badges}>
         <ViewHeader section={section} />
-        {area === 'blog' && view === 'import' && <ParagraphImportPanel />}
         {area === 'blog' && view === 'writers' && <WritersPanel />}
-        {area === 'blog' && view !== 'import' && view !== 'writers' && (
+        {area === 'blog' && view !== 'writers' && (
           <BlogPostsPanel
             key={`${view}-${navNonce}`}
             creating={view === 'new'}
@@ -1596,6 +1590,9 @@ export function AdminPage() {
             onCounts={c => setBadges(prev => (prev['blog/in_review'] === (c.in_review ?? 0) ? prev : { ...prev, 'blog/in_review': c.in_review ?? 0 }))}
           />
         )}
+        {area === 'newsletter' && view === 'subscribers' && <SubscribersPanel />}
+        {area === 'newsletter' && view === 'issues' && <IssuesPanel key={`issues-${navNonce}`} />}
+        {area === 'newsletter' && view === 'new' && <IssuesPanel key={`new-${navNonce}`} creating onDone={() => selectSection('newsletter/issues')} />}
         {area === 'hub' && <HubPanel />}
         {area === 'community' && <CommunityPanel subTab={view as CommunitySubTab} />}
       </AdminShell>

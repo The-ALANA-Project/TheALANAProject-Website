@@ -1,0 +1,202 @@
+// Email templates for the newsletter. Table-based layout with inline styles, so it
+// renders in Gmail, Apple Mail and Outlook. Social links are plain text links.
+import sanitizeHtml from "npm:sanitize-html@2.17.0";
+
+export const SITE_URL = "https://the-alana-project.xyz";
+export const LOGO_URL = `${SITE_URL}/email/alana-logo.png`;
+export const CONTACT_EMAIL = "contact@the-alana-project.xyz";
+
+const SOCIALS: [string, string][] = [
+  ["Website", "https://the-alana-project.xyz/"],
+  ["TikTok", "https://www.tiktok.com/@the_alana_project"],
+  ["LinkedIn", "https://www.linkedin.com/company/the-alana-project/"],
+  ["YouTube", "https://www.youtube.com/channel/UCD15TuEOTarAN9JATOQOd1A"],
+  ["Telegram", "https://t.me/+1To9sD5l3T8zMjIy"],
+  ["Instagram", "https://www.instagram.com/the_alana_project/"],
+  ["GitHub", "https://github.com/the-alana-project"],
+];
+
+const INK = "#262424";
+const MUTED = "#6b6767";
+const PAPER = "#F3F3F3";
+const SANS = "Roboto, Helvetica, Arial, sans-serif";
+const MONO = "'Roboto Mono', Menlo, 'Courier New', monospace";
+
+export const esc = (s: unknown) =>
+  String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// Resize and re-encode images served from the Pinata gateway so they stay light
+// and render everywhere (no WebP/AVIF/SVG in email).
+function emailImage(url: string, width: number, jpeg = false): string {
+  try {
+    const u = new URL(url);
+    if (!u.hostname.endsWith("mypinata.cloud")) return url;
+    u.searchParams.set("img-width", String(width));
+    u.searchParams.set("img-quality", "82");
+    if (jpeg) u.searchParams.set("img-format", "jpeg");
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+const P = `margin:0 0 20px;font-family:${SANS};font-size:17px;line-height:1.7;color:${INK};`;
+const STYLE: Record<string, string> = {
+  p: P,
+  h2: `margin:36px 0 14px;font-family:${SANS};font-size:25px;line-height:1.3;font-weight:700;color:${INK};`,
+  h3: `margin:30px 0 12px;font-family:${SANS};font-size:21px;line-height:1.35;font-weight:700;color:${INK};`,
+  h4: `margin:26px 0 10px;font-family:${SANS};font-size:18px;line-height:1.4;font-weight:700;color:${INK};`,
+  blockquote: `margin:0 0 20px;padding:0 0 0 16px;border-left:3px solid ${INK};font-family:${SANS};font-size:17px;line-height:1.7;color:${INK};`,
+  ul: `margin:0 0 20px;padding:0 0 0 24px;font-family:${SANS};font-size:17px;line-height:1.7;color:${INK};`,
+  ol: `margin:0 0 20px;padding:0 0 0 24px;font-family:${SANS};font-size:17px;line-height:1.7;color:${INK};`,
+  li: `margin:0 0 8px;`,
+  pre: `margin:0 0 20px;padding:12px 14px;background:#e6e6e6;font-family:${MONO};font-size:14px;line-height:1.5;color:${INK};white-space:pre-wrap;`,
+  code: `font-family:${MONO};font-size:15px;background:#e6e6e6;padding:1px 4px;`,
+  hr: `border:0;border-top:1px solid ${INK};margin:28px 0;`,
+};
+
+export function emailBody(html: string): string {
+  const withStyle = (tag: string) => (_t: string, attribs: Record<string, string>) => ({
+    tagName: tag,
+    attribs: { ...(tag === "a" && attribs.href ? { href: attribs.href } : {}), style: STYLE[tag] ?? "" },
+  });
+  const transform: Record<string, any> = {};
+  for (const tag of Object.keys(STYLE)) transform[tag] = withStyle(tag);
+  transform.a = (_t: string, attribs: Record<string, string>) => ({
+    tagName: "a",
+    attribs: { href: attribs.href ?? "", style: `color:${INK};text-decoration:underline;` },
+  });
+  transform.img = (_t: string, attribs: Record<string, string>) => ({
+    tagName: "img",
+    attribs: {
+      src: attribs.src ? emailImage(attribs.src, 1040) : "",
+      alt: attribs.alt ?? "",
+      style: "display:block;max-width:100%;height:auto;margin:24px 0;border:0;",
+    },
+  });
+  return sanitizeHtml(html, {
+    allowedTags: ["p", "h2", "h3", "h4", "strong", "b", "em", "i", "u", "s", "a", "ul", "ol", "li", "blockquote", "hr", "img", "br", "code", "pre"],
+    allowedAttributes: { a: ["href", "style"], img: ["src", "alt", "style"], "*": ["style"] },
+    allowedSchemes: ["https", "http", "mailto"],
+    transformTags: transform,
+  });
+}
+
+function textFromHtml(html: string): string {
+  return html
+    .replace(/<\/(p|h\d|li|blockquote|pre)>/gi, "\n\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function footer(unsubscribeUrl: string | null): string {
+  const links = SOCIALS
+    .map(([label, href]) => `<a href="${esc(href)}" style="color:${INK};text-decoration:underline;">${esc(label)}</a>`)
+    .join(`<span style="color:${MUTED};">&nbsp;&nbsp;/&nbsp;&nbsp;</span>`);
+  return `
+<tr><td style="padding:0 48px;"><div style="border-top:1px solid ${INK};font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td style="padding:32px 48px 8px;">
+  <a href="${SITE_URL}" style="text-decoration:none;"><img src="${LOGO_URL}" width="140" alt="ALANA" style="display:block;width:140px;height:auto;border:0;" /></a>
+</td></tr>
+<tr><td style="padding:12px 48px 0;font-family:${SANS};font-size:14px;line-height:2;color:${INK};">${links}</td></tr>
+<tr><td style="padding:24px 48px 0;font-family:${SANS};font-size:13px;line-height:1.6;color:${MUTED};">
+  ${unsubscribeUrl
+    ? `You are receiving this email because you subscribed to updates from The ALANA Project. If you no longer wish to receive them, you can <a href="${esc(unsubscribeUrl)}" style="color:${MUTED};text-decoration:underline;">unsubscribe at any time</a>.`
+    : `You are receiving this email because you asked to receive updates from The ALANA Project.`}
+  Questions? Write to <a href="mailto:${CONTACT_EMAIL}" style="color:${MUTED};text-decoration:underline;">${CONTACT_EMAIL}</a>.
+</td></tr>
+<tr><td style="padding:12px 48px 48px;font-family:${SANS};font-size:12px;line-height:1.6;color:${MUTED};">
+  This email is provided for general information only. It does not constitute financial, investment, legal or tax advice, and nothing in it is an offer or a recommendation to buy or sell any asset. Digital assets involve risk; do your own research.
+</td></tr>`;
+}
+
+function shell(opts: { preheader?: string; subject: string; inner: string; unsubscribeUrl: string | null }): string {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="x-apple-disable-message-reformatting" />
+<title>${esc(opts.subject)}</title>
+</head>
+<body style="margin:0;padding:0;background:${PAPER};">
+${opts.preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${esc(opts.preheader)}</div>` : ""}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${PAPER};">
+<tr><td align="center" style="padding:24px 12px;">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;">
+${opts.inner}
+${footer(opts.unsubscribeUrl)}
+  </table>
+</td></tr>
+</table>
+</body>
+</html>`;
+}
+
+export interface EmailIssue {
+  subject: string;
+  preheader: string | null;
+  header_image_url: string | null;
+  title: string;
+  subtitle: string | null;
+  author_name: string | null;
+  published_label: string | null;
+  body_html: string;
+  cta_url: string | null;
+}
+
+export function renderNewsletter(issue: EmailIssue, unsubscribeUrl: string | null): { html: string; text: string } {
+  const meta = [issue.author_name, issue.published_label].filter(Boolean).join("  ·  ");
+  const body = emailBody(issue.body_html);
+  const inner = `
+${issue.header_image_url
+    ? `<tr><td style="padding:0;font-size:0;line-height:0;"><img src="${esc(emailImage(issue.header_image_url, 1200, true))}" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;" /></td></tr>`
+    : ""}
+<tr><td style="padding:40px 48px 0;">
+  <h1 style="margin:0 0 12px;font-family:${SANS};font-size:32px;line-height:1.2;font-weight:700;color:${INK};">${esc(issue.title)}</h1>
+  ${issue.subtitle ? `<p style="margin:0 0 20px;font-family:${SANS};font-size:20px;line-height:1.4;color:${MUTED};">${esc(issue.subtitle)}</p>` : ""}
+  ${meta ? `<p style="margin:0;font-family:${MONO};font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${MUTED};">${esc(meta)}</p>` : ""}
+</td></tr>
+<tr><td style="padding:28px 48px 0;"><div style="border-top:1px solid ${INK};font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td style="padding:32px 48px 8px;">${body}</td></tr>
+${issue.cta_url
+    ? `<tr><td style="padding:8px 48px 40px;"><a href="${esc(issue.cta_url)}" style="display:inline-block;padding:12px 22px;border:1px solid ${INK};font-family:${MONO};font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${INK};text-decoration:none;">Read on the website</a></td></tr>`
+    : `<tr><td style="padding:0 48px 32px;font-size:0;line-height:0;">&nbsp;</td></tr>`}`;
+
+  const html = shell({ preheader: issue.preheader ?? undefined, subject: issue.subject, inner, unsubscribeUrl });
+  const text = [
+    issue.title,
+    issue.subtitle ?? "",
+    meta,
+    "",
+    textFromHtml(body),
+    issue.cta_url ? `\nRead on the website: ${issue.cta_url}` : "",
+    "",
+    "---",
+    SOCIALS.map(([l, h]) => `${l}: ${h}`).join("\n"),
+    "",
+    unsubscribeUrl ? `Unsubscribe: ${unsubscribeUrl}` : "",
+    `Questions? ${CONTACT_EMAIL}`,
+    "This email is provided for general information only and does not constitute financial, investment, legal or tax advice.",
+  ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
+  return { html, text };
+}
+
+export function renderConfirmation(confirmUrl: string): { html: string; text: string; subject: string } {
+  const subject = "Please confirm your subscription";
+  const inner = `
+<tr><td style="padding:48px 48px 0;">
+  <h1 style="margin:0 0 16px;font-family:${SANS};font-size:28px;line-height:1.25;font-weight:700;color:${INK};">Confirm your subscription</h1>
+  <p style="${P}">Thanks for your interest in The ALANA Project. Please confirm your email address to start receiving our stories and updates.</p>
+  <p style="margin:28px 0 32px;"><a href="${esc(confirmUrl)}" style="display:inline-block;padding:13px 24px;background:${INK};font-family:${MONO};font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#DCC2FE;text-decoration:none;">Confirm subscription</a></p>
+  <p style="margin:0 0 32px;font-family:${SANS};font-size:14px;line-height:1.6;color:${MUTED};">If you did not sign up, you can ignore this email and nothing will happen.</p>
+</td></tr>`;
+  return {
+    subject,
+    html: shell({ subject, inner, unsubscribeUrl: null }),
+    text: `Confirm your subscription\n\nThanks for your interest in The ALANA Project. Please confirm your email address:\n${confirmUrl}\n\nIf you did not sign up, you can ignore this email.\n\nQuestions? ${CONTACT_EMAIL}`,
+  };
+}

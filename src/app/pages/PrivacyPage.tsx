@@ -29,7 +29,7 @@ const sections = [
   },
   {
     title: '7. Blog and Media Services',
-    body: `ALANAmagazine content is retrieved from Paragraph through a server-side proxy and displayed on this website. Images and video may be delivered by Pinata/IPFS, Cloudinary, or their underlying infrastructure. When your browser requests third-party media or follows an external link, the relevant provider may receive technical request information under its own privacy policy.`,
+    body: `ALANAmagazine articles are stored in our own database and displayed on this website. Guardians may also publish a permanent public copy of an article on Arweave. Images and video may be delivered by Pinata/IPFS, Cloudinary, or their underlying infrastructure. When your browser requests third-party media or follows an external link, the relevant provider may receive technical request information under its own privacy policy. If you subscribe to our newsletter, we store your email address (and, if you provide them, your name or wallet address), the time of your consent, and whether you have confirmed or unsubscribed. We use this only to confirm your subscription and to send the newsletter through our email provider, Resend. Every email contains an unsubscribe link, and you can ask us to delete your data at any time by writing to contact@the-alana-project.xyz.`,
   },
   {
     title: '8. How We Use Information',
@@ -37,7 +37,7 @@ const sections = [
   },
   {
     title: '9. Service Providers and External Links',
-    body: `Providers may include Supabase, Google Analytics, Reown AppKit, wallet providers, Optimism infrastructure, Unlock Protocol, Paragraph, Pinata/IPFS, Cloudinary, and website hosting infrastructure. The website also links to social platforms, badge checkouts, and separate ALANA product sites. These providers process information under their own terms and privacy policies, and may process it in countries different from yours.`,
+    body: `Providers may include Supabase, Google Analytics, Reown AppKit, wallet providers, Optimism infrastructure, Unlock Protocol, Arweave, Resend, Pinata/IPFS, Cloudinary, and website hosting infrastructure. The website also links to social platforms, badge checkouts, and separate ALANA product sites. These providers process information under their own terms and privacy policies, and may process it in countries different from yours.`,
   },
   {
     title: '10. Retention and Security',

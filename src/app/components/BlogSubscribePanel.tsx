@@ -1,16 +1,9 @@
-import { Button } from "./ui/button"
+import { NewsletterSignup } from "./NewsletterSignup"
 import { optimizedImageUrl } from "../utils/image"
 
-const PARAGRAPH_SUBSCRIBE_URL =
-  "https://paragraph.com/@the-alana-project/subscribe"
-
-export function openParagraphSubscription() {
-  const subscriptionWindow = window.open(
-    PARAGRAPH_SUBSCRIBE_URL,
-    "_blank",
-    "noopener,noreferrer",
-  )
-  if (subscriptionWindow) subscriptionWindow.opener = null
+// Scrolls to the sign-up form at the bottom of the blog.
+export function scrollToSubscribe() {
+  document.getElementById("subscribe")?.scrollIntoView({ behavior: "smooth", block: "center" })
 }
 
 export function BlogSubscribePanel() {
@@ -18,7 +11,7 @@ export function BlogSubscribePanel() {
     "https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafybeido2glqw574c5kxquhgythghbnchqibzbvvr6exxshlfve5ldsnd4"
 
   return (
-    <aside className="group relative min-h-[35vh] w-full overflow-hidden bg-accent">
+    <aside id="subscribe" className="group relative min-h-[35vh] w-full overflow-hidden bg-accent">
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105"
         style={{
@@ -43,14 +36,7 @@ export function BlogSubscribePanel() {
             ALANA Project community.
           </p>
 
-          <Button
-            type="button"
-            size="lg"
-            onClick={openParagraphSubscription}
-            className="h-11 rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] border border-white/30 bg-white/5 px-6 text-white backdrop-blur-sm hover:border-accent hover:bg-white/5 hover:text-accent"
-          >
-            Subscribe on Paragraph
-          </Button>
+          <NewsletterSignup />
         </div>
       </div>
     </aside>

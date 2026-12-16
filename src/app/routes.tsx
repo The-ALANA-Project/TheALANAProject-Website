@@ -17,6 +17,9 @@ export const router = createBrowserRouter([
       { path: 'products',         lazy: () => import('./pages/ProductsPage').then(m => ({ Component: m.ProductsPage })) },
       { path: 'whitepaper',       lazy: () => import('./pages/WhitepaperPage').then(m => ({ Component: m.WhitepaperPage })) },
 
+      { path: 'newsletter/confirm',     lazy: () => import('./pages/NewsletterPage').then(m => ({ Component: m.NewsletterConfirmPage })) },
+      { path: 'newsletter/unsubscribe', lazy: () => import('./pages/NewsletterPage').then(m => ({ Component: m.NewsletterUnsubscribePage })) },
+
       // ── Legal / Footer Pages ─────────────────────────────────────────
       { path: 'terms',            lazy: () => import('./pages/TermsPage').then(m => ({ Component: m.TermsPage })) },
       { path: 'privacy',          lazy: () => import('./pages/PrivacyPage').then(m => ({ Component: m.PrivacyPage })) },

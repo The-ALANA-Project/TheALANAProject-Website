@@ -28,8 +28,9 @@ the Edge Function and direct anonymous table reads return `401`.
 - Inventory the older `make-server-*` Edge Functions before deleting anything.
   At least one downloaded legacy function contains unauthenticated Contribution
   Calculator and comments mutations and belongs to a separate project.
-- Rotate the Paragraph API credential that was previously present in browser
-  source and repository history.
+- Revoke the Paragraph API key in the Paragraph dashboard and delete the
+  `PARAGRAPH_API_KEY` Edge Function secret. The code no longer uses it, but the
+  key was previously present in browser source and repository history.
 - Replace the blog article body's regex HTML cleanup with a maintained
   allowlist sanitizer before treating third-party HTML as fully trusted.
 - Add retention or scheduled cleanup for expired Guardian nonces, sessions,

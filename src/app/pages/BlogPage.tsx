@@ -5,17 +5,16 @@ import { Footer } from '../components/Footer';
 import { Seo } from '../components/Seo';
 import { BlogBeamReveal } from '../components/BlogBeamReveal';
 import { BlogLoadingBar } from '../components/BlogLoadingBar';
-import { BlogSubscribePanel, openParagraphSubscription } from '../components/BlogSubscribePanel';
+import { BlogSubscribePanel, scrollToSubscribe } from '../components/BlogSubscribePanel';
 import { Button } from '../components/ui/button';
 import { optimizedImageUrl, optimizedImageSrcSet } from '../utils/image';
 import {
   fetchAllBlogPosts,
-  getBlogSource,
   getAuthorInitials,
   formatPubDate,
   type BlogPost,
 } from '../services/blogService';
-import { fetchCurations, applyCurations, curationsFromPosts, type BlogCuration } from '../services/blogCurationService';
+import { applyCurations, curationsFromPosts, type BlogCuration } from '../services/blogCurationService';
 
 // ── Author Avatar ──────────────────────────────────────────────────────────
 function AuthorAvatar({
@@ -118,7 +117,7 @@ function HeroText({ post, onClick }: { post: BlogPost; onClick: () => void }) {
           type="button"
           onClick={(event) => {
             event.stopPropagation();
-            openParagraphSubscription();
+            scrollToSubscribe();
           }}
           className="h-10 shrink-0 rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] border border-accent bg-accent px-5 text-accent-foreground shadow-lg hover:bg-foreground hover:text-accent"
         >
@@ -177,9 +176,7 @@ export function BlogPage() {
     setError(null);
     try {
       const data = await fetchAllBlogPosts();
-      const curationData = getBlogSource() === 'first-party'
-        ? curationsFromPosts(data)
-        : await fetchCurations();
+      const curationData = curationsFromPosts(data);
       setPosts(data);
       setCurations(curationData);
     } catch (e) {

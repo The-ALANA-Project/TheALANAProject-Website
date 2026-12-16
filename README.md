@@ -27,7 +27,7 @@ The Contribution Calculator is a separate external product linked from Community
 - Responsive public marketing and project-information pages
 - Three Knowledge Challenges: Web3 Essentials, Cybersecurity Essentials, and AI Tech Essentials
 - Browser-local challenge progress and external Unlock Protocol badge-mint links
-- Live blog index and article views sourced from Paragraph through a server-side proxy
+- First-party blog (index, articles, writers, drafts and publishing, scheduled posts) with a Guardian-only editor, static prerendering for SEO, and optional permanent Arweave archives
 - Community directories and curated resources with static fallbacks for public availability
 - Product showcase for the four ALANA ecosystem products
 - Wallet connection through Reown AppKit and Wagmi
@@ -55,7 +55,7 @@ The Contribution Calculator is a separate external product linked from Community
 
 The frontend requests managed content from the `alana-website-guardian` Supabase Edge Function. Public endpoints return allowlisted content for the website without exposing direct anonymous table access. Essential public sections retain static fallbacks where graceful degradation is useful.
 
-The blog service uses the same Edge Function as a private Paragraph API proxy. The proxy fetches article data, extracts full article markup, and performs server-side cleanup before returning it to the browser. See `SECURITY.md` for the remaining sanitizer-hardening follow-up.
+Blog posts live in the Supabase `posts` table and are read through the same Edge Function, which returns only published, visible posts with sanitized HTML. Articles are written and published in the Guardian Panel. A build step (`scripts/prerender-blog.mjs`) writes static HTML, `sitemap.xml` and `rss.xml`, and Netlify rebuilds on publish through a build hook. The original ALANAmagazine articles were imported from Paragraph; the raw backup is kept in `content/paragraph-backup/`. See `SECURITY.md` for the remaining sanitizer-hardening follow-up.
 
 ### Guardian administration
 
@@ -87,7 +87,7 @@ Google Analytics uses measurement ID `G-MGL3F4DDC0`. Consent defaults to denied 
 The website may connect to:
 
 - Supabase for managed public content and Guardian operations
-- Paragraph for ALANAmagazine source content through the server proxy
+- Pinata/IPFS for blog images, Netlify for builds and hosting, and Arweave (via Turbo and the Wander wallet) for optional permanent article archives
 - Reown AppKit, Wagmi, and wallet providers for optional wallet connection
 - Optimism and Unlock Protocol for public on-chain membership checks
 - Google Analytics for consented usage analytics

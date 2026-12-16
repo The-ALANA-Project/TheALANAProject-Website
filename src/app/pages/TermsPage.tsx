@@ -33,7 +33,7 @@ const sections = [
   },
   {
     title: '8. External Services',
-    body: `The Service depends on or links to third parties, including wallet providers, Optimism, Unlock Protocol, Supabase, Paragraph, media hosts, social platforms, product websites, and badge checkout pages. We do not control those services and are not responsible for their availability, security, content, transactions, or privacy practices. Your use of a third-party service is governed by that provider's terms and policies.`,
+    body: `The Service depends on or links to third parties, including wallet providers, Optimism, Unlock Protocol, Supabase, Arweave, Resend, media hosts, social platforms, product websites, and badge checkout pages. We do not control those services and are not responsible for their availability, security, content, transactions, or privacy practices. Your use of a third-party service is governed by that provider's terms and policies.`,
   },
   {
     title: '9. Prohibited Conduct',
