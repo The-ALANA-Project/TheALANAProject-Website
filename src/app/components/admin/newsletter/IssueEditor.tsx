@@ -5,8 +5,8 @@ import Image from '@tiptap/extension-image';
 import Placeholder from '@tiptap/extension-placeholder';
 import { toast } from 'sonner';
 import {
-  Eye, FloppyDisk, ImageSquare, LinkSimple, ListBullets, ListNumbers, Minus, PaperPlaneTilt, Quotes,
-  RocketLaunch, TextB, TextItalic, TextUnderline,
+  CursorClick, Eye, FloppyDisk, Images, ImageSquare, Info, LinkSimple, ListBullets, ListChecks, ListNumbers, Minus, PaperPlaneTilt, Quotes,
+  RocketLaunch, Table as TableIcon, TextB, TextItalic, TextUnderline, YoutubeLogo,
 } from '@phosphor-icons/react';
 import {
   getIssue, previewIssue, saveIssue, sendIssue, sendTestIssue, todayLabel, type IssueFields,
@@ -14,7 +14,9 @@ import {
 import { uploadBlogMedia } from '../../../services/blogAdminService';
 import { askConfirm, askText, setAdminUi } from '../adminUiState';
 import { IMAGE_ACCEPT, prepareCover, prepareImage } from '../blog/prepareImage';
+import { buttonHtml, DEFAULT_BUTTON_LABEL, EmailButton, hasButton } from './emailButton';
 import { editorCss } from '../blog/editorStyles';
+import { blockExtensions, CALLOUT_DOC, extractYoutubeId } from './emailBlocks';
 
 const FIELD = 'font-sans text-sm bg-transparent border-b border-foreground focus:border-accent outline-none pb-1 w-full transition-colors';
 const LABEL = 'font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-1';
@@ -52,6 +54,40 @@ function Tool({ label, active = false, onClick, children }: { label: string; act
   );
 }
 
+const Sep = () => <span className="mx-1 h-5 w-px bg-foreground/25" aria-hidden />;
+
+function ButtonDialog({ initial, creating, onSave, onRemove, onCancel }: {
+  initial: { label: string; href: string };
+  creating: boolean;
+  onSave: (label: string, href: string) => void;
+  onRemove: () => void;
+  onCancel: () => void;
+}) {
+  const [label, setLabel] = useState(initial.label);
+  const [href, setHref] = useState(initial.href);
+  const valid = /^https?:\/\//i.test(href.trim());
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4" onClick={onCancel}>
+      <form
+        className="w-full max-w-md bg-background border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-6 space-y-5 shadow-xl"
+        onClick={e => e.stopPropagation()}
+        onKeyDown={e => { if (e.key === 'Escape') onCancel(); }}
+        onSubmit={e => { e.preventDefault(); if (valid && label.trim()) onSave(label.trim(), href.trim()); }}
+      >
+        <div><label className={LABEL}>Button text</label><input autoFocus className={FIELD} value={label} maxLength={40} onChange={e => setLabel(e.target.value)} /></div>
+        <div><label className={LABEL}>Link</label><input className={FIELD} value={href} onChange={e => setHref(e.target.value)} placeholder="https://…" /></div>
+        <div className="flex items-center justify-between gap-2">
+          {creating ? <span /> : <button type="button" className="font-mono text-xs text-destructive hover:underline" onClick={onRemove}>Remove button</button>}
+          <div className="flex gap-2">
+            <button type="button" className="font-mono text-xs px-4 py-2 border border-foreground/40 rounded-[4px] hover:border-foreground" onClick={onCancel}>Cancel</button>
+            <button type="submit" disabled={!valid || !label.trim()} className="font-mono text-xs px-4 py-2 border border-accent bg-accent text-accent-foreground rounded-[4px] disabled:opacity-50">{creating ? 'Add button' : 'Save'}</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+}
+
 export default function IssueEditor({ issueId, onClose }: { issueId: string | null; onClose: () => void }) {
   const [id, setId] = useState<string | null>(issueId);
   const [loaded, setLoaded] = useState(issueId === null);
@@ -63,6 +99,7 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
   const [previewHtml, setPreviewHtml] = useState('');
   const [testTo, setTestTo] = useState(() => localStorage.getItem('alana-newsletter-test') ?? '');
   const [busy, setBusy] = useState<string | null>(null);
+  const [buttonEdit, setButtonEdit] = useState<{ pos: number | null; label: string; href: string } | null>(null);
   const coverInput = useRef<HTMLInputElement>(null);
   const loadedHtml = useRef('');
 
@@ -73,10 +110,19 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3, 4] }, link: { openOnClick: false } }),
       Image,
+      EmailButton,
+      ...blockExtensions,
       Placeholder.configure({ placeholder: 'Write the newsletter…' }),
     ],
     content: '',
     shouldRerenderOnTransaction: true,
+    editorProps: {
+      handleClickOn: (_view, _pos, node, nodePos) => {
+        if (node.type.name !== 'emailButton') return false;
+        setButtonEdit({ pos: nodePos, label: node.attrs.label, href: node.attrs.href });
+        return true;
+      },
+    },
     onUpdate: ({ editor: e }) => { if (e.isFocused) { setDirty(true); setFields(f => ({ ...f, body_html: e.getHTML(), body_json: e.getJSON() })); } },
   });
 
@@ -92,9 +138,10 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
         subject: issue.subject, preheader: issue.preheader ?? '', header_image_url: issue.header_image_url ?? '',
         title: issue.title, subtitle: issue.subtitle ?? '', author_name: issue.author_name ?? '',
         published_label: issue.published_label ?? '', body_html: issue.body_html, body_json: issue.body_json,
-        cta_url: issue.cta_url ?? '', post_id: issue.post_id ?? null,
+        cta_url: '', post_id: issue.post_id ?? null,
       });
-      loadedHtml.current = issue.body_html;
+      // Older drafts kept the button link in a separate field: turn it into a button block.
+      loadedHtml.current = issue.cta_url && !hasButton(issue.body_html) ? issue.body_html + buttonHtml(issue.cta_url) : issue.body_html;
       setLoaded(true);
     }).catch(e => toast.error(e instanceof Error ? e.message : 'Unable to load the issue'));
   }, [issueId]);
@@ -136,6 +183,25 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
       const media = await uploadBlogMedia(prepared.blob, prepared.width, prepared.height);
       editor?.chain().focus().setImage({ src: media.url, alt: '' }).run();
     });
+  }
+
+  async function insertGallery(files: File[]) {
+    await run('Uploading', async () => {
+      const urls: string[] = [];
+      for (const file of files.slice(0, 4)) {
+        const prepared = await prepareImage(file);
+        urls.push((await uploadBlogMedia(prepared.blob, prepared.width, prepared.height)).url);
+      }
+      if (urls.length) editor?.chain().focus().insertContent({ type: 'gallery', attrs: { images: urls } }).run();
+    });
+  }
+
+  async function insertYoutube() {
+    const input = await askText('YouTube video link or ID', '', 'Add video');
+    if (!input) return;
+    const videoId = extractYoutubeId(input);
+    if (!videoId) { toast.error('Paste the full YouTube link or the 11-character video ID.'); return; }
+    editor?.chain().focus().insertContent({ type: 'youtubeLink', attrs: { videoId } }).run();
   }
 
   async function setLink() {
@@ -186,6 +252,42 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
   return (
     <div className="post-editor">
       <style>{editorCss}</style>
+      <style>{`
+        .post-editor .ProseMirror div[data-email-button] { margin: 8px 0 28px; }
+        .post-editor .ProseMirror div[data-email-button] a {
+          display: inline-block; cursor: pointer; text-decoration: none;
+          padding: 13px 28px; background: #DCC2FE; color: #262424; border: 1px solid #262424;
+          border-radius: 4px 0 24px 4px; font: 500 14px/1.2 Roboto, Helvetica, Arial, sans-serif; letter-spacing: .04em;
+        }
+        .post-editor .ProseMirror div[data-youtube], .post-editor .ProseMirror div[data-gallery] { margin: 12px 0; cursor: default; }
+        .post-editor .ProseMirror div[data-youtube] img { display: block; width: 100%; max-width: 480px; border-radius: 4px; }
+        .post-editor .ProseMirror div[data-gallery] { display: flex; gap: 8px; }
+        .post-editor .ProseMirror div[data-gallery] img { flex: 1 1 0; min-width: 0; margin: 0; border-radius: 4px; }
+        .post-editor .ProseMirror div[data-callout] { border: 1px solid #262424; border-radius: 4px; margin: 16px 0; overflow: hidden; }
+        .post-editor .ProseMirror p[data-callout-title] { margin: 0; padding: 10px 16px; background: #DCC2FE; font-weight: 700; }
+        .post-editor .ProseMirror div[data-callout-content] { padding: 12px 16px; }
+        .post-editor .ProseMirror table { margin: 16px 0; }
+        .post-editor .ProseMirror th, .post-editor .ProseMirror td { border: 1px solid #262424; padding: 6px 10px; text-align: left; vertical-align: top; }
+        .post-editor .ProseMirror th { background: #DCC2FE; }
+        .post-editor .ProseMirror ul[data-type="taskList"] { list-style: none; padding-left: 4px; }
+        .post-editor .ProseMirror ul[data-type="taskList"] li { display: flex; align-items: flex-start; gap: 8px; }
+        .post-editor .ProseMirror ul[data-type="taskList"] li > label { margin-top: 4px; }
+        .post-editor .ProseMirror ul[data-type="taskList"] li > div { flex: 1; }
+        .post-editor .ProseMirror .ProseMirror-selectednode a { outline: 2px solid #262424; outline-offset: 3px; }
+      `}</style>
+      {buttonEdit && (
+        <ButtonDialog
+          initial={buttonEdit}
+          onCancel={() => setButtonEdit(null)}
+          creating={buttonEdit.pos === null}
+          onRemove={() => { if (buttonEdit.pos !== null) editor?.chain().focus().setNodeSelection(buttonEdit.pos).deleteSelection().run(); setButtonEdit(null); }}
+          onSave={(label, href) => {
+            if (buttonEdit.pos === null) editor?.chain().focus().insertContent({ type: 'emailButton', attrs: { label, href } }).run();
+            else editor?.chain().focus().setNodeSelection(buttonEdit.pos).updateAttributes('emailButton', { label, href }).run();
+            setButtonEdit(null);
+          }}
+        />
+      )}
 
       <div className="sticky top-20 z-30 flex h-14 items-center gap-2 border-b border-foreground bg-background/95 backdrop-blur">
         <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-foreground rounded-[4px]">
@@ -259,35 +361,47 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
 
         <div className="grid gap-5 md:grid-cols-2">
           <div><label className={LABEL}>Author</label><input className={FIELD} disabled={locked} value={fields.author_name} onChange={e => set('author_name', e.target.value)} /></div>
-          <div><label className={LABEL}>READ NOW button link</label><input className={FIELD} disabled={locked} value={fields.cta_url} onChange={e => set('cta_url', e.target.value)} placeholder="https://…" /></div>
         </div>
 
         {editor && !locked && (
           <div className="flex flex-wrap items-center gap-0.5 border border-foreground rounded-[4px] p-1 bg-background sticky top-36 z-20">
             <Tool label="Heading" active={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>H2</Tool>
             <Tool label="Subheading" active={editor.isActive('heading', { level: 3 })} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}>H3</Tool>
+            <Tool label="Small heading" active={editor.isActive('heading', { level: 4 })} onClick={() => editor.chain().focus().toggleHeading({ level: 4 }).run()}>H4</Tool>
+            <Sep />
             <Tool label="Bold" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}><TextB size={16} /></Tool>
             <Tool label="Italic" active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()}><TextItalic size={16} /></Tool>
             <Tool label="Underline" active={editor.isActive('underline')} onClick={() => editor.chain().focus().toggleUnderline().run()}><TextUnderline size={16} /></Tool>
             <Tool label="Link" active={editor.isActive('link')} onClick={setLink}><LinkSimple size={16} /></Tool>
+            <Sep />
             <Tool label="Bulleted list" active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()}><ListBullets size={16} /></Tool>
             <Tool label="Numbered list" active={editor.isActive('orderedList')} onClick={() => editor.chain().focus().toggleOrderedList().run()}><ListNumbers size={16} /></Tool>
+            <Tool label="Task list" active={editor.isActive('taskList')} onClick={() => editor.chain().focus().toggleTaskList().run()}><ListChecks size={16} /></Tool>
             <Tool label="Quote" active={editor.isActive('blockquote')} onClick={() => editor.chain().focus().toggleBlockquote().run()}><Quotes size={16} /></Tool>
-            <Tool label="Divider" onClick={() => editor.chain().focus().setHorizontalRule().run()}><Minus size={16} /></Tool>
+            <Tool label="Separation line" onClick={() => editor.chain().focus().setHorizontalRule().run()}><Minus size={16} /></Tool>
+            <Sep />
             <Tool label="Image" onClick={() => { const i = document.createElement('input'); i.type = 'file'; i.accept = IMAGE_ACCEPT; i.onchange = () => { const f = i.files?.[0]; if (f) void insertImage(f); }; i.click(); }}><ImageSquare size={16} /></Tool>
+            <Tool label="Gallery: up to 4 images side by side" onClick={() => { const i = document.createElement('input'); i.type = 'file'; i.accept = IMAGE_ACCEPT; i.multiple = true; i.onchange = () => { const f = Array.from(i.files ?? []); if (f.length) void insertGallery(f); }; i.click(); }}><Images size={16} /></Tool>
+            <Tool label="Table" active={editor.isActive('table')} onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}><TableIcon size={16} /></Tool>
+            <Tool label="Callout box" active={editor.isActive('callout')} onClick={() => editor.chain().focus().insertContent(CALLOUT_DOC).run()}><Info size={16} /></Tool>
+            <Tool label="YouTube video (thumbnail linking to the video)" onClick={() => void insertYoutube()}><YoutubeLogo size={16} /></Tool>
+            <Sep />
+            <Tool label="Add a button with its own text and link" onClick={() => setButtonEdit({ pos: null, label: DEFAULT_BUTTON_LABEL, href: 'https://' })}>
+              <CursorClick size={16} /><span className="ml-1.5 uppercase tracking-widest text-[10px]">Button</span>
+            </Tool>
+            {editor.isActive('table') && (
+              <div className="basis-full flex flex-wrap items-center gap-0.5 border-t border-foreground/20 mt-1 pt-1">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground px-2">Table</span>
+                <Tool label="Add row below" onClick={() => editor.chain().focus().addRowAfter().run()}>+ Row</Tool>
+                <Tool label="Add column right" onClick={() => editor.chain().focus().addColumnAfter().run()}>+ Column</Tool>
+                <Tool label="Delete row" onClick={() => editor.chain().focus().deleteRow().run()}>- Row</Tool>
+                <Tool label="Delete column" onClick={() => editor.chain().focus().deleteColumn().run()}>- Column</Tool>
+                <Tool label="Delete table" onClick={() => editor.chain().focus().deleteTable().run()}>Delete table</Tool>
+              </div>
+            )}
           </div>
         )}
         <EditorContent editor={editor} />
-
-        {fields.cta_url && (
-          <div className="space-y-2">
-            <span className="inline-block px-7 py-3 border border-foreground bg-accent text-accent-foreground font-sans text-sm font-medium tracking-wide rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px]">
-              READ NOW
-            </span>
-            <p className="font-mono text-[10px] text-muted-foreground break-all">The button sits under the text and links to {fields.cta_url}</p>
-          </div>
-        )}
-        <p className="font-mono text-[10px] text-muted-foreground">The date line in the email is always the day you send it.</p>
       </div>
     </div>
   );

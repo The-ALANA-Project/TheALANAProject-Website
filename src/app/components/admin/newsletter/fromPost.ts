@@ -1,5 +1,6 @@
 import type { IssueFields } from '../../../services/newsletterService';
 import type { PostFull } from '../../../services/blogAdminService';
+import { buttonHtml } from './emailButton';
 
 // First five sentences of the article text (paragraphs only, so headings do not run in).
 export function firstSentences(html: string, count = 5): string {
@@ -29,8 +30,8 @@ export function issueFromPost(post: PostFull): IssueFields {
     // The date line is the day the newsletter goes out, not the article's publish date.
     published_label: todayLabel(),
     // The teaser always ends with one space and three dots.
-    body_html: teaser ? `<p>${escapeHtml(teaser)} ...</p>` : '',
-    cta_url: `https://the-alana-project.xyz/blog/${post.slug}`,
+    body_html: `${teaser ? `<p>${escapeHtml(teaser)} ...</p>` : ''}${buttonHtml(`https://the-alana-project.xyz/blog/${post.slug}`)}`,
+    cta_url: '',
     post_id: post.id,
   };
 }

@@ -59,17 +59,88 @@ const STYLE: Record<string, string> = {
   hr: `border:0;border-top:1px solid ${INK};margin:28px 0;`,
 };
 
+const CELL = `border:1px solid ${INK};padding:8px 12px;font-family:${SANS};font-size:15px;line-height:1.5;color:${INK};text-align:left;vertical-align:top;`;
+const unescapeAttr = (v: string) => v.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
+// Videos cannot play in email, so they become a thumbnail that links to YouTube.
+function youtubeBlock(id: string): string {
+  const url = `https://www.youtube.com/watch?v=${id}`;
+  const thumb = `https://img.youtube.com/vi/${id}/mqdefault.jpg`;
+  return `<a href="${url}" style="display:block;text-decoration:none;margin:24px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr><td align="center" valign="middle" height="288" background="${thumb}" style="height:288px;background-image:url('${thumb}');background-size:cover;background-position:center;background-repeat:no-repeat;border:1px solid ${INK};"><img src="${SITE_URL}/email/play-icon.png" width="64" height="64" alt="Watch video" style="display:inline-block;border:0;" /></td></tr></table></a>`;
+}
+
+// Images side by side as real table cells (CSS grid and flexbox do not work in email).
+function galleryBlock(urls: string[]): string {
+  const width = Math.floor(100 / Math.max(urls.length, 1));
+  const cells = urls
+    .map((u, i) => `<td width="${width}%" valign="top" style="padding:0 ${i === urls.length - 1 ? 0 : 8}px 0 0;"><img src="${esc(emailImage(u, 520))}" alt="" style="display:block;width:100%;height:auto;border:0;" /></td>`)
+    .join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:24px 0;"><tr>${cells}</tr></table>`;
+}
+
 export function emailBody(html: string): string {
+  // Blocks that need table markup are swapped for tokens before sanitising, then rebuilt from validated data.
+  const blocks: string[] = [];
+  const token = (markup: string) => `[[[ALANA-BLOCK-${blocks.push(markup) - 1}]]]`;
+  const prepared = html
+    .replace(/<div[^>]*\sdata-youtube="([^"]*)"[^>]*>[\s\S]*?<\/div>/gi, (_m, id: string) =>
+      /^[\w-]{11}$/.test(id) ? token(youtubeBlock(id)) : "")
+    .replace(/<div[^>]*\sdata-gallery="([^"]*)"[^>]*>[\s\S]*?<\/div>/gi, (_m, raw: string) => {
+      try {
+        const list = JSON.parse(unescapeAttr(raw));
+        const urls = (Array.isArray(list) ? list : []).filter((u) => typeof u === "string" && /^https:\/\//i.test(u)).slice(0, 4);
+        return urls.length ? token(galleryBlock(urls)) : "";
+      } catch { return ""; }
+    });
+
   const withStyle = (tag: string) => (_t: string, attribs: Record<string, string>) => ({
     tagName: tag,
     attribs: { ...(tag === "a" && attribs.href ? { href: attribs.href } : {}), style: STYLE[tag] ?? "" },
   });
   const transform: Record<string, any> = {};
   for (const tag of Object.keys(STYLE)) transform[tag] = withStyle(tag);
+  const has = (attribs: Record<string, string>, name: string) => name in attribs;
   transform.a = (_t: string, attribs: Record<string, string>) => ({
     tagName: "a",
-    attribs: { href: attribs.href ?? "", style: `color:${INK};text-decoration:underline;` },
+    attribs: { href: attribs.href ?? "", style: has(attribs, "data-email-button") ? BUTTON : `color:${INK};text-decoration:underline;` },
   });
+  transform.div = (_t: string, attribs: Record<string, string>) => ({
+    tagName: "div",
+    attribs: {
+      style: has(attribs, "data-email-button") ? "margin:8px 0 28px;"
+        : has(attribs, "data-callout") ? `border:1px solid ${INK};margin:0 0 24px;`
+        : has(attribs, "data-callout-content") ? "padding:16px 16px 0;"
+        : "",
+    },
+  });
+  transform.p = (_t: string, attribs: Record<string, string>) => ({
+    tagName: "p",
+    attribs: {
+      style: has(attribs, "data-callout-title")
+        ? `margin:0;padding:12px 16px;background:${LAVENDER};border-bottom:1px solid ${INK};font-family:${SANS};font-size:15px;font-weight:700;color:${INK};`
+        : P,
+    },
+  });
+  transform.li = (_t: string, attribs: Record<string, string>) => ({
+    tagName: "li",
+    attribs: { style: attribs["data-type"] === "taskItem" ? "margin:0 0 8px;list-style:none;" : STYLE.li },
+  });
+  transform.ul = (_t: string, attribs: Record<string, string>) => ({
+    tagName: "ul",
+    attribs: { style: attribs["data-type"] === "taskList" ? STYLE.ul.replace("padding:0 0 0 24px", "padding:0") : STYLE.ul },
+  });
+  transform.span = (_t: string, attribs: Record<string, string>) => ({
+    tagName: "span",
+    attribs: {
+      style: has(attribs, "data-box")
+        ? `display:inline-block;width:12px;height:12px;margin-right:10px;vertical-align:middle;border:2px solid ${INK};background-color:${attribs["data-box"] === "1" ? INK : "transparent"};`
+        : has(attribs, "data-task-text") ? `display:inline;font-family:${SANS};font-size:17px;line-height:1.7;color:${INK};`
+        : "",
+    },
+  });
+  transform.table = () => ({ tagName: "table", attribs: { role: "presentation", width: "100%", cellpadding: "0", cellspacing: "0", style: `width:100%;border-collapse:collapse;margin:0 0 24px;` } });
+  transform.th = () => ({ tagName: "th", attribs: { style: `${CELL}background:${LAVENDER};font-weight:700;` } });
+  transform.td = () => ({ tagName: "td", attribs: { style: CELL } });
   transform.img = (_t: string, attribs: Record<string, string>) => ({
     tagName: "img",
     attribs: {
@@ -78,17 +149,26 @@ export function emailBody(html: string): string {
       style: "display:block;max-width:100%;height:auto;margin:24px 0;border:0;",
     },
   });
-  return sanitizeHtml(html, {
-    allowedTags: ["p", "h2", "h3", "h4", "strong", "b", "em", "i", "u", "s", "a", "ul", "ol", "li", "blockquote", "hr", "img", "br", "code", "pre"],
-    allowedAttributes: { a: ["href", "style"], img: ["src", "alt", "style"], "*": ["style"] },
+  let out = sanitizeHtml(prepared, {
+    allowedTags: ["div", "span", "p", "h2", "h3", "h4", "strong", "b", "em", "i", "u", "s", "a", "ul", "ol", "li", "blockquote", "hr", "img", "br", "code", "pre", "table", "thead", "tbody", "tr", "th", "td"],
+    allowedAttributes: { a: ["href", "style"], img: ["src", "alt", "style"], table: ["role", "width", "cellpadding", "cellspacing", "style"], "*": ["style"] },
     allowedSchemes: ["https", "http", "mailto"],
     transformTags: transform,
   });
+  // Tighten paragraphs inside table cells, and keep a task item's text on the same line as its box.
+  const cellP = `margin:0;font-family:${SANS};font-size:15px;line-height:1.5;color:${INK};`;
+  out = out
+    .replace(/(<t[dh][^>]*>)([\s\S]*?)(<\/t[dh]>)/g, (_m, open, inner, close) =>
+      open + inner.replace(/<p style="[^"]*">/g, `<p style="${cellP}">`) + close)
+    .replace(/(<span style="display:inline;[^"]*">)<p style="[^"]*">([\s\S]*?)<\/p>/g, "$1$2");
+  out = out.replace(/\[\[\[ALANA-BLOCK-(\d+)\]\]\]/g, (_m, i) => blocks[Number(i)] ?? "");
+  return out;
 }
 
 function textFromHtml(html: string): string {
   return html
-    .replace(/<\/(p|h\d|li|blockquote|pre)>/gi, "\n\n")
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_m, href, label) => `${String(label).replace(/<[^>]+>/g, "").trim() || "Link"} (${href})`)
+    .replace(/<\/(p|h\d|li|blockquote|pre|div)>/gi, "\n\n")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<[^>]+>/g, "")
     .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
@@ -130,7 +210,7 @@ function shell(opts: { preheader?: string; subject: string; hero?: string | null
 ${opts.preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${esc(opts.preheader)}</div>` : ""}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${LAVENDER};">
 ${opts.hero
-    ? `<tr><td align="center" style="padding:0;font-size:0;line-height:0;"><img src="${esc(opts.hero)}" width="1200" alt="" style="display:block;width:100%;max-width:1200px;height:auto;border:0;" /></td></tr>`
+    ? `<tr><td align="center" style="padding:0;font-size:0;line-height:0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:1200px;border-bottom:1px solid ${INK};"><tr><td style="padding:0;font-size:0;line-height:0;"><img src="${esc(opts.hero)}" width="1200" alt="" style="display:block;width:100%;max-width:1200px;height:auto;border:0;" /></td></tr></table></td></tr>`
     : ""}
 <tr><td align="center" style="padding:0 12px;">
   <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${PAPER};">
@@ -158,6 +238,7 @@ export interface EmailIssue {
 export function renderNewsletter(issue: EmailIssue, unsubscribeUrl: string | null): { html: string; text: string } {
   const writtenBy = `Written by ${issue.author_name?.trim() || "ALANA"}`;
   const meta = [writtenBy, issue.published_label].filter(Boolean).join("  ·  ");
+  const hasButton = issue.body_html.includes("data-email-button");
   const body = emailBody(issue.body_html);
   const inner = `
 <tr><td style="padding:40px 48px 0;">
@@ -167,7 +248,7 @@ export function renderNewsletter(issue: EmailIssue, unsubscribeUrl: string | nul
 </td></tr>
 <tr><td style="padding:28px 48px 0;"><div style="border-top:1px solid ${INK};font-size:0;line-height:0;">&nbsp;</div></td></tr>
 <tr><td style="padding:32px 48px 8px;">${body}</td></tr>
-${issue.cta_url
+${issue.cta_url && !hasButton
     ? `<tr><td style="padding:8px 48px 44px;"><a href="${esc(issue.cta_url)}" style="${BUTTON}">READ NOW</a></td></tr>`
     : `<tr><td style="padding:0 48px 32px;font-size:0;line-height:0;">&nbsp;</td></tr>`}`;
 
@@ -184,7 +265,7 @@ ${issue.cta_url
     meta,
     "",
     textFromHtml(body),
-    issue.cta_url ? `\nREAD NOW: ${issue.cta_url}` : "",
+    issue.cta_url && !hasButton ? `\nREAD NOW: ${issue.cta_url}` : "",
     "",
     "---",
     SOCIALS.map(([l, h]) => `${l}: ${h}`).join("\n"),
