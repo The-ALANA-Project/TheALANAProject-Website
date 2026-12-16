@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { setAdminUi } from '../adminUiState';
 import {
   listPosts, postAction, setPostStatus, type PostStatus, type PostSummary,
 } from '../../../services/blogAdminService';
@@ -12,8 +13,8 @@ const BUTTON =
 const SMALL =
   'font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 border border-foreground/40 rounded-[4px] hover:border-accent hover:text-accent transition-colors disabled:opacity-40';
 
-type Filter = 'all' | PostStatus | 'trash';
-const FILTERS: { id: Filter; label: string }[] = [
+export type Filter = 'all' | PostStatus | 'trash';
+export const FILTERS: { id: Filter; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'in_review', label: 'Review queue' },
   { id: 'draft', label: 'Drafts' },
@@ -28,10 +29,18 @@ const STATUS_LABEL: Record<PostStatus, string> = {
 const dateText = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
 
-export function BlogPostsPanel() {
+const TITLES: Record<Filter, { title: string; hint: string }> = {
+  all: { title: 'All posts', hint: 'Every article, newest first.' },
+  in_review: { title: 'Review queue', hint: 'Drafts submitted for a Guardian to approve.' },
+  draft: { title: 'Drafts', hint: 'Work in progress. Not visible to readers.' },
+  scheduled: { title: 'Scheduled', hint: 'Queued to go live at a set time.' },
+  published: { title: 'Published', hint: 'Live on the blog.' },
+  trash: { title: 'Trash', hint: 'Restore a post to bring it back as a draft.' },
+};
+
+export function BlogPostsPanel({ filter = 'all', onCounts }: { filter?: Filter; onCounts?: (c: Record<string, number>) => void }) {
   const [posts, setPosts] = useState<PostSummary[]>([]);
   const [trashed, setTrashed] = useState<PostSummary[]>([]);
-  const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -54,11 +63,18 @@ export function BlogPostsPanel() {
 
   useEffect(() => { void load(); }, [load]);
 
+  useEffect(() => {
+    setAdminUi({ editing: Boolean(editing) });
+    return () => setAdminUi({ editing: false });
+  }, [editing]);
+
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: posts.length, trash: trashed.length };
     for (const p of posts) c[p.status] = (c[p.status] ?? 0) + 1;
     return c;
   }, [posts, trashed]);
+
+  useEffect(() => { onCounts?.(counts); }, [counts, onCounts]);
 
   const rows = useMemo(() => {
     const source = filter === 'trash' ? trashed : filter === 'all' ? posts : posts.filter(p => p.status === filter);
@@ -92,33 +108,21 @@ export function BlogPostsPanel() {
     <section className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h3 className="font-sans text-xl">Posts</h3>
-          <p className="font-mono text-[11px] text-muted-foreground">
-            Write, review and publish articles. Published posts appear on the blog when the first-party source is active.
-          </p>
+          <h3 className="font-sans text-2xl">
+            {TITLES[filter].title}
+            <span className="ml-2 font-mono text-xs text-muted-foreground">{counts[filter] ?? 0}</span>
+          </h3>
+          <p className="font-mono text-[11px] text-muted-foreground mt-1">{TITLES[filter].hint}</p>
         </div>
-        <button className={BUTTON} onClick={() => setEditing({ id: null })}>New post</button>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-x-1 gap-y-2 border-b border-foreground/20">
-        {FILTERS.map(f => (
-          <button
-            key={f.id}
-            onClick={() => setFilter(f.id)}
-            className={`px-3 h-9 font-mono text-[11px] uppercase tracking-widest transition-colors ${
-              filter === f.id ? 'text-foreground border-b-2 border-accent -mb-px' : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {f.label}
-            <span className="ml-1.5 opacity-60">{counts[f.id] ?? 0}</span>
-          </button>
-        ))}
-        <input
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-          placeholder="Search title, slug or author"
-          className="ml-auto mb-1 font-sans text-sm bg-transparent border-b border-foreground/20 focus:border-foreground outline-none w-56"
-        />
+        <div className="flex items-center gap-3">
+          <input
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder="Search posts"
+            className="font-sans text-sm bg-transparent border-b border-foreground/20 focus:border-foreground outline-none w-44"
+          />
+          <button className={BUTTON} onClick={() => setEditing({ id: null })}>New post</button>
+        </div>
       </div>
 
       {error && <p className="font-mono text-xs text-destructive">{error}</p>}

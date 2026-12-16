@@ -66,7 +66,7 @@ export function EditorToolbar({ editor, onPickImage }: { editor: Editor; onPickI
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-0.5 border border-foreground/20 rounded-[4px] p-1 bg-background sticky top-0 z-10">
+    <div className="flex flex-wrap items-center gap-0.5 border border-foreground/20 rounded-[4px] p-1 bg-background sticky top-[8.5rem] z-10">
       <Btn label="Undo" disabled={!editor.can().undo()} onClick={() => chain().undo().run()}><ArrowCounterClockwise size={16} /></Btn>
       <Btn label="Redo" disabled={!editor.can().redo()} onClick={() => chain().redo().run()}><ArrowClockwise size={16} /></Btn>
       <Sep />

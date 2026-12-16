@@ -4,12 +4,13 @@ import {
   Suspense,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
   ReactNode,
 } from 'react';
-import { clearStoredGuardianSession } from '../services/guardianApi';
+import { clearStoredGuardianSession, setGuardianSessionRenewer } from '../services/guardianApi';
 
 export type UserRole = 'visitor' | 'apprentice' | 'specialist' | 'guardian';
 
@@ -110,6 +111,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!actionsRef.current) throw new Error('Connect a wallet first');
     await actionsRef.current.authorizeGuardian();
   }, []);
+
+  useEffect(() => {
+    setGuardianSessionRenewer(authorizeGuardian);
+    return () => setGuardianSessionRenewer(null);
+  }, [authorizeGuardian]);
 
   const clearGuardianAuthorization = useCallback(() => {
     if (actionsRef.current) actionsRef.current.clearGuardianAuthorization();

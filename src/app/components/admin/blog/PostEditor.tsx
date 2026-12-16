@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import type { Editor } from '@tiptap/core';
 import { toast } from 'sonner';
+import { CaretDown, CaretLeft, DotsThree, Gear, ImageSquare } from '@phosphor-icons/react';
+import { setAdminUi } from '../adminUiState';
 import { blogEditorExtensions } from '../../../blog/editorExtensions';
 import {
   getPost, postAction, savePost, setPostStatus, uploadBlogMedia,
@@ -13,6 +15,7 @@ import { IMAGE_ACCEPT, prepareImage } from './prepareImage';
 
 const BUTTON =
   'font-mono text-xs px-4 py-2 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] hover:bg-[#262424] hover:text-accent hover:border-accent transition-colors disabled:opacity-50 disabled:pointer-events-none';
+const GHOST = 'flex items-center gap-1.5 h-8 px-2.5 rounded-[4px] font-mono text-[11px] uppercase tracking-widest hover:bg-foreground/10 transition-colors';
 const BUTTON_PRIMARY = `${BUTTON} bg-accent text-accent-foreground border-accent`;
 const FIELD = 'font-sans text-sm bg-transparent border-b border-foreground/20 focus:border-foreground outline-none pb-0.5 w-full transition-colors';
 const LABEL = 'font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-1 block';
@@ -63,6 +66,31 @@ export default function PostEditor({ postId, onClose, onChanged }: Props) {
   return <EditorForm initial={post} onClose={onClose} onChanged={onChanged} />;
 }
 
+function Accordion({ id, title, current, setCurrent, children }: {
+  id: string; title: string; current: string; setCurrent: (id: string) => void; children: React.ReactNode;
+}) {
+  return (
+    <section className="border-b border-foreground/10">
+      <button className="w-full flex items-center justify-between py-3 font-mono text-[11px] uppercase tracking-widest" onClick={() => setCurrent(current === id ? '' : id)} aria-expanded={current === id}>
+        {title}
+        <CaretDown size={12} className={`transition-transform ${current === id ? '' : '-rotate-90'}`} />
+      </button>
+      {current === id && <div className="pb-5 space-y-4">{children}</div>}
+    </section>
+  );
+}
+
+function MenuItem({ onClick, children, busy, close, danger = false, off = false }: {
+  onClick: () => void; children: React.ReactNode; busy: boolean; close: () => void; danger?: boolean; off?: boolean;
+}) {
+  return (
+    <button disabled={off || busy} onClick={() => { close(); onClick(); }}
+      className={`w-full text-left px-4 py-2 font-sans text-sm hover:bg-foreground/5 disabled:opacity-40 ${danger ? 'text-destructive' : ''}`}>
+      {children}
+    </button>
+  );
+}
+
 function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null; onClose: () => void; onChanged: () => void }) {
   const [id, setId] = useState<string | null>(initial?.id ?? null);
   const [status, setStatus] = useState<PostStatus>(initial?.status ?? 'draft');
@@ -90,6 +118,18 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
   const heroInput = useRef<HTMLInputElement>(null);
 
   const touch = useCallback(() => setDirty(true), []);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [section, setSection] = useState<string>('details');
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => { setAdminUi({ dirty }); return () => setAdminUi({ dirty: false }); }, [dirty]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false); };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [menuOpen]);
 
   const uploadImage = useCallback(async (file: File) => {
     setUploading(true);
@@ -233,135 +273,151 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
   };
 
   const disabled = busy !== null || uploading;
-  const canSave = title.trim().length > 0 && (slug.trim().length > 0 || title.trim().length > 0);
+  const canSave = title.trim().length > 0;
+  const openSection = (id: string) => { setSettingsOpen(true); setSection(id); setMenuOpen(false); };
+
+  const primary = status === 'published'
+    ? { label: busy === 'Save' ? 'Saving…' : 'Update', run: saveDraft }
+    : { label: busy === 'Publish' ? 'Publishing…' : 'Publish', run: () => changeStatus('published', 'Published', 'Publish this post to the public blog now?') };
 
   return (
-    <div className="post-editor space-y-6">
+    <div className="post-editor -mx-6 md:-mx-10 -mt-8">
       <style>{editorCss}</style>
 
-      <div className="flex flex-wrap items-center gap-3 justify-between">
-        <div className="flex items-center gap-3">
-          <button className={BUTTON} onClick={leave}>Back to posts</button>
-          <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-foreground/30 rounded-[4px]">
-            {STATUS_LABEL[status]}
-          </span>
-          {isHero && <span className="font-mono text-[10px] uppercase tracking-widest text-accent">Featured</span>}
-          {dirty && <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Unsaved changes</span>}
-          {uploading && <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Uploading image…</span>}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button className={BUTTON} disabled={disabled || !canSave} onClick={saveDraft}>{busy === 'Save' ? 'Saving…' : 'Save'}</button>
-          {(status === 'draft') && (
-            <button className={BUTTON} disabled={disabled || !canSave} onClick={() => changeStatus('in_review', 'Submitted for review')}>Submit for review</button>
-          )}
+      {/* Slim action bar */}
+      <div className="sticky top-20 z-30 h-14 px-6 md:px-10 flex items-center gap-3 bg-background/95 backdrop-blur border-b border-foreground/10">
+        <button className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground" onClick={leave}>
+          <CaretLeft size={14} /> Posts
+        </button>
+        <span className="h-4 w-px bg-foreground/15" />
+        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-foreground/30 rounded-[4px]">{STATUS_LABEL[status]}</span>
+        <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          {uploading ? 'Uploading image…' : dirty ? 'Unsaved changes' : id ? 'All changes saved' : ''}
+        </span>
+        <div className="ml-auto flex items-center gap-2">
+          <button className={`${GHOST} ${settingsOpen ? 'bg-foreground/10' : ''}`} onClick={() => setSettingsOpen(o => !o)} aria-pressed={settingsOpen} title="Post settings">
+            <Gear size={16} /> <span className="hidden md:inline">Settings</span>
+          </button>
           {status !== 'published' && (
-            <button className={BUTTON_PRIMARY} disabled={disabled || !canSave} onClick={() => changeStatus('published', 'Published', 'Publish this post to the public blog now?')}>Publish</button>
+            <button className={BUTTON} disabled={disabled || !canSave} onClick={saveDraft}>{busy === 'Save' ? 'Saving…' : 'Save draft'}</button>
           )}
-          {(status === 'published' || status === 'scheduled' || status === 'in_review') && (
-            <button className={BUTTON} disabled={disabled} onClick={unpublish}>{status === 'in_review' ? 'Back to draft' : 'Unpublish'}</button>
-          )}
+          <button className={BUTTON_PRIMARY} disabled={disabled || !canSave} onClick={primary.run}>{primary.label}</button>
+          <div className="relative" ref={menuRef}>
+            <button className={GHOST} onClick={() => setMenuOpen(o => !o)} aria-label="More actions" aria-expanded={menuOpen}><DotsThree size={20} weight="bold" /></button>
+            {menuOpen && (
+              <div className="absolute right-0 mt-2 w-60 py-1 border border-foreground/20 bg-background shadow-lg rounded-[4px] z-40">
+                {status === 'draft' && <MenuItem busy={disabled} close={() => setMenuOpen(false)} off={!canSave} onClick={() => changeStatus('in_review', 'Submitted for review')}>Submit for review</MenuItem>}
+                {status !== 'published' && <MenuItem busy={disabled} close={() => setMenuOpen(false)} off={!canSave} onClick={() => openSection('schedule')}>{status === 'scheduled' ? 'Reschedule…' : 'Schedule…'}</MenuItem>}
+                {(status === 'published' || status === 'scheduled' || status === 'in_review') && (
+                  <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={unpublish}>{status === 'in_review' ? 'Back to draft' : 'Unpublish'}</MenuItem>
+                )}
+                {id && status === 'published' && <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={toggleHero}>{isHero ? 'Remove from featured' : 'Make featured'}</MenuItem>}
+                {id && <MenuItem busy={disabled} close={() => setMenuOpen(false)} danger onClick={trash}>Move to trash</MenuItem>}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
-        <div className="space-y-4 min-w-0">
-          <input
-            className="w-full bg-transparent font-sans text-3xl font-bold outline-none border-b border-transparent focus:border-foreground/30 pb-1"
-            placeholder="Title"
-            value={title}
-            onChange={e => {
-              setTitle(e.target.value);
-              if (!slugTouched) setSlug(slugify(e.target.value));
-              touch();
-            }}
-          />
-          <input
-            className="w-full bg-transparent font-sans text-lg text-muted-foreground outline-none border-b border-transparent focus:border-foreground/30 pb-1"
-            placeholder="Subtitle"
-            value={subtitle}
-            onChange={e => { setSubtitle(e.target.value); touch(); }}
-          />
-          {editor ? <EditorToolbar editor={editor} onPickImage={insertImage} /> : null}
-          <div className="border border-foreground/20 rounded-[4px] p-5 bg-background/60">
+      <div className="flex items-start">
+        {/* Writing canvas */}
+        <div className="flex-1 min-w-0 px-6 md:px-10 py-10">
+          <div className="max-w-[720px] mx-auto space-y-5">
+            {hero.url ? (
+              <div className="group relative">
+                <img src={hero.url} alt="" className="w-full max-h-[340px] object-cover rounded-[4px] border border-foreground/15" />
+                <div className="absolute right-3 top-3 flex gap-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                  <button className={`${BUTTON} bg-background`} disabled={disabled} onClick={() => heroInput.current?.click()}>Replace</button>
+                  <button className={`${BUTTON} bg-background`} disabled={disabled} onClick={() => { setHero({ url: '', width: null, height: null }); touch(); }}>Remove</button>
+                </div>
+              </div>
+            ) : (
+              <button
+                className="w-full flex items-center justify-center gap-2 h-24 border border-dashed border-foreground/25 rounded-[4px] font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground hover:border-foreground/50 transition-colors"
+                disabled={disabled} onClick={() => heroInput.current?.click()}
+              >
+                <ImageSquare size={18} /> Add cover image
+              </button>
+            )}
+            <input ref={heroInput} type="file" accept={IMAGE_ACCEPT} className="hidden"
+              onChange={e => { const f = e.target.files?.[0]; if (f) void pickHero(f); e.target.value = ''; }} />
+
+            <input
+              className="w-full bg-transparent font-sans text-4xl font-bold leading-tight outline-none placeholder:text-foreground/25"
+              placeholder="Title"
+              value={title}
+              onChange={e => {
+                setTitle(e.target.value);
+                if (!slugTouched) setSlug(slugify(e.target.value));
+                touch();
+              }}
+            />
+            <input
+              className="w-full bg-transparent font-sans text-xl text-muted-foreground outline-none placeholder:text-foreground/25"
+              placeholder="Add a subtitle"
+              value={subtitle}
+              onChange={e => { setSubtitle(e.target.value); touch(); }}
+            />
+            {editor ? <EditorToolbar editor={editor} onPickImage={insertImage} /> : null}
             <EditorContent editor={editor} />
           </div>
         </div>
 
-        <aside className="space-y-6 lg:sticky lg:top-6">
-          <section className="space-y-3">
-            <h4 className={LABEL}>Details</h4>
-            <div>
-              <label className={LABEL}>Slug</label>
-              <input className={FIELD} value={slug} onChange={e => { setSlug(e.target.value.toLowerCase()); setSlugTouched(true); touch(); }} placeholder="my-post-title" />
-              <p className="font-mono text-[10px] text-muted-foreground mt-1">/blog/{slug || '…'}</p>
-            </div>
-            <div>
-              <label className={LABEL}>Author</label>
-              <input className={FIELD} value={author} onChange={e => { setAuthor(e.target.value); touch(); }} />
-            </div>
-            <div>
-              <label className={LABEL}>Tags (comma separated)</label>
-              <input className={FIELD} value={tags} onChange={e => { setTags(e.target.value); touch(); }} placeholder="web3, wallets" />
-            </div>
-            <div>
-              <label className={LABEL}>Publish date</label>
-              <input type="datetime-local" className={FIELD} value={publishedAt} onChange={e => { setPublishedAt(e.target.value); touch(); }} />
-              <p className="font-mono text-[10px] text-muted-foreground mt-1">Leave empty to use the moment of publishing.</p>
-            </div>
-            <label className="flex items-center gap-2 font-mono text-xs">
-              <input type="checkbox" checked={visible} onChange={e => { setVisible(e.target.checked); touch(); }} />
-              Visible on the public blog
-            </label>
-          </section>
-
-          <section className="space-y-3">
-            <h4 className={LABEL}>Cover image</h4>
-            {hero.url && <img src={hero.url} alt="" className="w-full rounded-[4px] border border-foreground/20" />}
-            <div className="flex gap-2">
-              <button className={BUTTON} disabled={disabled} onClick={() => heroInput.current?.click()}>{hero.url ? 'Replace' : 'Upload'}</button>
-              {hero.url && <button className={BUTTON} disabled={disabled} onClick={() => { setHero({ url: '', width: null, height: null }); touch(); }}>Remove</button>}
-            </div>
-            <input ref={heroInput} type="file" accept={IMAGE_ACCEPT} className="hidden"
-              onChange={e => { const f = e.target.files?.[0]; if (f) void pickHero(f); e.target.value = ''; }} />
-          </section>
-
-          <section className="space-y-3">
-            <h4 className={LABEL}>Search and sharing</h4>
-            <div>
-              <label className={LABEL}>SEO title</label>
-              <input className={FIELD} value={seoTitle} maxLength={120} onChange={e => { setSeoTitle(e.target.value); touch(); }} placeholder={title || 'Defaults to the title'} />
-              <p className="font-mono text-[10px] text-muted-foreground mt-1">{seoTitle.length}/120</p>
-            </div>
-            <div>
-              <label className={LABEL}>SEO description</label>
-              <textarea className={`${FIELD} resize-none`} rows={3} value={seoDescription} maxLength={320} onChange={e => { setSeoDescription(e.target.value); touch(); }} placeholder="Defaults to the opening of the article" />
-              <p className="font-mono text-[10px] text-muted-foreground mt-1">{seoDescription.length}/320 (aim for 155)</p>
-            </div>
-            <div>
-              <label className={LABEL}>Share image URL</label>
-              <input className={FIELD} value={seoImage} onChange={e => { setSeoImage(e.target.value); touch(); }} placeholder="Defaults to the cover image" />
-            </div>
-          </section>
-
-          <section className="space-y-3">
-            <h4 className={LABEL}>Schedule</h4>
-            <input type="datetime-local" className={FIELD} value={scheduleAt} onChange={e => setScheduleAt(e.target.value)} />
-            <button className={BUTTON} disabled={disabled || !canSave || !scheduleAt || status === 'published'}
-              onClick={() => changeStatus('scheduled', 'Scheduled')}>
-              {status === 'scheduled' ? 'Reschedule' : 'Schedule publishing'}
-            </button>
-          </section>
-
-          {id && (
-            <section className="space-y-3">
-              <h4 className={LABEL}>Post</h4>
-              <div className="flex flex-wrap gap-2">
-                {status === 'published' && <button className={BUTTON} disabled={disabled} onClick={toggleHero}>{isHero ? 'Remove from featured' : 'Make featured'}</button>}
-                <button className={BUTTON} disabled={disabled} onClick={trash}>Move to trash</button>
+        {/* Settings drawer: closed by default to keep the page calm */}
+        {settingsOpen && (
+          <aside className="fixed right-0 top-[8.5rem] bottom-0 z-30 w-[340px] max-w-full overflow-y-auto border-l border-foreground/15 bg-background px-5 shadow-xl xl:sticky xl:shadow-none xl:h-[calc(100vh-8.5rem)] xl:shrink-0">
+            <Accordion id="details" title="Details" current={section} setCurrent={setSection}>
+              <div>
+                <label className={LABEL}>Slug</label>
+                <input className={FIELD} value={slug} onChange={e => { setSlug(e.target.value.toLowerCase()); setSlugTouched(true); touch(); }} placeholder="my-post-title" />
+                <p className="font-mono text-[10px] text-muted-foreground mt-1">/blog/{slug || '…'}</p>
               </div>
-            </section>
-          )}
-        </aside>
+              <div>
+                <label className={LABEL}>Author</label>
+                <input className={FIELD} value={author} onChange={e => { setAuthor(e.target.value); touch(); }} />
+              </div>
+              <div>
+                <label className={LABEL}>Tags (comma separated)</label>
+                <input className={FIELD} value={tags} onChange={e => { setTags(e.target.value); touch(); }} placeholder="web3, wallets" />
+              </div>
+              <div>
+                <label className={LABEL}>Publish date</label>
+                <input type="datetime-local" className={FIELD} value={publishedAt} onChange={e => { setPublishedAt(e.target.value); touch(); }} />
+                <p className="font-mono text-[10px] text-muted-foreground mt-1">Leave empty to use the moment of publishing.</p>
+              </div>
+              <label className="flex items-center gap-2 font-mono text-xs">
+                <input type="checkbox" checked={visible} onChange={e => { setVisible(e.target.checked); touch(); }} />
+                Visible on the public blog
+              </label>
+            </Accordion>
+
+            <Accordion id="seo" title="Search and sharing" current={section} setCurrent={setSection}>
+              <div>
+                <label className={LABEL}>SEO title</label>
+                <input className={FIELD} value={seoTitle} maxLength={120} onChange={e => { setSeoTitle(e.target.value); touch(); }} placeholder={title || 'Defaults to the title'} />
+                <p className="font-mono text-[10px] text-muted-foreground mt-1">{seoTitle.length}/120</p>
+              </div>
+              <div>
+                <label className={LABEL}>SEO description</label>
+                <textarea className={`${FIELD} resize-none`} rows={3} value={seoDescription} maxLength={320} onChange={e => { setSeoDescription(e.target.value); touch(); }} placeholder="Defaults to the opening of the article" />
+                <p className="font-mono text-[10px] text-muted-foreground mt-1">{seoDescription.length}/320 (aim for 155)</p>
+              </div>
+              <div>
+                <label className={LABEL}>Share image URL</label>
+                <input className={FIELD} value={seoImage} onChange={e => { setSeoImage(e.target.value); touch(); }} placeholder="Defaults to the cover image" />
+              </div>
+            </Accordion>
+
+            <Accordion id="schedule" title="Schedule" current={section} setCurrent={setSection}>
+              <input type="datetime-local" className={FIELD} value={scheduleAt} onChange={e => setScheduleAt(e.target.value)} />
+              <button className={BUTTON} disabled={disabled || !canSave || !scheduleAt || status === 'published'}
+                onClick={() => changeStatus('scheduled', 'Scheduled')}>
+                {status === 'scheduled' ? 'Reschedule' : 'Schedule publishing'}
+              </button>
+              <p className="font-mono text-[10px] text-muted-foreground">Needs an active Guardian membership.</p>
+            </Accordion>
+          </aside>
+        )}
       </div>
     </div>
   );

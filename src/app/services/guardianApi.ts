@@ -16,10 +16,32 @@ interface ApiErrorBody {
 
 let activeGuardianSession: StoredGuardianSession | null = null;
 
+// The session lives in memory only and lasts 30 minutes. When it is missing or
+// has expired, the app registers a renewer that asks the wallet to sign again,
+// so saving or uploading never fails with a confusing authorization error.
+let sessionRenewer: (() => Promise<void>) | null = null;
+let renewal: Promise<void> | null = null;
+
+export function setGuardianSessionRenewer(renewer: (() => Promise<void>) | null): void {
+  sessionRenewer = renewer;
+}
+
+async function renewGuardianSession(): Promise<boolean> {
+  if (!sessionRenewer) return false;
+  renewal ??= sessionRenewer().finally(() => { renewal = null; });
+  try {
+    await renewal;
+  } catch {
+    throw new Error('Please approve the wallet signature to continue. Your session timed out.');
+  }
+  return Boolean(getStoredGuardianSession());
+}
+
 export async function apiRequest<T>(
   path: string,
   init: RequestInit = {},
   guardian = false,
+  renewed = false,
 ): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set('apikey', publishableKey);
@@ -30,14 +52,20 @@ export async function apiRequest<T>(
   }
 
   if (guardian) {
-    const session = getStoredGuardianSession();
-    if (!session) throw new Error('Guardian authorization required');
+    let session = getStoredGuardianSession();
+    if (!session && (await renewGuardianSession())) session = getStoredGuardianSession();
+    if (!session) throw new Error('Please sign in with your wallet again to continue.');
     headers.set('X-Guardian-Session', session.token);
   }
 
   const response = await fetch(`${BASE}${path}`, { ...init, headers });
   if (!response.ok) {
     const body = await response.json().catch(() => ({})) as ApiErrorBody;
+    if (guardian && response.status === 401 && !renewed && sessionRenewer) {
+      // Expired or revoked on the server: renew once and retry without dropping the UI.
+      activeGuardianSession = null;
+      if (await renewGuardianSession()) return apiRequest<T>(path, init, guardian, true);
+    }
     if (guardian && (response.status === 401 || response.status === 403)) {
       clearStoredGuardianSession();
     }

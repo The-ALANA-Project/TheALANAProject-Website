@@ -5,6 +5,7 @@ import { ArrowClockwise, Eye, EyeSlash, PencilSimple, PushPin, Trash, X as XIcon
 import { Footer } from '../components/Footer';
 import { Button } from '../components/ui/button';
 import { ParagraphImportPanel } from '../components/admin/ParagraphImportPanel';
+import { AdminShell, NAV } from '../components/admin/AdminShell';
 import { BlogPostsPanel } from '../components/admin/blog/BlogPostsPanel';
 import { Seo } from '../components/Seo';
 import { fetchAllBlogPosts, formatPubDate, type BlogPost } from '../services/blogService';
@@ -1418,33 +1419,9 @@ alter table community_tools add column if not exists author_url text;`}</pre>
 
 // ── Community Panel (wrapper with sub-tabs) ────────────────────────────────
 
-function CommunityPanel() {
-  const [subTab, setSubTab] = useState<CommunitySubTab>('ticker');
-
-  const subTabs: { id: CommunitySubTab; label: string }[] = [
-    { id: 'ticker',  label: 'Ticker' },
-    { id: 'members', label: 'Members' },
-    { id: 'stories', label: 'Stories' },
-    { id: 'tools',   label: 'Tools' },
-  ];
-
+function CommunityPanel({ subTab }: { subTab: CommunitySubTab }) {
   return (
     <div className="space-y-6">
-      <div className="flex gap-0 border-b border-foreground/10">
-        {subTabs.map(t => (
-          <button
-            key={t.id}
-            onClick={() => setSubTab(t.id)}
-            className={`px-4 h-9 font-mono text-[11px] uppercase tracking-widest transition-colors ${
-              subTab === t.id
-                ? 'text-foreground border-b-2 border-foreground -mb-px'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
       {subTab === 'ticker'  && <TickerPanel />}
       {subTab === 'members' && <MembersPanel />}
       {subTab === 'stories' && <StoriesPanel />}
@@ -1703,7 +1680,16 @@ export function AdminPage() {
     authorizeGuardian,
     ensureWeb3,
   } = useAuth();
-  const [activeTab, setActiveTab] = useState<'blog' | 'hub' | 'community'>('blog');
+  const [section, setSection] = useState<string>(() => {
+    const hash = window.location.hash.replace('#', '');
+    return NAV.some(g => g.items.some(i => i.id === hash)) ? hash : 'blog/all';
+  });
+  const [badges, setBadges] = useState<Record<string, number>>({});
+  const selectSection = (id: string) => {
+    setSection(id);
+    window.history.replaceState(null, '', `#${id}`);
+    window.scrollTo({ top: 0 });
+  };
 
   // The wallet runtime is loaded on demand; the Guardian Panel always needs it.
   useEffect(() => { ensureWeb3(); }, [ensureWeb3]);
@@ -1765,51 +1751,23 @@ export function AdminPage() {
     );
   }
 
-  const tabs: { id: typeof activeTab; label: string }[] = [
-    { id: 'blog',      label: 'Blog' },
-    { id: 'hub',       label: 'HUB' },
-    { id: 'community', label: 'Community' },
-  ];
+  const [area, view = ''] = section.split('/');
 
   return (
     <>
       <Seo title="Guardian Panel" path="/admin" noIndex />
-      <div className="w-full max-w-6xl mx-auto px-8 md:px-16 py-16">
-        <div className="space-y-8">
-          {/* Header */}
-          <div>
-            <h2 className="font-sans">Guardian Panel</h2>
-            </div>
-
-          {/* Tabs */}
-          <div className="flex gap-0 border-b border-foreground/20">
-            {tabs.map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-5 h-10 font-mono text-xs uppercase tracking-widest transition-colors ${
-                  activeTab === tab.id
-                    ? 'text-foreground border-b-2 border-accent -mb-px'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Tab content */}
-          {activeTab === 'blog' && (
-            <>
-              <BlogPostsPanel />
-              <ParagraphImportPanel />
-              <BlogCurationPanel />
-            </>
-          )}
-          {activeTab === 'hub' && <HubPanel />}
-          {activeTab === 'community' && <CommunityPanel />}
-        </div>
-      </div>
+      <AdminShell active={section} onSelect={selectSection} badges={badges}>
+        {area === 'blog' && view === 'curation' && <BlogCurationPanel />}
+        {area === 'blog' && view === 'import' && <ParagraphImportPanel />}
+        {area === 'blog' && view !== 'curation' && view !== 'import' && (
+          <BlogPostsPanel
+            filter={view as 'all' | 'in_review' | 'draft' | 'scheduled' | 'published' | 'trash'}
+            onCounts={c => setBadges(prev => (prev['blog/in_review'] === (c.in_review ?? 0) ? prev : { ...prev, 'blog/in_review': c.in_review ?? 0 }))}
+          />
+        )}
+        {area === 'hub' && <HubPanel />}
+        {area === 'community' && <CommunityPanel subTab={view as CommunitySubTab} />}
+      </AdminShell>
       <Footer />
     </>
   );
