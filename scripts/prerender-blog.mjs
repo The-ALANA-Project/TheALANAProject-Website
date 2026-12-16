@@ -22,6 +22,18 @@ const jsonLd = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c')
 const plain = (html) => String(html ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s)
 const absolute = (url) => (!url ? DEFAULT_IMAGE : url.startsWith('/') ? `${SITE}${url}` : url)
+// Link previews: WhatsApp skips images over ~300 KB and most crawlers want explicit dimensions,
+// so crawlers get a 1200 px wide JPEG (about 60 KB) from the gateway instead of the original upload.
+function socialImage(url, width, height) {
+  try {
+    const u = new URL(url)
+    if (!u.hostname.endsWith('mypinata.cloud')) return { src: url }
+    u.searchParams.set('img-width', '1200')
+    u.searchParams.set('img-quality', '82')
+    u.searchParams.set('img-format', 'jpeg')
+    return { src: u.toString(), type: 'image/jpeg', width: 1200, height: width && height ? Math.round((1200 * height) / width) : undefined }
+  } catch { return { src: url } }
+}
 const safeBody = (html) =>
   String(html ?? '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi, '')
 
@@ -43,7 +55,7 @@ async function get(cfg, route) {
 }
 
 // Head tags carry data-rh so react-helmet replaces them cleanly after hydration.
-function headTags({ title, description, canonical, image, type, extra = '' }) {
+function headTags({ title, description, canonical, image, type, extra = '', imageInfo = {} }) {
   const t = esc(title)
   const d = esc(description)
   const i = esc(image)
@@ -56,12 +68,18 @@ function headTags({ title, description, canonical, image, type, extra = '' }) {
     `<meta data-rh="true" property="og:title" content="${t}" />`,
     `<meta data-rh="true" property="og:description" content="${d}" />`,
     `<meta data-rh="true" property="og:image" content="${i}" />`,
+    `<meta data-rh="true" property="og:image:secure_url" content="${i}" />`,
+    imageInfo.type ? `<meta data-rh="true" property="og:image:type" content="${imageInfo.type}" />` : '',
+    imageInfo.width ? `<meta data-rh="true" property="og:image:width" content="${imageInfo.width}" />` : '',
+    imageInfo.height ? `<meta data-rh="true" property="og:image:height" content="${imageInfo.height}" />` : '',
+    `<meta data-rh="true" property="og:image:alt" content="${t}" />`,
     `<meta data-rh="true" property="og:url" content="${esc(canonical)}" />`,
     `<meta data-rh="true" name="twitter:card" content="summary_large_image" />`,
     `<meta data-rh="true" name="twitter:site" content="@alana_xyz" />`,
     `<meta data-rh="true" name="twitter:title" content="${t}" />`,
     `<meta data-rh="true" name="twitter:description" content="${d}" />`,
     `<meta data-rh="true" name="twitter:image" content="${i}" />`,
+    `<meta data-rh="true" name="twitter:image:alt" content="${t}" />`,
     `<link data-rh="true" rel="alternate" type="application/rss+xml" title="${SITE_NAME}" href="${SITE}/rss.xml" />`,
     extra,
   ].join('\n    ')
@@ -112,7 +130,8 @@ async function main() {
     const url = `${SITE}/blog/${p.slug}`
     const title = `${p.seo_title || p.title} | ${SITE_NAME}`
     const description = clip(p.seo_description || p.excerpt || plain(p.body_html) || p.subtitle || BLOG_DESCRIPTION, 160)
-    const image = absolute(p.seo_image_url || p.hero_image_url)
+    const imageInfo = socialImage(absolute(p.seo_image_url || p.hero_image_url), p.hero_image_width, p.hero_image_height)
+    const image = imageInfo.src
     const article = {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -146,7 +165,7 @@ async function main() {
       (p.hero_image_url ? `<img src="${esc(p.hero_image_url)}" alt="" />` : '') +
       `<div>${safeBody(p.body_html)}</div></article></main>`
     await write(path.join(DIST, 'blog', p.slug, 'index.html'),
-      page(template, headTags({ title, description, canonical: url, image, type: 'article', extra }), body))
+      page(template, headTags({ title, description, canonical: url, image, imageInfo, type: 'article', extra }), body))
   }
 
   // Blog index

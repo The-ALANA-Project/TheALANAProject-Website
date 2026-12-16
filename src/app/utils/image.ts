@@ -19,3 +19,8 @@ export function optimizedImageSrcSet(src: string, widths: number[], quality = 80
     .map(width => `${optimizedImageUrl(src, width, quality)} ${width}w`)
     .join(', ');
 }
+
+// The starry backdrop is shown dimmed with a blend mode, so a light, small version is indistinguishable
+// from the original (4 MB PNG) and about a third the size of the old 1920 px file.
+const STARRY_SOURCE = 'https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafybeido2glqw574c5kxquhgythghbnchqibzbvvr6exxshlfve5ldsnd4';
+export const starryBackgroundUrl = () => optimizedImageUrl(STARRY_SOURCE, 1440, 40);

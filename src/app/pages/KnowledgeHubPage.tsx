@@ -16,7 +16,7 @@ import { HeroScrambleHeading } from '../components/HeroScrambleHeading';
 import { siteConfig } from '../config/site';
 import { Button } from '../components/ui/button';
 import { useHeroIntroSequence } from '../hooks/useHeroIntroSequence';
-import { optimizedImageSrcSet, optimizedImageUrl } from '../utils/image';
+import { optimizedImageSrcSet, optimizedImageUrl, starryBackgroundUrl } from '../utils/image';
 
 // ── Shaders ───────────────────────────────────────────────────────────────────
 const AdvancedLensShader = {
@@ -727,7 +727,7 @@ export function KnowledgeHubPage() {
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105"
             style={{
-              backgroundImage: `url(${optimizedImageUrl('https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafybeido2glqw574c5kxquhgythghbnchqibzbvvr6exxshlfve5ldsnd4', 1920)})`,
+              backgroundImage: `url(${starryBackgroundUrl()})`,
               mixBlendMode: 'luminosity',
               opacity: 0.6,
             }}

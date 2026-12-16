@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router';
 import { Footer } from '../components/Footer';
 import { Seo } from '../components/Seo';
 import { BlogSubscribePanel } from '../components/BlogSubscribePanel';
+import { BlogBeamReveal } from '../components/BlogBeamReveal';
 import { ShareBar } from '../components/ShareBar';
 import { hydrateArticle } from '../blog/hydrateArticle';
 import { optimizedImageUrl, optimizedImageSrcSet } from '../utils/image';
@@ -137,7 +138,7 @@ export function BlogArticlePage() {
         )}
 
         {!loading && post && (
-          <>
+          <BlogBeamReveal>
             <button
               onClick={() => navigate('/blog')}
               className="inline-flex items-center justify-center px-6 h-11 font-sans text-sm font-medium bg-accent text-[#262424] backdrop-blur-sm border border-accent shadow-lg rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] transition-all duration-300 hover:bg-[#262424] hover:text-accent hover:border-accent mb-10"
@@ -180,7 +181,7 @@ export function BlogArticlePage() {
             </h1>
 
             {/* Author / meta strip */}
-            <div className="flex items-center gap-3 mb-10 pb-8 border-b border-foreground">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-4 mb-10 pb-8 border-b border-foreground">
               <AuthorAvatar name={post.author} avatarUrl={post.authorAvatarUrl} size="lg" />
               <div>
                 <p className="font-sans font-medium text-sm">{post.author}</p>
@@ -202,6 +203,9 @@ export function BlogArticlePage() {
                     </>
                   )}
                 </p>
+              </div>
+              <div className="w-full md:ml-auto md:w-auto">
+                <ShareBar slug={post.slug} title={post.title} compact />
               </div>
             </div>
 
@@ -396,7 +400,7 @@ export function BlogArticlePage() {
               </div>
             )}
 
-          </>
+          </BlogBeamReveal>
         )}
       </div>
 

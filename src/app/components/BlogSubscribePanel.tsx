@@ -1,5 +1,6 @@
+import { useEffect, useRef, useState } from "react"
 import { NewsletterSignup } from "./NewsletterSignup"
-import { optimizedImageUrl } from "../utils/image"
+import { starryBackgroundUrl } from "../utils/image"
 
 // Scrolls to the sign-up form at the bottom of the blog.
 export function scrollToSubscribe() {
@@ -7,15 +8,23 @@ export function scrollToSubscribe() {
 }
 
 export function BlogSubscribePanel() {
-  const starryBackground =
-    "https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafybeido2glqw574c5kxquhgythghbnchqibzbvvr6exxshlfve5ldsnd4"
+  // The large starry background loads only once the panel is about to come into view.
+  const ref = useRef<HTMLElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: "600px 0px" })
+    io.observe(node)
+    return () => io.disconnect()
+  }, [])
 
   return (
-    <aside id="subscribe" className="group relative min-h-[35vh] w-full overflow-hidden bg-accent">
+    <aside ref={ref} id="subscribe" className="group relative min-h-[35vh] w-full overflow-hidden bg-accent">
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105"
         style={{
-          backgroundImage: `url(${optimizedImageUrl(starryBackground, 1920)})`,
+          backgroundImage: near ? `url(${starryBackgroundUrl()})` : undefined,
           mixBlendMode: "luminosity",
           opacity: 0.6,
         }}

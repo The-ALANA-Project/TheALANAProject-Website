@@ -7,7 +7,7 @@ import {
 const SITE = 'https://the-alana-project.xyz';
 
 // Share links for an article. Always shares the public address, never the preview or draft origin.
-export function ShareBar({ slug, title, label = 'Share' }: { slug: string; title: string; label?: string }) {
+export function ShareBar({ slug, title, label = 'Share', compact = false }: { slug: string; title: string; label?: string; compact?: boolean }) {
   const [copied, setCopied] = useState(false);
   const url = `${SITE}/blog/${slug}`;
   const u = encodeURIComponent(url);
@@ -34,22 +34,23 @@ export function ShareBar({ slug, title, label = 'Share' }: { slug: string; title
     }
   }
 
+  const size = compact ? 'h-9 w-9' : 'h-10 w-10';
   const btn =
-    'group relative flex h-10 w-10 items-center justify-center rounded-[4px] border border-foreground/40 transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground';
+    `group relative flex ${size} items-center justify-center rounded-[4px] border border-foreground/40 transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground`;
   const tip =
     'pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-[4px] bg-foreground px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-background opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100';
 
   return (
     <div className="flex flex-wrap items-center gap-2" role="group" aria-label={label}>
-      <span className="mr-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{label}</span>
+      {!compact && <span className="mr-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{label}</span>}
       {targets.map(({ name, href, Icon }) => (
         <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${name}`} className={btn}>
-          <Icon size={18} />
+          <Icon size={compact ? 16 : 18} />
           <span className={tip}>{name}</span>
         </a>
       ))}
       <button type="button" onClick={copy} aria-label="Copy link" className={btn}>
-        {copied ? <Check size={18} /> : <LinkSimple size={18} />}
+        {copied ? <Check size={compact ? 16 : 18} /> : <LinkSimple size={compact ? 16 : 18} />}
         <span className={tip}>{copied ? 'Copied' : 'Copy link'}</span>
       </button>
     </div>

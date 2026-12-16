@@ -1,7 +1,8 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router';
 import { Search, RefreshCw } from 'lucide-react';
 import { Footer } from '../components/Footer';
+import { BlogBeamReveal } from '../components/BlogBeamReveal';
 import { Seo } from '../components/Seo';
 import { BlogSubscribePanel } from '../components/BlogSubscribePanel';
 import { SubscribeModal, SUBSCRIBE_SEEN_KEY } from '../components/SubscribeModal';
@@ -179,6 +180,11 @@ function BlogSkeleton() {
   );
 }
 
+// Layers: the featured image first, then the grid a few cards at a time as the reader scrolls.
+const BATCH = 6;
+// An intentional pause so the sign-up popup does not interrupt a first read.
+const SUBSCRIBE_DELAY_MS = 60_000;
+
 // ── Page ──────────────────────────────────────────────────────────────────
 export function BlogPage() {
   const cached = useMemo(() => getCachedBlogPosts(), []);
@@ -188,13 +194,15 @@ export function BlogPage() {
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [subscribeOpen, setSubscribeOpen] = useState(false);
+  const [visible, setVisible] = useState(BATCH);
+  const sentinel = useRef<HTMLDivElement>(null);
 
   // First-time visitors get the sign-up popup shortly after the page appears.
   useEffect(() => {
     let seen = true;
     try { seen = localStorage.getItem(SUBSCRIBE_SEEN_KEY) !== null; } catch { /* storage unavailable: do not nag */ }
     if (seen) return;
-    const t = setTimeout(() => setSubscribeOpen(true), 2500);
+    const t = setTimeout(() => setSubscribeOpen(true), SUBSCRIBE_DELAY_MS);
     return () => clearTimeout(t);
   }, []);
 
@@ -238,6 +246,21 @@ export function BlogPage() {
     );
   }, [rest, searchQuery]);
 
+  // New search: start from the first batch again.
+  useEffect(() => { setVisible(BATCH); }, [searchQuery]);
+
+  // Reveal the next batch shortly before the reader reaches the end of the list.
+  const hasMore = visible < filteredRest.length;
+  useEffect(() => {
+    const node = sentinel.current;
+    if (!node || !hasMore) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) setVisible(v => v + BATCH);
+    }, { rootMargin: '400px 0px' });
+    io.observe(node);
+    return () => io.disconnect();
+  }, [hasMore, visible]);
+
   const showHeroImage = !!featured && !!featured.imageUrl;
   return (
     <>
@@ -264,7 +287,7 @@ export function BlogPage() {
       )}
 
       {!loading && !error && (
-        <>
+        <BlogBeamReveal>
           {showHeroImage && (
             <div className="px-8 md:px-16 max-w-6xl mx-auto pt-10">
               <Link to={`/blog/${featured!.slug}`} tabIndex={-1} aria-hidden className="block overflow-hidden rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] border border-foreground">
@@ -310,9 +333,9 @@ export function BlogPage() {
                     {filteredRest.length > 0 ? (
                       <>
                         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                          {filteredRest.map((post) => <BlogCard key={post.guid} post={post} />)}
+                          {filteredRest.slice(0, visible).map((post) => <BlogCard key={post.guid} post={post} />)}
                         </div>
-
+                        {hasMore && <div ref={sentinel} className="h-px" aria-hidden="true" />}
                       </>
                     ) : (
                       <p className="font-mono text-sm text-muted-foreground py-10">No articles match your search.</p>
@@ -325,7 +348,7 @@ export function BlogPage() {
             )}
           </div>
           <BlogSubscribePanel />
-        </>
+        </BlogBeamReveal>
       )}
 
       <SubscribeModal open={subscribeOpen} onClose={closeSubscribe} />
