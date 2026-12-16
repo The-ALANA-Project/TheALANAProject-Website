@@ -12,6 +12,8 @@ export interface PostSummary {
   hero_image_url: string | null;
   tags: string[] | null;
   author_name: string | null;
+  author_avatar_url?: string | null;
+  writer_ids?: string[] | null;
   status: PostStatus;
   published_at: string | null;
   scheduled_for: string | null;
@@ -43,6 +45,7 @@ export interface PostDraftInput {
   body_html: string;
   tags: string[];
   author_name: string;
+  writer_ids?: string[];
   hero_image_url: string | null;
   hero_image_width: number | null;
   hero_image_height: number | null;
@@ -58,8 +61,15 @@ export interface UploadedMedia { id: string; cid: string; url: string; width: nu
 const post = <T,>(path: string, body: unknown) =>
   apiRequest<{ data: T }>(path, { method: 'POST', body: JSON.stringify(body) }, true).then(r => r.data);
 
+// A scheduled post whose time has passed is already live, even before the server
+// has flipped its status.
+const effective = (p: PostSummary): PostSummary =>
+  p.status === 'scheduled' && p.scheduled_for && Date.parse(p.scheduled_for) <= Date.now()
+    ? { ...p, status: 'published' }
+    : p;
+
 export const listPosts = (trash = false) =>
-  apiRequest<{ data: PostSummary[] }>(`/admin/posts${trash ? '?trash=1' : ''}`, {}, true).then(r => r.data);
+  apiRequest<{ data: PostSummary[] }>(`/admin/posts${trash ? '?trash=1' : ''}`, {}, true).then(r => r.data.map(effective));
 
 export const getPost = (id: string) =>
   apiRequest<{ data: PostFull }>(`/admin/posts/${encodeURIComponent(id)}`, {}, true).then(r => r.data);
@@ -80,3 +90,13 @@ export async function uploadBlogMedia(blob: Blob, width: number | null, height: 
   const res = await apiRequest<{ data: UploadedMedia }>('/admin/media/upload', { method: 'POST', body }, true);
   return res.data;
 }
+
+export interface Writer { id: string; name: string; avatar_url: string | null; created_at: string }
+
+export const listWriters = () =>
+  apiRequest<{ data: Writer[] }>('/admin/writers', {}, true).then(r => r.data);
+
+export const saveWriter = (input: { id?: string | null; name: string; avatar_url: string | null }) =>
+  post<Writer>('/admin/writers/save', input);
+
+export const deleteWriter = (id: string) => post<{ deleted: boolean }>('/admin/writers/delete', { id });

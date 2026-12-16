@@ -6,12 +6,14 @@ import { CalendarBlank, CaretDown, DotsThree, FloppyDisk, Gear, ImageSquare, Pap
 import { askConfirm, askText, setAdminUi } from '../adminUiState';
 import { blogEditorExtensions } from '../../../blog/editorExtensions';
 import {
-  getPost, postAction, savePost, setPostStatus, uploadBlogMedia,
-  type PostFull, type PostStatus,
+  getPost, listWriters, postAction, savePost, setPostStatus, uploadBlogMedia,
+  type PostFull, type PostStatus, type Writer,
 } from '../../../services/blogAdminService';
+import { DateTimePicker } from './DateTimePicker';
 import { EditorToolbar } from './EditorToolbar';
+import { WriterPicker } from './WriterPicker';
 import { editorCss } from './editorStyles';
-import { IMAGE_ACCEPT, prepareImage } from './prepareImage';
+import { IMAGE_ACCEPT, prepareCover, prepareImage, type PreparedImage } from './prepareImage';
 
 const BUTTON =
   'font-mono text-xs px-4 py-2 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] hover:bg-[#262424] hover:text-accent hover:border-accent transition-colors disabled:opacity-50 disabled:pointer-events-none';
@@ -103,7 +105,10 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
   const [subtitle, setSubtitle] = useState(initial?.subtitle ?? '');
   const [slug, setSlug] = useState(initial?.slug ?? '');
   const [slugTouched, setSlugTouched] = useState(Boolean(initial));
-  const [author, setAuthor] = useState(initial?.author_name ?? 'ALANA');
+  const [author] = useState(initial?.author_name ?? 'ALANA');
+  const [writers, setWriters] = useState<Writer[]>([]);
+  const [writerIds, setWriterIds] = useState<string[]>(initial?.writer_ids ?? []);
+  const writersReady = useRef(false);
   const [tags, setTags] = useState((initial?.tags ?? []).join(', '));
   const [hero, setHero] = useState({
     url: initial?.hero_image_url ?? '', width: initial?.hero_image_width ?? null, height: initial?.hero_image_height ?? null,
@@ -127,6 +132,20 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    listWriters().then(list => {
+      setWriters(list);
+      // Older posts only have a name: pre-select the matching writers.
+      if (!writersReady.current && writerIds.length === 0 && initial?.author_name) {
+        const names = initial.author_name.split(/,|&| and /i).map(n => n.trim().toLowerCase()).filter(Boolean);
+        const ids = names.map(n => list.find(w => w.name.toLowerCase() === n)?.id).filter(Boolean) as string[];
+        if (ids.length === names.length) setWriterIds(ids);
+      }
+      writersReady.current = true;
+    }).catch(() => { /* the picker simply stays empty */ });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => { setAdminUi({ dirty }); return () => setAdminUi({ dirty: false }); }, [dirty]);
   useEffect(() => {
     if (!menuOpen) return;
@@ -135,10 +154,10 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     return () => document.removeEventListener('mousedown', close);
   }, [menuOpen]);
 
-  const uploadImage = useCallback(async (file: File) => {
+  const uploadImage = useCallback(async (file: File, prepare: (f: File) => Promise<PreparedImage> = prepareImage) => {
     setUploading(true);
     try {
-      const prepared = await prepareImage(file);
+      const prepared = await prepare(file);
       const media = await uploadBlogMedia(prepared.blob, prepared.width, prepared.height);
       return { url: media.url, width: media.width ?? prepared.width, height: media.height ?? prepared.height };
     } finally {
@@ -201,7 +220,10 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
       body_json: editor.getJSON(),
       body_html: editor.getHTML(),
       tags: tagList,
-      author_name: author || 'ALANA',
+      author_name: writers.length && writerIds.length
+        ? writerIds.map(id => writers.find(w => w.id === id)?.name).filter(Boolean).join(', ')
+        : author || 'ALANA',
+      writer_ids: writerIds,
       hero_image_url: hero.url || null,
       hero_image_width: hero.url ? hero.width : null,
       hero_image_height: hero.url ? hero.height : null,
@@ -264,7 +286,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
   async function pickHero(file: File) {
     try {
-      const img = await uploadImage(file);
+      const img = await uploadImage(file, prepareCover);
       setHero({ url: img.url, width: img.width, height: img.height });
       touch();
     } catch (e) {
@@ -332,8 +354,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
             <p className="font-mono text-[10px] text-muted-foreground mt-1">/blog/{slug || '…'}</p>
           </div>
           <div>
-            <label className={LABEL}>Author</label>
-            <input className={FIELD} value={author} onChange={e => { setAuthor(e.target.value); touch(); }} />
+            <label className={LABEL}>Writers</label>
+            <WriterPicker writers={writers} selected={writerIds} onChange={ids => { setWriterIds(ids); touch(); }} legacyName={initial?.author_name ?? undefined} />
           </div>
           <div>
             <label className={LABEL}>Tags (comma separated)</label>
@@ -341,7 +363,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
           </div>
           <div>
             <label className={LABEL}>Publish date</label>
-            <input type="datetime-local" className={FIELD} value={publishedAt} onChange={e => { setPublishedAt(e.target.value); touch(); }} />
+            <DateTimePicker value={publishedAt} onChange={v => { setPublishedAt(v); touch(); }} placeholder="Defaults to the moment of publishing" />
             <p className="font-mono text-[10px] text-muted-foreground mt-1">Leave empty to use the moment of publishing.</p>
           </div>
           <label className="flex items-center gap-2 font-mono text-xs">
@@ -371,7 +393,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
       {panel === 'schedule' && (
         <div className="border-b border-foreground py-6 max-w-md space-y-4">
           <h4 className={LABEL}>Schedule</h4>
-          <input type="datetime-local" className={FIELD} value={scheduleAt} onChange={e => setScheduleAt(e.target.value)} />
+          <DateTimePicker value={scheduleAt} onChange={setScheduleAt} placeholder="Pick a date and time" />
           <button className={BUTTON} disabled={disabled || !canSave || !scheduleAt || status === 'published'}
             onClick={() => changeStatus('scheduled', 'Scheduled')}>
             {status === 'scheduled' ? 'Reschedule' : 'Schedule publishing'}

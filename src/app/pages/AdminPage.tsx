@@ -6,6 +6,7 @@ import { Footer } from '../components/Footer';
 import { Button } from '../components/ui/button';
 import { ParagraphImportPanel } from '../components/admin/ParagraphImportPanel';
 import { AdminShell, NAV, labelFor } from '../components/admin/AdminShell';
+import { WritersPanel } from '../components/admin/blog/WritersPanel';
 import { BlogPostsPanel } from '../components/admin/blog/BlogPostsPanel';
 import { Seo } from '../components/Seo';
 import { fetchBlogPosts, fetchAllBlogPosts, formatPubDate, type BlogPost } from '../services/blogService';
@@ -1475,6 +1476,7 @@ function ComingSoonPanel({ title, description }: { title: string; description: s
 }
 
 const VIEW_HINTS: Record<string, string> = {
+  'blog/writers': 'Handles and avatars used for bylines. Pick them in the article editor.',
   'blog/import': 'One-time tool to copy archived Paragraph articles into the new blog.',
   'hub/webinars': 'Webinars shown on the HUB page.',
   'community/ticker': 'Messages in the community ticker.',
@@ -1584,7 +1586,8 @@ export function AdminPage() {
       <AdminShell active={section} onSelect={selectSection} badges={badges}>
         <ViewHeader section={section} />
         {area === 'blog' && view === 'import' && <ParagraphImportPanel />}
-        {area === 'blog' && view !== 'import' && (
+        {area === 'blog' && view === 'writers' && <WritersPanel />}
+        {area === 'blog' && view !== 'import' && view !== 'writers' && (
           <BlogPostsPanel
             key={`${view}-${navNonce}`}
             creating={view === 'new'}

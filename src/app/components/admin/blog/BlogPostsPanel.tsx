@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { ArrowCounterClockwise, Eye, EyeSlash, PencilSimple, Star } from '@phosphor-icons/react';
 import { askConfirm, setAdminUi } from '../adminUiState';
 import {
   listPosts, postAction, setPostStatus, type PostStatus, type PostSummary,
@@ -37,6 +38,21 @@ const TITLES: Record<Filter, { title: string; hint: string }> = {
   published: { title: 'Published', hint: 'Live on the blog.' },
   trash: { title: 'Trash', hint: 'Restore a post to bring it back as a draft.' },
 };
+
+function IconBtn({ label, onClick, disabled, active = false, children }: {
+  label: string; onClick: () => void; disabled?: boolean; active?: boolean; children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button" title={label} aria-label={label} disabled={disabled} onClick={onClick}
+      className={`flex h-8 w-8 items-center justify-center rounded-[4px] transition-colors disabled:opacity-40 ${
+        active ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
+      } hover:bg-foreground/10`}
+    >
+      {children}
+    </button>
+  );
+}
 
 export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onDone }: {
   filter?: Filter; onCounts?: (c: Record<string, number>) => void; creating?: boolean; onDone?: () => void;
@@ -153,34 +169,52 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
                 {p.arweave_tx_id && ' · archived'}
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              {p.is_hero && <span className="font-mono text-[10px] uppercase tracking-widest text-accent">Featured</span>}
-              <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-foreground rounded-[4px]">
-                {STATUS_LABEL[p.status]}
-              </span>
+            <div className="flex items-center gap-1">
+              {p.status !== 'published' && (
+                <span className="mr-2 font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-foreground rounded-[4px]">
+                  {STATUS_LABEL[p.status]}
+                </span>
+              )}
               {p.deleted_at ? (
-                <button className={SMALL} disabled={busyId === p.id} onClick={() => act(p.id, () => postAction(p.id, 'restore'), 'Restored as draft')}>Restore</button>
+                <IconBtn label="Restore as draft" disabled={busyId === p.id} onClick={() => act(p.id, () => postAction(p.id, 'restore'), 'Restored as draft')}>
+                  <ArrowCounterClockwise size={18} />
+                </IconBtn>
               ) : (
                 <>
-                  {p.status === 'in_review' && (
-                    <button className={SMALL} disabled={busyId === p.id}
-                      onClick={async () => (await askConfirm(`Publish "${p.title}" now?`, 'Publish')) && act(p.id, () => setPostStatus(p.id, 'published'), 'Published')}>
-                      Approve
-                    </button>
-                  )}
                   {p.status === 'published' && (
                     <>
-                      <button className={SMALL} disabled={busyId === p.id}
-                        onClick={() => act(p.id, () => postAction(p.id, p.is_hero ? 'clearHero' : 'setHero'), p.is_hero ? 'Removed from featured' : 'Set as the featured post')}>
-                        {p.is_hero ? 'Unfeature' : 'Feature'}
-                      </button>
-                      <button className={SMALL} disabled={busyId === p.id}
-                        onClick={() => act(p.id, () => postAction(p.id, p.visible ? 'hide' : 'show'), p.visible ? 'Hidden from the blog' : 'Visible on the blog')}>
-                        {p.visible ? 'Hide' : 'Show'}
-                      </button>
+                      <IconBtn
+                        label={p.is_hero ? 'Featured: click to unfeature' : 'Feature this post'}
+                        active={p.is_hero} disabled={busyId === p.id}
+                        onClick={() => act(p.id, () => postAction(p.id, p.is_hero ? 'clearHero' : 'setHero'), p.is_hero ? 'Removed from featured' : 'Set as the featured post')}
+                      >
+                        <Star size={18} weight={p.is_hero ? 'fill' : 'regular'} />
+                      </IconBtn>
+                      <IconBtn
+                        label={p.visible ? 'Visible: click to hide' : 'Hidden: click to show'}
+                        active={!p.visible} disabled={busyId === p.id}
+                        onClick={() => act(p.id, () => postAction(p.id, p.visible ? 'hide' : 'show'), p.visible ? 'Hidden from the blog' : 'Visible on the blog')}
+                      >
+                        {p.visible ? <Eye size={18} /> : <EyeSlash size={18} />}
+                      </IconBtn>
                     </>
                   )}
-                  <button className={SMALL} onClick={() => setEditing({ id: p.id })}>Edit</button>
+                  <IconBtn label="Edit" onClick={() => setEditing({ id: p.id })}><PencilSimple size={18} /></IconBtn>
+                  <input
+                    type="checkbox"
+                    className="ml-2 h-4 w-4 accent-[#262424]"
+                    checked={p.status === 'published'}
+                    disabled={busyId === p.id}
+                    title={p.status === 'published' ? 'Published: untick to move back to draft' : 'Tick to publish now'}
+                    aria-label="Published"
+                    onChange={async e => {
+                      if (e.target.checked) {
+                        if (await askConfirm(`Publish "${p.title}" now?`, 'Publish')) await act(p.id, () => setPostStatus(p.id, 'published'), 'Published');
+                      } else if (await askConfirm(`Move "${p.title}" back to draft? It will disappear from the public blog.`, 'Move to draft')) {
+                        await act(p.id, () => setPostStatus(p.id, 'draft'), 'Moved to draft');
+                      }
+                    }}
+                  />
                 </>
               )}
             </div>

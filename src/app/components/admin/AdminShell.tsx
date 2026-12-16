@@ -15,6 +15,7 @@ export const NAV: NavGroup[] = [
       { id: 'blog/in_review', label: 'Review queue' },
       { id: 'blog/scheduled', label: 'Scheduled' },
       { id: 'blog/trash', label: 'Trash' },
+      { id: 'blog/writers', label: 'Writers' },
       { id: 'blog/import', label: 'Paragraph import' },
     ],
   },

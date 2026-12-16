@@ -34,7 +34,7 @@ const INGEST_MAX_BYTES = 25 * 1024 * 1024;
 const ARWEAVE_TX_RE = /^[A-Za-z0-9_-]{43}$/;
 
 const LIST_FIELDS =
-  "id,slug,title,subtitle,hero_image_url,hero_image_width,hero_image_height,tags,author_name,author_avatar_url,status,published_at,scheduled_for,is_hero,visible,display_order,created_by,arweave_tx_id,arweave_version,deleted_at,created_at,updated_at";
+  "id,slug,title,subtitle,hero_image_url,hero_image_width,hero_image_height,tags,author_name,author_avatar_url,writer_ids,status,published_at,scheduled_for,is_hero,visible,display_order,created_by,arweave_tx_id,arweave_version,deleted_at,created_at,updated_at";
 const PUBLIC_LIST_FIELDS =
   "id,paragraph_id,excerpt,reading_time_min,slug,title,subtitle,hero_image_url,hero_image_width,hero_image_height,tags,author_name,author_avatar_url,published_at,is_hero,visible,display_order,arweave_tx_id,updated_at";
 const FULL_FIELDS = `${LIST_FIELDS},body_json,body_html,seo_title,seo_description,seo_image_url,content_hash,arweave_archived_at`;
@@ -131,6 +131,33 @@ export function registerBlogRoutes(deps: BlogDeps) {
     (globalThis as any).EdgeRuntime?.waitUntil?.(request);
   }
 
+
+  // Bylines come from the writers directory so naming stays consistent.
+  async function authorFromWriters(ids: string[]): Promise<{ author_name: string; author_avatar_url: string | null } | null> {
+    if (ids.length === 0) return null;
+    const found = await supabase.from("blog_writers").select("id,name,avatar_url").in("id", ids);
+    if (found.error || !found.data?.length) return null;
+    const byId = new Map<string, { name: string; avatar_url: string | null }>(
+      found.data.map((w: any) => [w.id, w]),
+    );
+    const ordered = ids.map((id) => byId.get(id)).filter(Boolean) as { name: string; avatar_url: string | null }[];
+    if (ordered.length === 0) return null;
+    return { author_name: ordered.map((w) => w.name).join(", "), author_avatar_url: ordered[0].avatar_url };
+  }
+
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+
+  // A scheduled post whose time has passed is live. Flip its status so the admin
+  // lists show it as published, and rebuild the static pages once.
+  async function promoteDuePosts() {
+    const due = await supabase.from("posts")
+      .update({ status: "published", scheduled_for: null })
+      .eq("status", "scheduled").lte("scheduled_for", new Date().toISOString()).is("deleted_at", null)
+      .select("slug");
+    if (!due.error && (due.data?.length ?? 0) > 0) triggerBuild(`scheduled post went live: ${due.data![0].slug}`);
+  }
+
   const publicFilter = (query: any) =>
     query
       .is("deleted_at", null)
@@ -139,6 +166,7 @@ export function registerBlogRoutes(deps: BlogDeps) {
 
   // ---------- Public reads (registered before the generic /public/:resource route)
   app.get(`${P}/public/posts`, async (c: any) => {
+    await promoteDuePosts();
     const { data, error } = await publicFilter(
       supabase.from("posts").select(PUBLIC_LIST_FIELDS),
     ).order("published_at", { ascending: false });
@@ -148,6 +176,7 @@ export function registerBlogRoutes(deps: BlogDeps) {
   });
 
   app.get(`${P}/public/posts/:slug`, async (c: any) => {
+    await promoteDuePosts();
     const { data, error } = await publicFilter(
       supabase.from("posts").select(PUBLIC_FULL_FIELDS).eq("slug", c.req.param("slug")),
     ).maybeSingle();
@@ -157,10 +186,80 @@ export function registerBlogRoutes(deps: BlogDeps) {
     return c.json({ data });
   });
 
+
+  // ---------- Writers directory
+  app.get(`${P}/admin/writers`, async (c: any) => {
+    const member = await requireMember(c);
+    if (!member) return jsonError(c, 401, "Session is invalid or expired");
+    const { data, error } = await supabase.from("blog_writers")
+      .select("id,name,avatar_url,created_at").order("name", { ascending: true });
+    if (error) return jsonError(c, 500, "Unable to load writers");
+    return c.json({ data: data ?? [] });
+  });
+
+  app.post(`${P}/admin/writers/save`, async (c: any) => {
+    const requestId = crypto.randomUUID();
+    const member = await requireMember(c);
+    if (!member || member.role !== "guardian") return jsonError(c, 401, "Guardian session is invalid or expired");
+    if (!(await enforceRateLimit(member.walletAddress, "write.writers", 40))) return jsonError(c, 429, "Too many changes");
+    const wallet = member.walletAddress.toLowerCase();
+    const body = await c.req.json().catch(() => ({}));
+    const id = typeof body.id === "string" && UUID_RE.test(body.id) ? body.id : null;
+    try {
+      const name = cleanText(body.name, 80);
+      if (!name) throw new Error("A handle is required");
+      const row = { name, avatar_url: cleanUrl(body.avatar_url), updated_at: new Date().toISOString() };
+      const result = id
+        ? await supabase.from("blog_writers").update(row).eq("id", id).select("id,name,avatar_url,created_at").single()
+        : await supabase.from("blog_writers").insert(row).select("id,name,avatar_url,created_at").single();
+      if (result.error) {
+        throw new Error(result.error.code === "23505" ? "A writer with that handle already exists" : "Unable to save writer");
+      }
+      // Renames and new avatars flow into every post that credits this writer.
+      if (id) {
+        const posts = await supabase.from("posts").select("id,writer_ids").contains("writer_ids", [id]);
+        for (const post of posts.data ?? []) {
+          const author = await authorFromWriters(post.writer_ids ?? []);
+          if (author) await supabase.from("posts").update(author).eq("id", post.id);
+        }
+        if ((posts.data ?? []).length > 0) triggerBuild(`writer ${name} updated`);
+      }
+      await audit(wallet, id ? "update" : "create", "writers", result.data.id, true, requestId);
+      return c.json({ data: result.data });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to save writer";
+      await audit(wallet, "save", "writers", id ?? "new", false, requestId, message);
+      return jsonError(c, 400, message);
+    }
+  });
+
+  app.post(`${P}/admin/writers/delete`, async (c: any) => {
+    const requestId = crypto.randomUUID();
+    const member = await requireMember(c);
+    if (!member || member.role !== "guardian") return jsonError(c, 401, "Guardian session is invalid or expired");
+    const wallet = member.walletAddress.toLowerCase();
+    const body = await c.req.json().catch(() => ({}));
+    const id = typeof body.id === "string" && UUID_RE.test(body.id) ? body.id : null;
+    try {
+      if (!id) throw new Error("Missing writer ID");
+      const used = await supabase.from("posts").select("id", { count: "exact", head: true }).contains("writer_ids", [id]);
+      if ((used.count ?? 0) > 0) throw new Error(`This writer is credited on ${used.count} post(s). Change those posts first.`);
+      const result = await supabase.from("blog_writers").delete().eq("id", id);
+      if (result.error) throw new Error("Unable to delete writer");
+      await audit(wallet, "delete", "writers", id, true, requestId);
+      return c.json({ data: { deleted: true } });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to delete writer";
+      await audit(wallet, "delete", "writers", id ?? "unknown", false, requestId, message);
+      return jsonError(c, 400, message);
+    }
+  });
+
   // ---------- Admin reads
   app.get(`${P}/admin/posts`, async (c: any) => {
     const member = await requireMember(c);
     if (!member) return jsonError(c, 401, "Session is invalid or expired");
+    await promoteDuePosts();
     if (!(await enforceRateLimit(member.walletAddress, "read.posts", 120))) {
       return jsonError(c, 429, "Too many requests");
     }
@@ -251,6 +350,18 @@ export function registerBlogRoutes(deps: BlogDeps) {
         seo_image_url: cleanUrl(body.seo_image_url),
         updated_by: wallet,
       };
+
+      if (Array.isArray(body.writer_ids)) {
+        const ids = body.writer_ids.filter((v: unknown): v is string => typeof v === "string" && UUID_RE.test(v)).slice(0, 8);
+        const author = await authorFromWriters(ids);
+        if (author) {
+          row.writer_ids = ids;
+          row.author_name = author.author_name;
+          row.author_avatar_url = author.author_avatar_url;
+        } else if (ids.length === 0) {
+          row.writer_ids = [];
+        }
+      }
 
       if (member.role === "guardian") {
         if (typeof body.visible === "boolean") row.visible = body.visible;
