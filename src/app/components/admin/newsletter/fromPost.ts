@@ -17,7 +17,7 @@ const todayLabel = () => new Date().toLocaleDateString('en-GB', { day: 'numeric'
 
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** The newsletter version of a post: teaser plus a READ NOW button that links to the article. */
+/** The newsletter version of a post: teaser plus a Read Now button that links to the article. */
 export function issueFromPost(post: PostFull): IssueFields {
   const teaser = firstSentences(post.body_html ?? '');
   return {

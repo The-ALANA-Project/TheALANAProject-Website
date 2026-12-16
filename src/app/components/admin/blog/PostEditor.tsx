@@ -256,7 +256,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
   }
 
   // Opens the newsletter version of this post: title, subtitle, first five sentences and a
-  // READ NOW button that links to the article. An existing draft for the post is reused.
+  // Read Now button that links to the article. An existing draft for the post is reused.
   const draftNewsletter = () => run('Newsletter', async () => {
     const saved = await save();
     const existing = (await listIssues()).find(i => i.post_id === saved.id && i.status === 'draft');
@@ -266,7 +266,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
       return;
     }
     const issue = await saveIssue(issueFromPost(saved));
-    if (saved.status !== 'published') toast.message('Remember to publish the post before you send the newsletter, so the READ NOW button works.');
+    if (saved.status !== 'published') toast.message('Remember to publish the post before you send the newsletter, so the Read Now button works.');
     navigateAdmin('newsletter/issues', issue.id);
   });
 

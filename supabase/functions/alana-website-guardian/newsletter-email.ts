@@ -249,7 +249,7 @@ export function renderNewsletter(issue: EmailIssue, unsubscribeUrl: string | nul
 <tr><td style="padding:28px 48px 0;"><div style="border-top:1px solid ${INK};font-size:0;line-height:0;">&nbsp;</div></td></tr>
 <tr><td style="padding:32px 48px 8px;">${body}</td></tr>
 ${issue.cta_url && !hasButton
-    ? `<tr><td style="padding:8px 48px 44px;"><a href="${esc(issue.cta_url)}" style="${BUTTON}">READ NOW</a></td></tr>`
+    ? `<tr><td style="padding:8px 48px 44px;"><a href="${esc(issue.cta_url)}" style="${BUTTON}">Read Now</a></td></tr>`
     : `<tr><td style="padding:0 48px 32px;font-size:0;line-height:0;">&nbsp;</td></tr>`}`;
 
   const html = shell({
@@ -265,7 +265,7 @@ ${issue.cta_url && !hasButton
     meta,
     "",
     textFromHtml(body),
-    issue.cta_url && !hasButton ? `\nREAD NOW: ${issue.cta_url}` : "",
+    issue.cta_url && !hasButton ? `\nRead Now: ${issue.cta_url}` : "",
     "",
     "---",
     SOCIALS.map(([l, h]) => `${l}: ${h}`).join("\n"),

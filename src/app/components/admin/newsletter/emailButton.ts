@@ -1,7 +1,7 @@
 import { Node } from '@tiptap/core';
 
 export const BUTTON_MARKER = 'data-email-button';
-export const DEFAULT_BUTTON_LABEL = 'READ NOW';
+export const DEFAULT_BUTTON_LABEL = 'Read Now';
 
 // The button is a normal block inside the newsletter text: it can sit anywhere,
 // be deleted, and be followed by more text. The server turns it into a styled email button.

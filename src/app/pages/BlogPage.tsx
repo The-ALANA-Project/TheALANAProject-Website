@@ -3,8 +3,8 @@ import { Link } from 'react-router';
 import { Search, RefreshCw } from 'lucide-react';
 import { Footer } from '../components/Footer';
 import { Seo } from '../components/Seo';
-import { BlogSubscribePanel, scrollToSubscribe } from '../components/BlogSubscribePanel';
-import { Button } from '../components/ui/button';
+import { BlogSubscribePanel } from '../components/BlogSubscribePanel';
+import { SubscribeModal, SUBSCRIBE_SEEN_KEY } from '../components/SubscribeModal';
 import { optimizedImageUrl, optimizedImageSrcSet } from '../utils/image';
 import {
   fetchAllBlogPosts,
@@ -48,10 +48,13 @@ function AuthorAvatar({
   );
 }
 
+const READ_NOW =
+  'inline-flex h-10 items-center justify-center rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] border border-accent bg-accent px-5 font-sans text-sm font-medium text-accent-foreground shadow-lg';
+
 // ── Article card ───────────────────────────────────────────────────────────
 function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[8px] border border-foreground transition-colors hover:border-accent">
+    <article className="group relative flex flex-col overflow-hidden rounded-[8px] border border-foreground transition-shadow duration-300 hover:ring-2 hover:ring-accent hover:shadow-lg hover:shadow-accent/60">
       {post.imageUrl ? (
         <div className="w-full shrink-0 overflow-hidden border-b border-foreground bg-foreground/5">
           <img
@@ -75,14 +78,15 @@ function BlogCard({ post }: { post: BlogPost }) {
           {post.categories[0] && <span aria-hidden>·</span>}
           <span className="shrink-0">{post.readingTimeMin} min read</span>
         </div>
-        <h4 className="line-clamp-2 leading-snug transition-colors group-hover:text-accent">
+        <h4 className="line-clamp-2 leading-snug">
           {/* The whole card is the link, so it works with keyboard, middle click and search engines. */}
           <Link to={`/blog/${post.slug}`} className="after:absolute after:inset-0 focus:outline-none">{post.title}</Link>
         </h4>
         {post.excerpt && (
           <p className="line-clamp-3 font-sans text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
         )}
-        <div className="mt-auto flex items-center gap-2.5 border-t border-foreground/15 pt-3.5">
+        <span className={`${READ_NOW} mt-auto self-start`} aria-hidden="true">Read Now</span>
+        <div className="flex items-center gap-2.5 border-t border-foreground/15 pt-3.5">
           <AuthorAvatar name={post.author} avatarUrl={post.authorAvatarUrl} />
           <span className="min-w-0 flex-1 truncate font-mono text-[11px]">{post.author}</span>
           <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{formatPubDate(post.pubDate)}</span>
@@ -104,7 +108,7 @@ function HeroText({ post }: { post: BlogPost }) {
           <span aria-hidden>·</span>
           <span>{post.readingTimeMin} min read</span>
         </div>
-        <h2 className="font-sans text-3xl font-medium leading-tight transition-colors group-hover:text-accent md:text-4xl">
+        <h2 className="font-sans text-3xl font-medium leading-tight md:text-4xl">
           <Link to={`/blog/${post.slug}`} className="after:absolute after:inset-0 focus:outline-none">{post.title}</Link>
         </h2>
         {post.subtitle && <p className="font-sans text-lg text-muted-foreground">{post.subtitle}</p>}
@@ -120,13 +124,7 @@ function HeroText({ post }: { post: BlogPost }) {
               <p className="font-mono text-xs font-medium">{post.author}</p>
             </div>
           </div>
-          <Button
-            type="button"
-            onClick={() => scrollToSubscribe()}
-            className="h-10 shrink-0 rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] border border-accent bg-accent px-5 text-accent-foreground shadow-lg hover:bg-foreground hover:text-accent"
-          >
-            Subscribe
-          </Button>
+          <Link to={`/blog/${post.slug}`} className={`${READ_NOW} relative z-10 shrink-0 hover:bg-foreground hover:text-accent`}>Read Now</Link>
         </div>
       </div>
     </div>
@@ -135,24 +133,20 @@ function HeroText({ post }: { post: BlogPost }) {
 
 // ── Search + topics ────────────────────────────────────────────────────────
 function FilterBar({
-  searchQuery, onSearch, onRefresh, tags, activeTag, onTag,
+  searchQuery, onSearch, onRefresh, onSubscribe,
 }: {
-  searchQuery: string; onSearch: (q: string) => void; onRefresh: () => void;
-  tags: string[]; activeTag: string | null; onTag: (t: string | null) => void;
+  searchQuery: string; onSearch: (q: string) => void; onRefresh: () => void; onSubscribe: () => void;
 }) {
-  const chip = (active: boolean) =>
-    `shrink-0 rounded-[4px] border px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-colors ${
-      active ? 'border-foreground bg-foreground text-background' : 'border-foreground/40 hover:border-foreground'
-    }`;
   return (
     <div className="space-y-4">
-      <div className="flex w-full items-center gap-2.5 rounded-[4px] border border-foreground px-4">
+      <div className="flex w-full flex-col gap-3 sm:flex-row">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[4px] border border-foreground px-4">
         <Search size={13} className="shrink-0 text-muted-foreground" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => onSearch(e.target.value)}
-          placeholder="Search articles, authors and topics…"
+          placeholder="Search articles, authors and tags…"
           className="min-w-0 flex-1 bg-transparent py-3 font-mono text-xs placeholder:text-muted-foreground focus:outline-none"
         />
         <button type="button" onClick={onRefresh} title="Refresh articles" aria-label="Refresh articles"
@@ -160,14 +154,14 @@ function FilterBar({
           <RefreshCw size={13} />
         </button>
       </div>
-      {tags.length > 0 && (
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          <button type="button" className={chip(activeTag === null)} onClick={() => onTag(null)}>All</button>
-          {tags.map(t => (
-            <button key={t} type="button" className={chip(activeTag === t)} onClick={() => onTag(activeTag === t ? null : t)}>{t}</button>
-          ))}
-        </div>
-      )}
+        <button
+          type="button"
+          onClick={onSubscribe}
+          className="h-[46px] shrink-0 rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] border border-accent bg-accent px-6 font-sans text-sm font-medium text-accent-foreground shadow-lg transition-colors hover:bg-foreground hover:text-accent"
+        >
+          Subscribe
+        </button>
+      </div>
     </div>
   );
 }
@@ -193,7 +187,21 @@ export function BlogPage() {
   const [loading, setLoading] = useState(!cached);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeTag, setActiveTag] = useState<string | null>(null);
+  const [subscribeOpen, setSubscribeOpen] = useState(false);
+
+  // First-time visitors get the sign-up popup shortly after the page appears.
+  useEffect(() => {
+    let seen = true;
+    try { seen = localStorage.getItem(SUBSCRIBE_SEEN_KEY) !== null; } catch { /* storage unavailable: do not nag */ }
+    if (seen) return;
+    const t = setTimeout(() => setSubscribeOpen(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
+
+  function closeSubscribe() {
+    setSubscribeOpen(false);
+    try { if (!localStorage.getItem(SUBSCRIBE_SEEN_KEY)) localStorage.setItem(SUBSCRIBE_SEEN_KEY, 'dismissed'); } catch { /* ignore */ }
+  }
 
   // Shows whatever we already have right away and refreshes in the background.
   async function load() {
@@ -219,23 +227,16 @@ export function BlogPage() {
   const featured = heroGuid ? sortedPosts.find(p => p.guid === heroGuid) ?? null : null;
   const rest = useMemo(() => sortedPosts.filter(p => p.guid !== heroGuid), [sortedPosts, heroGuid]);
 
-  const tags = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const post of rest) for (const t of post.categories) counts.set(t, (counts.get(t) ?? 0) + 1);
-    return [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t]) => t);
-  }, [rest]);
-
   const filteredRest = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return rest.filter((post) =>
-      (!activeTag || post.categories.includes(activeTag)) &&
       (!q ||
         post.title.toLowerCase().includes(q) ||
         post.excerpt.toLowerCase().includes(q) ||
         post.author.toLowerCase().includes(q) ||
         post.categories.some(t => t.toLowerCase().includes(q))),
     );
-  }, [rest, searchQuery, activeTag]);
+  }, [rest, searchQuery]);
 
   const showHeroImage = !!featured && !!featured.imageUrl;
   return (
@@ -303,9 +304,7 @@ export function BlogPage() {
                       searchQuery={searchQuery}
                       onSearch={setSearchQuery}
                       onRefresh={() => void load()}
-                      tags={tags}
-                      activeTag={activeTag}
-                      onTag={setActiveTag}
+                      onSubscribe={() => setSubscribeOpen(true)}
                     />
 
                     {filteredRest.length > 0 ? (
@@ -329,6 +328,7 @@ export function BlogPage() {
         </>
       )}
 
+      <SubscribeModal open={subscribeOpen} onClose={closeSubscribe} />
       <Footer />
     </>
   );

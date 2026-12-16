@@ -9,13 +9,19 @@ const WALLET_RE = /^0x[a-fA-F0-9]{40}$/;
 // Every wallet has an Ethermail inbox at <address>@ethermail.io, so a wallet alone is enough.
 const ethermailAddress = (wallet: string) => `${wallet.toLowerCase()}@ethermail.io`;
 
-// Accepts an email, a wallet, or both. A wallet without an email is mailed through Ethermail.
+// An ENS name (stella.eth) also has an Ethermail inbox, at <name>@ethermail.io.
+const ENS_RE = /^(?:[a-z0-9-]+\.)+eth$/;
+
+// Accepts an email, a wallet, an ENS name, or both email and wallet. A wallet without an email is mailed through Ethermail.
 function resolveContact(emailInput: unknown, walletInput: unknown): { email: string; wallet: string | null } | null {
   const rawEmail = clean(emailInput, 254)?.toLowerCase() ?? "";
   const rawWallet = clean(walletInput, 64)?.toLowerCase() ?? "";
   let wallet = WALLET_RE.test(rawWallet) ? rawWallet : null;
+  const ens = ENS_RE.test(rawWallet) ? rawWallet : null; // the wallet field also accepts an ENS name
   let email = rawEmail;
   if (WALLET_RE.test(rawEmail)) { wallet = wallet ?? rawEmail; email = ""; } // a wallet typed into the email field
+  if (ENS_RE.test(rawEmail)) email = `${rawEmail}@ethermail.io`; // an ENS name typed into the email field
+  if (!email && ens) email = `${ens}@ethermail.io`;
   if (!email && wallet) email = ethermailAddress(wallet);
   return EMAIL_RE.test(email) ? { email, wallet } : null;
 }
@@ -126,7 +132,7 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
     if (typeof body.website === "string" && body.website.trim() !== "") return ok();
 
     const contact = resolveContact(body.email, body.wallet);
-    if (!contact) return jsonError(c, 400, "Enter a valid email address or wallet address");
+    if (!contact) return jsonError(c, 400, "Enter a valid email address, ENS name or wallet address");
     const { email, wallet } = contact;
     const ip = (c.req.header("x-forwarded-for") ?? "unknown").split(",")[0].trim();
     if (!(await enforceRateLimit(`ip:${ip}`, "newsletter.subscribe", 6))) return jsonError(c, 429, "Too many attempts. Please try again in a minute.");
