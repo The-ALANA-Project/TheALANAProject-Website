@@ -17,9 +17,12 @@ const SOCIALS: [string, string][] = [
 ];
 
 const INK = "#262424";
-const MUTED = "#6b6767";
-const PAPER = "#F3F3F3";
+const MUTED = "#4f4b4b";
+const LAVENDER = "#DCC2FE"; // Digital Lavender, the brand accent
 const SANS = "Roboto, Helvetica, Arial, sans-serif";
+// Same shape as the website buttons (small top-left, square top-right, large bottom-right).
+// The dark outline keeps the lavender fill visible on the lavender email background.
+const BUTTON = `display:inline-block;padding:13px 28px;background:${"#DCC2FE"};border:1px solid ${"#262424"};border-radius:4px 0 24px 4px;font-family:Roboto, Helvetica, Arial, sans-serif;font-size:14px;font-weight:500;letter-spacing:0.04em;color:${"#262424"};text-decoration:none;`;
 const MONO = "'Roboto Mono', Menlo, 'Courier New', monospace";
 
 export const esc = (s: unknown) =>
@@ -50,8 +53,8 @@ const STYLE: Record<string, string> = {
   ul: `margin:0 0 20px;padding:0 0 0 24px;font-family:${SANS};font-size:17px;line-height:1.7;color:${INK};`,
   ol: `margin:0 0 20px;padding:0 0 0 24px;font-family:${SANS};font-size:17px;line-height:1.7;color:${INK};`,
   li: `margin:0 0 8px;`,
-  pre: `margin:0 0 20px;padding:12px 14px;background:#e6e6e6;font-family:${MONO};font-size:14px;line-height:1.5;color:${INK};white-space:pre-wrap;`,
-  code: `font-family:${MONO};font-size:15px;background:#e6e6e6;padding:1px 4px;`,
+  pre: `margin:0 0 20px;padding:12px 14px;background:rgba(255,255,255,0.55);font-family:${MONO};font-size:14px;line-height:1.5;color:${INK};white-space:pre-wrap;`,
+  code: `font-family:${MONO};font-size:15px;background:rgba(255,255,255,0.55);padding:1px 4px;`,
   hr: `border:0;border-top:1px solid ${INK};margin:28px 0;`,
 };
 
@@ -95,7 +98,7 @@ function textFromHtml(html: string): string {
 function footer(unsubscribeUrl: string | null): string {
   const links = SOCIALS
     .map(([label, href]) => `<a href="${esc(href)}" style="color:${INK};text-decoration:underline;">${esc(label)}</a>`)
-    .join(`<span style="color:${MUTED};">&nbsp;&nbsp;/&nbsp;&nbsp;</span>`);
+    .join(`<span style="color:${INK};">&nbsp;&nbsp;|&nbsp;&nbsp;</span>`);
   return `
 <tr><td style="padding:0 48px;"><div style="border-top:1px solid ${INK};font-size:0;line-height:0;">&nbsp;</div></td></tr>
 <tr><td style="padding:32px 48px 8px;">
@@ -113,7 +116,7 @@ function footer(unsubscribeUrl: string | null): string {
 </td></tr>`;
 }
 
-function shell(opts: { preheader?: string; subject: string; inner: string; unsubscribeUrl: string | null }): string {
+function shell(opts: { preheader?: string; subject: string; hero?: string | null; inner: string; unsubscribeUrl: string | null }): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -122,11 +125,14 @@ function shell(opts: { preheader?: string; subject: string; inner: string; unsub
 <meta name="x-apple-disable-message-reformatting" />
 <title>${esc(opts.subject)}</title>
 </head>
-<body style="margin:0;padding:0;background:${PAPER};">
+<body style="margin:0;padding:0;background:${LAVENDER};">
 ${opts.preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${esc(opts.preheader)}</div>` : ""}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${PAPER};">
-<tr><td align="center" style="padding:24px 12px;">
-  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${LAVENDER};">
+${opts.hero
+    ? `<tr><td align="center" style="padding:0;font-size:0;line-height:0;"><img src="${esc(opts.hero)}" width="1200" alt="" style="display:block;width:100%;max-width:1200px;height:auto;border:0;" /></td></tr>`
+    : ""}
+<tr><td align="center" style="padding:0 12px;">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
 ${opts.inner}
 ${footer(opts.unsubscribeUrl)}
   </table>
@@ -149,31 +155,35 @@ export interface EmailIssue {
 }
 
 export function renderNewsletter(issue: EmailIssue, unsubscribeUrl: string | null): { html: string; text: string } {
-  const meta = [issue.author_name, issue.published_label].filter(Boolean).join("  ·  ");
+  const writtenBy = `Written by ${issue.author_name?.trim() || "ALANA"}`;
+  const meta = [writtenBy, issue.published_label].filter(Boolean).join("  ·  ");
   const body = emailBody(issue.body_html);
   const inner = `
-${issue.header_image_url
-    ? `<tr><td style="padding:0;font-size:0;line-height:0;"><img src="${esc(emailImage(issue.header_image_url, 1200, true))}" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;" /></td></tr>`
-    : ""}
 <tr><td style="padding:40px 48px 0;">
   <h1 style="margin:0 0 12px;font-family:${SANS};font-size:32px;line-height:1.2;font-weight:700;color:${INK};">${esc(issue.title)}</h1>
   ${issue.subtitle ? `<p style="margin:0 0 20px;font-family:${SANS};font-size:20px;line-height:1.4;color:${MUTED};">${esc(issue.subtitle)}</p>` : ""}
-  ${meta ? `<p style="margin:0;font-family:${MONO};font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${MUTED};">${esc(meta)}</p>` : ""}
+  <p style="margin:0;font-family:${MONO};font-size:13px;letter-spacing:0.03em;color:${MUTED};">${esc(meta)}</p>
 </td></tr>
 <tr><td style="padding:28px 48px 0;"><div style="border-top:1px solid ${INK};font-size:0;line-height:0;">&nbsp;</div></td></tr>
 <tr><td style="padding:32px 48px 8px;">${body}</td></tr>
 ${issue.cta_url
-    ? `<tr><td style="padding:8px 48px 40px;"><a href="${esc(issue.cta_url)}" style="display:inline-block;padding:12px 22px;border:1px solid ${INK};font-family:${MONO};font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${INK};text-decoration:none;">Read on the website</a></td></tr>`
+    ? `<tr><td style="padding:8px 48px 44px;"><a href="${esc(issue.cta_url)}" style="${BUTTON}">READ NOW</a></td></tr>`
     : `<tr><td style="padding:0 48px 32px;font-size:0;line-height:0;">&nbsp;</td></tr>`}`;
 
-  const html = shell({ preheader: issue.preheader ?? undefined, subject: issue.subject, inner, unsubscribeUrl });
+  const html = shell({
+    preheader: issue.preheader ?? undefined,
+    subject: issue.subject,
+    hero: issue.header_image_url ? emailImage(issue.header_image_url, 2000, true) : null,
+    inner,
+    unsubscribeUrl,
+  });
   const text = [
     issue.title,
     issue.subtitle ?? "",
     meta,
     "",
     textFromHtml(body),
-    issue.cta_url ? `\nRead on the website: ${issue.cta_url}` : "",
+    issue.cta_url ? `\nREAD NOW: ${issue.cta_url}` : "",
     "",
     "---",
     SOCIALS.map(([l, h]) => `${l}: ${h}`).join("\n"),
@@ -191,7 +201,7 @@ export function renderConfirmation(confirmUrl: string): { html: string; text: st
 <tr><td style="padding:48px 48px 0;">
   <h1 style="margin:0 0 16px;font-family:${SANS};font-size:28px;line-height:1.25;font-weight:700;color:${INK};">Confirm your subscription</h1>
   <p style="${P}">Thanks for your interest in The ALANA Project. Please confirm your email address to start receiving our stories and updates.</p>
-  <p style="margin:28px 0 32px;"><a href="${esc(confirmUrl)}" style="display:inline-block;padding:13px 24px;background:${INK};font-family:${MONO};font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#DCC2FE;text-decoration:none;">Confirm subscription</a></p>
+  <p style="margin:28px 0 32px;"><a href="${esc(confirmUrl)}" style="${BUTTON}">CONFIRM SUBSCRIPTION</a></p>
   <p style="margin:0 0 32px;font-family:${SANS};font-size:14px;line-height:1.6;color:${MUTED};">If you did not sign up, you can ignore this email and nothing will happen.</p>
 </td></tr>`;
   return {

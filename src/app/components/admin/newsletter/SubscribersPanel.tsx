@@ -6,6 +6,7 @@ import {
   type ImportRow, type Subscriber, type SubscriberStatus,
 } from '../../../services/newsletterService';
 import { askConfirm } from '../adminUiState';
+import { SelectMenu } from '../SelectMenu';
 import { detectColumns, download, parseCsv, toCsv } from './csv';
 
 const BUTTON =
@@ -120,17 +121,10 @@ export function SubscribersPanel() {
             <div className="min-w-0 flex-1">
               <p className="font-sans text-sm truncate">{s.email}</p>
               <p className="font-mono text-[10px] text-muted-foreground truncate">
-                {[s.name, s.source, dateText(s.consent_at ?? s.created_at)].filter(Boolean).join(' · ')}
+                {[s.name, s.email.endsWith('@ethermail.io') && s.wallet_address ? 'Ethermail wallet' : null, s.source, dateText(s.consent_at ?? s.created_at)].filter(Boolean).join(' · ')}
               </p>
             </div>
-            <select
-              value={s.status}
-              onChange={e => void setRowStatus(s, e.target.value as SubscriberStatus)}
-              aria-label={`Status of ${s.email}`}
-              className="bg-transparent border border-foreground rounded-[4px] font-mono text-[10px] uppercase tracking-widest px-2 py-1"
-            >
-              {STATUS_TABS.filter(t => t.id !== 'all').map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
-            </select>
+            <SelectMenu variant="pill" ariaLabel={`Status of ${s.email}`} value={s.status} onChange={v => void setRowStatus(s, v as SubscriberStatus)} options={STATUS_TABS.filter(t => t.id !== 'all').map(t => ({ value: t.id, label: t.label }))} />
             <button className="p-1.5 text-muted-foreground hover:text-red-500" title="Delete" aria-label={`Delete ${s.email}`} onClick={() => remove(s)}>
               <Trash size={18} />
             </button>
@@ -160,6 +154,7 @@ function AddForm({ onDone }: { onDone: () => void }) {
     e.preventDefault();
     setSaving(true);
     try {
+      if (!email.trim() && !wallet.trim()) { toast.error('Enter an email address or a wallet address'); setSaving(false); return; }
       await addSubscriber({ email, name, wallet, status: confirmFirst ? 'pending' : 'active' });
       toast.success(confirmFirst ? 'Added. A confirmation email was sent.' : 'Subscriber added');
       onDone();
@@ -172,14 +167,17 @@ function AddForm({ onDone }: { onDone: () => void }) {
 
   return (
     <form onSubmit={submit} className="border border-foreground rounded-[4px] p-5 grid gap-5 md:grid-cols-3">
-      <div><label className={LABEL}>Email</label><input className={FIELD} type="email" required value={email} onChange={e => setEmail(e.target.value)} /></div>
+      <div><label className={LABEL}>Email</label><input className={FIELD} type="email" value={email} onChange={e => setEmail(e.target.value)} /></div>
       <div><label className={LABEL}>Name (optional)</label><input className={FIELD} value={name} onChange={e => setName(e.target.value)} /></div>
-      <div><label className={LABEL}>Wallet (optional)</label><input className={FIELD} value={wallet} onChange={e => setWallet(e.target.value)} placeholder="0x…" /></div>
+      <div><label className={LABEL}>Wallet</label><input className={FIELD} value={wallet} onChange={e => setWallet(e.target.value)} placeholder="0x…" /></div>
+      <p className="md:col-span-3 font-mono text-[11px] text-muted-foreground">
+        Enter an email, a wallet, or both. With only a wallet, newsletters go to its Ethermail inbox (0x…@ethermail.io).
+      </p>
       <label className="md:col-span-3 flex items-center gap-2 font-mono text-xs">
         <input type="checkbox" className="accent-[#262424]" checked={confirmFirst} onChange={e => setConfirmFirst(e.target.checked)} />
         Send a confirmation email first (otherwise they are added as active, because you already have their consent)
       </label>
-      <div className="md:col-span-3"><button className={BUTTON} type="submit" disabled={saving || !email.trim()}>{saving ? 'Adding…' : 'Add subscriber'}</button></div>
+      <div className="md:col-span-3"><button className={BUTTON} type="submit" disabled={saving || (!email.trim() && !wallet.trim())}>{saving ? 'Adding…' : 'Add subscriber'}</button></div>
     </form>
   );
 }
@@ -200,7 +198,7 @@ function ImportForm({ onDone }: { onDone: () => void }) {
     setHasHeader(cols.hasHeader);
     setFileName(file.name);
     setRows(body.map(r => ({
-      email: (r[cols.email] ?? '').trim(),
+      email: (cols.email >= 0 ? r[cols.email] ?? '' : '').trim(),
       name: cols.name >= 0 ? r[cols.name]?.trim() : undefined,
       wallet: cols.wallet >= 0 ? r[cols.wallet]?.trim() : undefined,
       date: cols.date >= 0 ? r[cols.date]?.trim() : undefined,
@@ -224,12 +222,12 @@ function ImportForm({ onDone }: { onDone: () => void }) {
     }
   }
 
-  const valid = rows.filter(r => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email)).length;
+  const valid = rows.filter(r => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email) || /^0x[a-fA-F0-9]{40}$/.test(r.email) || /^0x[a-fA-F0-9]{40}$/.test((r.wallet ?? '').trim())).length;
 
   return (
     <div className="border border-foreground rounded-[4px] p-5 space-y-4">
       <p className="font-mono text-[11px] text-muted-foreground leading-relaxed max-w-2xl">
-        Upload a CSV with an <strong>email</strong> column. Optional columns: name, wallet, status, and a subscribed date.
+        Upload a CSV with an <strong>email</strong> column, or a <strong>wallet</strong> column for people who only have a wallet (they are mailed through Ethermail). Optional columns: name, status, and a subscribed date.
         People already on the list are skipped, and imported people are added as active.
       </p>
       <div className="flex flex-wrap items-end gap-4">
@@ -243,7 +241,7 @@ function ImportForm({ onDone }: { onDone: () => void }) {
       {rows.length > 0 && (
         <>
           <p className="font-sans text-sm">
-            <span className="font-medium">{fileName}</span>: {rows.length} rows, {valid} valid email addresses
+            <span className="font-medium">{fileName}</span>: {rows.length} rows, {valid} valid email or wallet addresses
             {!hasHeader && ' (no header row found, using the first column with email addresses)'}.
           </p>
           <ul className="font-mono text-[11px] text-muted-foreground space-y-0.5">

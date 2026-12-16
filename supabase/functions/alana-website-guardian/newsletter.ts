@@ -6,6 +6,19 @@ import { CONTACT_EMAIL, SITE_URL, renderConfirmation, renderNewsletter, type Ema
 
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 const WALLET_RE = /^0x[a-fA-F0-9]{40}$/;
+// Every wallet has an Ethermail inbox at <address>@ethermail.io, so a wallet alone is enough.
+const ethermailAddress = (wallet: string) => `${wallet.toLowerCase()}@ethermail.io`;
+
+// Accepts an email, a wallet, or both. A wallet without an email is mailed through Ethermail.
+function resolveContact(emailInput: unknown, walletInput: unknown): { email: string; wallet: string | null } | null {
+  const rawEmail = clean(emailInput, 254)?.toLowerCase() ?? "";
+  const rawWallet = clean(walletInput, 64)?.toLowerCase() ?? "";
+  let wallet = WALLET_RE.test(rawWallet) ? rawWallet : null;
+  let email = rawEmail;
+  if (WALLET_RE.test(rawEmail)) { wallet = wallet ?? rawEmail; email = ""; } // a wallet typed into the email field
+  if (!email && wallet) email = ethermailAddress(wallet);
+  return EMAIL_RE.test(email) ? { email, wallet } : null;
+}
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const STATUSES = ["pending", "active", "unsubscribed", "bounced", "complained"];
 const BATCH_SIZE = 100;
@@ -112,14 +125,14 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
     // Honeypot: real visitors never see or fill this field.
     if (typeof body.website === "string" && body.website.trim() !== "") return ok();
 
-    const email = clean(body.email, 254)?.toLowerCase() ?? "";
-    if (!EMAIL_RE.test(email)) return jsonError(c, 400, "Enter a valid email address");
+    const contact = resolveContact(body.email, body.wallet);
+    if (!contact) return jsonError(c, 400, "Enter a valid email address or wallet address");
+    const { email, wallet } = contact;
     const ip = (c.req.header("x-forwarded-for") ?? "unknown").split(",")[0].trim();
     if (!(await enforceRateLimit(`ip:${ip}`, "newsletter.subscribe", 6))) return jsonError(c, 429, "Too many attempts. Please try again in a minute.");
     if (!(await enforceRateLimit(`mail:${email}`, "newsletter.subscribe.email", 2))) return ok();
 
     const name = clean(body.name, 120);
-    const wallet = typeof body.wallet === "string" && WALLET_RE.test(body.wallet.trim()) ? body.wallet.trim().toLowerCase() : null;
 
     const existing = await supabase.from("blog_subscribers")
       .select("id,status,confirm_token").eq("email", email).maybeSingle();
@@ -241,9 +254,9 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
     if (!member) return jsonError(c, 401, "Guardian session is invalid or expired");
     if (!(await enforceRateLimit(member.walletAddress, "write.subscribers", 60))) return jsonError(c, 429, "Too many changes");
     const body = await c.req.json().catch(() => ({}));
-    const email = clean(body.email, 254)?.toLowerCase() ?? "";
-    if (!EMAIL_RE.test(email)) return jsonError(c, 400, "Enter a valid email address");
-    const wallet = typeof body.wallet === "string" && WALLET_RE.test(body.wallet.trim()) ? body.wallet.trim().toLowerCase() : null;
+    const contact = resolveContact(body.email, body.wallet);
+    if (!contact) return jsonError(c, 400, "Enter a valid email address or a wallet address");
+    const { email, wallet } = contact;
     // "pending" sends the normal confirmation email; "active" records consent the admin already holds.
     const asPending = body.status === "pending";
     const now = new Date().toISOString();
@@ -276,8 +289,9 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
     const records: Record<string, unknown>[] = [];
     let invalid = 0;
     for (const row of rows) {
-      const email = clean(row?.email, 254)?.toLowerCase() ?? "";
-      if (!EMAIL_RE.test(email)) { invalid++; continue; }
+      const contact = resolveContact(row?.email, row?.wallet);
+      if (!contact) { invalid++; continue; }
+      const { email, wallet } = contact;
       if (seen.has(email)) continue;
       seen.add(email);
       const when = row?.date && !Number.isNaN(Date.parse(row.date)) ? new Date(row.date).toISOString() : new Date().toISOString();
@@ -285,7 +299,7 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
       records.push({
         email,
         name: clean(row?.name, 120),
-        wallet_address: typeof row?.wallet === "string" && WALLET_RE.test(row.wallet.trim()) ? row.wallet.trim().toLowerCase() : null,
+        wallet_address: wallet,
         status,
         source,
         consent_at: when,
@@ -342,7 +356,7 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
     const member = await requireGuardian(c);
     if (!member) return jsonError(c, 401, "Guardian session is invalid or expired");
     const result = await supabase.from("newsletter_issues")
-      .select("id,subject,title,status,recipients_count,sent_count,failed_count,sent_at,updated_at,header_image_url")
+      .select("id,subject,title,status,post_id,recipients_count,sent_count,failed_count,sent_at,updated_at,header_image_url")
       .order("updated_at", { ascending: false }).limit(200);
     if (result.error) return jsonError(c, 500, "Unable to load issues");
     return c.json({ data: result.data ?? [] });

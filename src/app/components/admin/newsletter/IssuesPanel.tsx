@@ -10,11 +10,11 @@ const IssueEditor = lazy(() => import('./IssueEditor'));
 const dateText = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
-export function IssuesPanel({ creating = false, onDone }: { creating?: boolean; onDone?: () => void }) {
+export function IssuesPanel({ creating = false, openId = null, onDone }: { creating?: boolean; openId?: string | null; onDone?: () => void }) {
   const [issues, setIssues] = useState<IssueSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [editing, setEditing] = useState<{ id: string | null } | null>(creating ? { id: null } : null);
+  const [editing, setEditing] = useState<{ id: string | null } | null>(creating ? { id: null } : openId ? { id: openId } : null);
 
   const load = useCallback(async () => {
     setLoading(true);

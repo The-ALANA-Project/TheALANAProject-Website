@@ -2,8 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import type { Editor } from '@tiptap/core';
 import { toast } from 'sonner';
-import { CalendarBlank, CaretDown, DotsThree, FloppyDisk, Gear, ImageSquare, PaperPlaneTilt, RocketLaunch } from '@phosphor-icons/react';
-import { askConfirm, askText, setAdminUi } from '../adminUiState';
+import { CalendarBlank, EnvelopeSimple, CaretDown, DotsThree, FloppyDisk, Gear, ImageSquare, PaperPlaneTilt, RocketLaunch } from '@phosphor-icons/react';
+import { askConfirm, askText, navigateAdmin, setAdminUi } from '../adminUiState';
+import { issueFromPost } from '../newsletter/fromPost';
+import { listIssues, saveIssue } from '../../../services/newsletterService';
 import { blogEditorExtensions } from '../../../blog/editorExtensions';
 import {
   getPost, listWriters, postAction, savePost, setPostStatus, uploadBlogMedia,
@@ -253,6 +255,21 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     try { await task(); } catch (e) { toast.error(e instanceof Error ? e.message : `${label} failed`); } finally { setBusy(null); }
   }
 
+  // Opens the newsletter version of this post: title, subtitle, first five sentences and a
+  // READ NOW button that links to the article. An existing draft for the post is reused.
+  const draftNewsletter = () => run('Newsletter', async () => {
+    const saved = await save();
+    const existing = (await listIssues()).find(i => i.post_id === saved.id && i.status === 'draft');
+    if (existing) {
+      toast.message('Opened the newsletter draft you already started for this post');
+      navigateAdmin('newsletter/issues', existing.id);
+      return;
+    }
+    const issue = await saveIssue(issueFromPost(saved));
+    if (saved.status !== 'published') toast.message('Remember to publish the post before you send the newsletter, so the READ NOW button works.');
+    navigateAdmin('newsletter/issues', issue.id);
+  });
+
   const saveDraft = () => run('Save', async () => { await save(); toast.success('Saved'); });
 
   const changeStatus = async (next: PostStatus, message: string, confirmText?: string) => {
@@ -329,6 +346,9 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
           )}
           {status !== 'published' && (
             <FloatBtn label={status === 'scheduled' ? 'Reschedule' : 'Schedule'} active={panel === 'schedule'} disabled={disabled || !canSave} onClick={() => togglePanel('schedule')}><CalendarBlank size={18} /></FloatBtn>
+          )}
+          {canSave && (
+            <FloatBtn label="Draft as newsletter" disabled={disabled} onClick={draftNewsletter}><EnvelopeSimple size={18} /></FloatBtn>
           )}
           {id && status === 'published' && (
             <FloatBtn label={archive.txId ? 'Arweave archive' : 'Archive on Arweave'} active={panel === 'archive'} onClick={() => togglePanel('archive')}><ArweaveLogo size={20} dimmed={!archive.txId && panel !== 'archive'} inverted={panel === 'archive'} /></FloatBtn>

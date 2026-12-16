@@ -11,7 +11,7 @@ import {
 import {
   getIssue, previewIssue, saveIssue, sendIssue, sendTestIssue, type IssueFields,
 } from '../../../services/newsletterService';
-import { getPost, listPosts, uploadBlogMedia, type PostSummary } from '../../../services/blogAdminService';
+import { uploadBlogMedia } from '../../../services/blogAdminService';
 import { askConfirm, askText, setAdminUi } from '../adminUiState';
 import { IMAGE_ACCEPT, prepareCover, prepareImage } from '../blog/prepareImage';
 import { editorCss } from '../blog/editorStyles';
@@ -63,7 +63,6 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
   const [previewHtml, setPreviewHtml] = useState('');
   const [testTo, setTestTo] = useState(() => localStorage.getItem('alana-newsletter-test') ?? '');
   const [busy, setBusy] = useState<string | null>(null);
-  const [posts, setPosts] = useState<PostSummary[]>([]);
   const coverInput = useRef<HTMLInputElement>(null);
   const loadedHtml = useRef('');
 
@@ -104,8 +103,6 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
     if (editor && loaded) { editor.commands.setContent(loadedHtml.current || ''); editor.setEditable(!locked); }
   }, [editor, loaded, locked]);
 
-  useEffect(() => { if (!locked) listPosts(false).then(l => setPosts(l.filter(p => p.status === 'published'))).catch(() => {}); }, [locked]);
-
   const payload = useCallback((): IssueFields => ({
     ...fields,
     body_html: editor?.getHTML() ?? fields.body_html,
@@ -122,28 +119,6 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
     setId(saved.id);
     setDirty(false);
     return saved.id;
-  }
-
-  async function fromPost(postId: string) {
-    if (!postId) return;
-    await run('Loading', async () => {
-      const p = await getPost(postId);
-      const next: IssueFields = {
-        ...fields,
-        subject: p.title,
-        title: p.title,
-        subtitle: p.subtitle ?? '',
-        author_name: p.author_name ?? '',
-        published_label: p.published_at ? new Date(p.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : today(),
-        header_image_url: p.hero_image_url ?? '',
-        cta_url: `https://the-alana-project.xyz/blog/${p.slug}`,
-        post_id: p.id,
-        body_html: p.body_html ?? '',
-      };
-      setFields(next);
-      editor?.commands.setContent(p.body_html ?? '');
-      setDirty(true);
-    });
   }
 
   async function pickCover(file: File) {
@@ -252,16 +227,6 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
           </p>
         )}
 
-        {!locked && (
-          <div>
-            <label className={LABEL}>Start from a published article (optional)</label>
-            <select className={`${FIELD} cursor-pointer`} value={fields.post_id ?? ''} onChange={e => void fromPost(e.target.value)}>
-              <option value="">Blank issue</option>
-              {posts.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-            </select>
-          </div>
-        )}
-
         <div className="grid gap-5 md:grid-cols-2">
           <div><label className={LABEL}>Subject line</label><input className={FIELD} disabled={locked} value={fields.subject} onChange={e => set('subject', e.target.value)} /></div>
           <div><label className={LABEL}>Preview text</label><input className={FIELD} disabled={locked} value={fields.preheader} onChange={e => set('preheader', e.target.value)} placeholder="Shown next to the subject in the inbox" /></div>
@@ -294,7 +259,7 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
         <div className="grid gap-5 md:grid-cols-3">
           <div><label className={LABEL}>Author</label><input className={FIELD} disabled={locked} value={fields.author_name} onChange={e => set('author_name', e.target.value)} /></div>
           <div><label className={LABEL}>Date line</label><input className={FIELD} disabled={locked} value={fields.published_label} onChange={e => set('published_label', e.target.value)} /></div>
-          <div><label className={LABEL}>"Read on the website" link</label><input className={FIELD} disabled={locked} value={fields.cta_url} onChange={e => set('cta_url', e.target.value)} placeholder="https://…" /></div>
+          <div><label className={LABEL}>READ NOW button link</label><input className={FIELD} disabled={locked} value={fields.cta_url} onChange={e => set('cta_url', e.target.value)} placeholder="https://…" /></div>
         </div>
 
         {editor && !locked && (

@@ -57,3 +57,8 @@ export function closeDialog(value: string | boolean | null): void {
 export async function confirmLeave(): Promise<boolean> {
   return !state.dirty || askConfirm('You have unsaved changes. Leave without saving?', 'Leave');
 }
+
+/** Switches the admin panel to another section (optionally opening a newsletter issue). */
+export function navigateAdmin(section: string, issueId?: string): void {
+  window.dispatchEvent(new CustomEvent('alana-admin-navigate', { detail: { section, issueId } }));
+}

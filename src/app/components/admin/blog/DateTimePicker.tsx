@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarBlank, CaretLeft, CaretRight } from '@phosphor-icons/react';
+import { SelectMenu } from '../SelectMenu';
 
 // Calendar pop-up with a time selector. The value uses the same local format as
 // <input type="datetime-local"> ("YYYY-MM-DDTHH:mm", empty when unset).
@@ -88,15 +89,11 @@ export function DateTimePicker({ value, onChange, placeholder = 'Pick a date and
           </div>
           <div className="mt-4 flex items-center gap-2 border-t border-foreground pt-3">
             <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mr-auto">Time</span>
-            <select aria-label="Hour" value={base.getHours()} onChange={e => setTime(Number(e.target.value), base.getMinutes())}
-              className="bg-transparent border border-foreground rounded-[4px] font-mono text-xs px-1.5 py-1">
-              {Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{pad(h)}</option>)}
-            </select>
+            <SelectMenu variant="pill" ariaLabel="Hour" value={String(base.getHours())} onChange={v => setTime(Number(v), base.getMinutes())}
+              options={Array.from({ length: 24 }, (_, h) => ({ value: String(h), label: pad(h) }))} />
             <span>:</span>
-            <select aria-label="Minute" value={Math.floor(base.getMinutes() / 5) * 5} onChange={e => setTime(base.getHours(), Number(e.target.value))}
-              className="bg-transparent border border-foreground rounded-[4px] font-mono text-xs px-1.5 py-1">
-              {Array.from({ length: 12 }, (_, i) => i * 5).map(m => <option key={m} value={m}>{pad(m)}</option>)}
-            </select>
+            <SelectMenu variant="pill" ariaLabel="Minute" value={String(Math.floor(base.getMinutes() / 5) * 5)} onChange={v => setTime(base.getHours(), Number(v))}
+              options={Array.from({ length: 12 }, (_, i) => i * 5).map(m => ({ value: String(m), label: pad(m) }))} />
           </div>
           <div className="mt-3 flex justify-between">
             <button type="button" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-foreground" onClick={() => { onChange(''); setOpen(false); }}>Clear</button>

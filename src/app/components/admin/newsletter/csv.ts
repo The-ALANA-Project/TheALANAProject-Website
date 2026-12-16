@@ -35,11 +35,12 @@ const find = (header: string[], ...needles: string[]) =>
 export function detectColumns(rows: string[][]): ColumnMap {
   const header = rows[0] ?? [];
   const email = find(header, 'email', 'mail');
-  if (email >= 0) {
+  const walletCol = find(header, 'wallet', 'address');
+  if (email >= 0 || walletCol >= 0) {
     return {
       email,
       name: find(header, 'name'),
-      wallet: find(header, 'wallet', 'address'),
+      wallet: walletCol === email ? -1 : walletCol,
       date: find(header, 'subscribed', 'created', 'date', 'since', 'joined'),
       status: find(header, 'status', 'state'),
       hasHeader: true,

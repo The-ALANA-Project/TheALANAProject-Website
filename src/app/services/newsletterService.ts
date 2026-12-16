@@ -26,6 +26,7 @@ export interface IssueSummary {
   subject: string;
   title: string;
   status: 'draft' | 'sending' | 'sent';
+  post_id?: string | null;
   recipients_count: number;
   sent_count: number;
   failed_count: number;

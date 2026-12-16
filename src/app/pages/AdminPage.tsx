@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { ArrowClockwise, Eye, EyeSlash, PencilSimple, PushPin, Trash, X as XIcon } from '@phosphor-icons/react';
 import { Footer } from '../components/Footer';
 import { Button } from '../components/ui/button';
+import { SelectMenu } from '../components/admin/SelectMenu';
 import { AdminShell, NAV, labelFor } from '../components/admin/AdminShell';
 import { SubscribersPanel } from '../components/admin/newsletter/SubscribersPanel';
 import { IssuesPanel } from '../components/admin/newsletter/IssuesPanel';
@@ -366,14 +367,7 @@ function MemberForm({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
           <label className={lbl}>Role</label>
-          <select
-            value={form.role}
-            onChange={e => set('role', e.target.value)}
-            className="font-sans text-sm bg-background border-b border-foreground focus:border-foreground outline-none pb-0.5 w-full transition-colors cursor-pointer"
-          >
-            <option value="">Select a role…</option>
-            {MEMBER_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
-          </select>
+          <SelectMenu value={form.role} onChange={v => set('role', v)} placeholder="Select a role…" options={[{ value: '', label: 'Select a role…' }, ...MEMBER_ROLES.map(r => ({ value: r, label: r }))]} />
         </div>
         <div>
           <label className={lbl}>Photo</label>
@@ -926,9 +920,7 @@ function ToolFormFields({
         {showCategory && (
           <div>
             <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Category</label>
-            <select value={values.category} onChange={e => onChange({ ...values, category: e.target.value as ToolCategory })} className="w-full bg-transparent font-mono text-xs border-b border-foreground focus:border-foreground outline-none py-1.5 mt-1">
-              {TOOL_CATEGORY_TABS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
-            </select>
+            <SelectMenu className="mt-1" value={values.category} onChange={v => onChange({ ...values, category: v as ToolCategory })} options={TOOL_CATEGORY_TABS.map(t => ({ value: t.id, label: t.label }))} />
           </div>
         )}
         {values.category === 'community' && (
@@ -1505,13 +1497,29 @@ export function AdminPage() {
     return NAV.some(g => g.items.some(i => i.id === hash)) ? hash : 'blog/all';
   });
   const [navNonce, setNavNonce] = useState(0);
+  const [openIssueId, setOpenIssueId] = useState<string | null>(null);
   const [badges, setBadges] = useState<Record<string, number>>({});
   const selectSection = (id: string) => {
     setSection(id);
+    setOpenIssueId(null);
     setNavNonce(n => n + 1);
     window.history.replaceState(null, '', `#${id}`);
     window.scrollTo({ top: 0 });
   };
+
+  // Other parts of the panel can jump to a section, for example "Draft as newsletter".
+  useEffect(() => {
+    const onNavigate = (e: Event) => {
+      const { section: next, issueId } = (e as CustomEvent<{ section: string; issueId?: string }>).detail;
+      setSection(next);
+      setOpenIssueId(issueId ?? null);
+      setNavNonce(n => n + 1);
+      window.history.replaceState(null, '', `#${next}`);
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('alana-admin-navigate', onNavigate);
+    return () => window.removeEventListener('alana-admin-navigate', onNavigate);
+  }, []);
 
   // The wallet runtime is loaded on demand; the Guardian Panel always needs it.
   useEffect(() => { ensureWeb3(); }, [ensureWeb3]);
@@ -1591,7 +1599,7 @@ export function AdminPage() {
           />
         )}
         {area === 'newsletter' && view === 'subscribers' && <SubscribersPanel />}
-        {area === 'newsletter' && view === 'issues' && <IssuesPanel key={`issues-${navNonce}`} />}
+        {area === 'newsletter' && view === 'issues' && <IssuesPanel key={`issues-${navNonce}`} openId={openIssueId} />}
         {area === 'newsletter' && view === 'new' && <IssuesPanel key={`new-${navNonce}`} creating onDone={() => selectSection('newsletter/issues')} />}
         {area === 'hub' && <HubPanel />}
         {area === 'community' && <CommunityPanel subTab={view as CommunitySubTab} />}
