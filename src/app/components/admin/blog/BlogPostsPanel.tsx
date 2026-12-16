@@ -11,7 +11,7 @@ const PostEditor = lazy(() => import('./PostEditor'));
 const BUTTON =
   'font-mono text-xs px-4 py-2 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] hover:bg-[#262424] hover:text-accent hover:border-accent transition-colors disabled:opacity-50 disabled:pointer-events-none';
 const SMALL =
-  'font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 border border-foreground/40 rounded-[4px] hover:border-accent hover:text-accent transition-colors disabled:opacity-40';
+  'font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 border border-foreground rounded-[4px] hover:border-accent hover:text-accent transition-colors disabled:opacity-40';
 
 export type Filter = 'all' | PostStatus | 'trash';
 export const FILTERS: { id: Filter; label: string }[] = [
@@ -121,7 +121,7 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Search posts"
-            className="font-sans text-sm bg-transparent border-b border-foreground/20 focus:border-foreground outline-none w-44"
+            className="font-sans text-sm bg-transparent border-b border-foreground focus:border-foreground outline-none w-44"
           />
         </div>
       </div>
@@ -134,12 +134,12 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
         </p>
       )}
 
-      <ul className="divide-y divide-foreground/10">
+      <ul className="divide-y divide-foreground">
         {rows.map(p => (
           <li key={p.id} className="py-3 flex flex-wrap items-center gap-4">
             {p.hero_image_url
-              ? <img src={p.hero_image_url} alt="" className="h-14 w-auto max-w-[7rem] rounded-[4px] border border-foreground/20" loading="lazy" />
-              : <div className="w-20 h-14 rounded-[4px] border border-dashed border-foreground/20" />}
+              ? <img src={p.hero_image_url} alt="" className="h-14 w-auto max-w-[7rem] rounded-[4px] border border-foreground" loading="lazy" />
+              : <div className="w-20 h-14 rounded-[4px] border border-dashed border-foreground" />}
             <div className="min-w-0 flex-1">
               <button className="text-left font-sans text-base hover:text-accent truncate max-w-full" onClick={() => !p.deleted_at && setEditing({ id: p.id })}>
                 {p.title}
@@ -152,7 +152,7 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
             </div>
             <div className="flex items-center gap-2">
               {p.is_hero && <span className="font-mono text-[10px] uppercase tracking-widest text-accent">Featured</span>}
-              <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-foreground/30 rounded-[4px]">
+              <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-foreground rounded-[4px]">
                 {STATUS_LABEL[p.status]}
               </span>
               {p.deleted_at ? (

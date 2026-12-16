@@ -109,7 +109,7 @@ export function ParagraphImportPanel() {
   const failed = Object.values(status).filter(s => s === 'error').length;
 
   return (
-    <section className="mb-10 border border-foreground/20 rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-6 space-y-4">
+    <section className="mb-10 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-6 space-y-4">
       <div>
         <h3 className="font-sans text-lg font-medium">Import archived Paragraph articles</h3>
         <p className="font-mono text-xs text-muted-foreground mt-1 max-w-2xl">
@@ -136,7 +136,7 @@ export function ParagraphImportPanel() {
       {message && <p className="font-mono text-xs">{message}</p>}
 
       {entries && (
-        <ul className="max-h-72 overflow-y-auto divide-y divide-foreground/10 border-t border-foreground/10">
+        <ul className="max-h-72 overflow-y-auto divide-y divide-foreground border-t border-foreground">
           {entries.map(entry => (
             <li key={entry.id} className="flex items-start justify-between gap-4 py-2">
               <div className="min-w-0">

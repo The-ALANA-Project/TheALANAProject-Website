@@ -58,12 +58,12 @@ function DialogHost() {
           <input
             autoFocus value={text} onChange={e => setText(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') done(text); }}
-            className="w-full font-sans text-sm bg-transparent border-b border-foreground/30 focus:border-foreground outline-none pb-1"
+            className="w-full font-sans text-sm bg-transparent border-b border-foreground focus:border-foreground outline-none pb-1"
           />
         )}
         <div className="flex justify-end gap-2">
           {req.kind !== 'notice' && (
-            <button className="font-mono text-xs px-4 py-2 border border-foreground/40 rounded-[4px] hover:border-foreground" onClick={() => done(req.kind === 'confirm' ? false : null)}>Cancel</button>
+            <button className="font-mono text-xs px-4 py-2 border border-foreground rounded-[4px] hover:border-foreground" onClick={() => done(req.kind === 'confirm' ? false : null)}>Cancel</button>
           )}
           <button autoFocus={req.kind !== 'text'} className="font-mono text-xs px-4 py-2 border border-accent bg-accent text-accent-foreground rounded-[4px]"
             onClick={() => done(req.kind === 'text' ? text : req.kind === 'confirm' ? true : null)}>
@@ -112,12 +112,12 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
       {mobileOpen && <div className="fixed inset-x-0 bottom-0 top-20 z-40 bg-black/40 lg:hidden" onClick={() => setMobileOpen(false)} />}
 
       <aside
-        className={`z-50 flex flex-col border-r border-foreground/15 bg-background transition-[width,transform] duration-200
+        className={`z-50 flex flex-col border-r border-foreground bg-background transition-[width,transform] duration-200
           fixed top-20 bottom-0 left-0 w-72 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0
           ${collapsed ? 'lg:w-[60px]' : 'lg:w-64'}`}
         aria-label="Guardian Panel navigation"
       >
-        <div className={`flex items-center h-14 px-3 border-b border-foreground/10 ${collapsed ? 'lg:justify-center' : 'justify-between'}`}>
+        <div className={`flex items-center h-14 px-3 border-b border-foreground ${collapsed ? 'lg:justify-center' : 'justify-between'}`}>
           <span className={`font-mono text-[11px] uppercase tracking-widest ${collapsed ? 'lg:hidden' : ''}`}>Guardian Panel</span>
           <button
             className="hidden lg:flex h-8 w-8 items-center justify-center rounded-[4px] hover:bg-foreground/10"
@@ -193,7 +193,7 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
       </aside>
 
       <div className="min-w-0">
-        <div className="lg:hidden flex items-center gap-3 px-4 h-12 border-b border-foreground/10">
+        <div className="lg:hidden flex items-center gap-3 px-4 h-12 border-b border-foreground">
           <button className="h-8 w-8 flex items-center justify-center" onClick={() => setMobileOpen(true)} aria-label="Open menu">
             <List size={20} />
           </button>

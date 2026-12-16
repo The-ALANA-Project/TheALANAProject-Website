@@ -63,8 +63,14 @@ function Web3Bridge({
 
   useEffect(() => {
     const stored = getStoredGuardianSession();
-    if (!address || !stored || stored.walletAddress.toLowerCase() !== address.toLowerCase()) {
-      if (stored) clearStoredGuardianSession();
+    // While the wallet is still reconnecting after a reload there is no address yet:
+    // keep the saved session and wait.
+    if (!address || !stored) {
+      setGuardianSessionStatus('idle');
+      return;
+    }
+    if (stored.walletAddress.toLowerCase() !== address.toLowerCase()) {
+      clearStoredGuardianSession();
       setGuardianSessionStatus('idle');
       return;
     }

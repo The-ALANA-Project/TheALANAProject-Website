@@ -10,7 +10,7 @@ import {
   useState,
   ReactNode,
 } from 'react';
-import { clearStoredGuardianSession, setGuardianSessionRenewer } from '../services/guardianApi';
+import { clearStoredGuardianSession, revokeGuardianSession, setGuardianSessionRenewer } from '../services/guardianApi';
 
 export type UserRole = 'visitor' | 'apprentice' | 'specialist' | 'guardian';
 
@@ -105,7 +105,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setEnabled(true);
   }, []);
 
-  const disconnectWallet = useCallback(() => actionsRef.current?.disconnect(), []);
+  const disconnectWallet = useCallback(() => {
+    void revokeGuardianSession();
+    actionsRef.current?.disconnect();
+  }, []);
 
   const authorizeGuardian = useCallback(async () => {
     if (!actionsRef.current) throw new Error('Connect a wallet first');

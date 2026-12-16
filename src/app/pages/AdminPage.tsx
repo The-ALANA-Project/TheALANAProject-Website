@@ -131,7 +131,7 @@ function BlogCurationPanel() {
 
   if (loadError) {
     return (
-      <div className="border border-foreground/20 rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-8 text-center space-y-3">
+      <div className="border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-8 text-center space-y-3">
         <p className="font-mono text-sm text-muted-foreground">{loadError}</p>
         <button
           onClick={load}
@@ -145,7 +145,7 @@ function BlogCurationPanel() {
 
   if (posts.length === 0) {
     return (
-      <div className="border border-foreground/20 rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-8 text-center space-y-3">
+      <div className="border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-8 text-center space-y-3">
         <p className="font-mono text-sm text-muted-foreground">No articles found in the Paragraph feed.</p>
         <button
           onClick={load}
@@ -165,7 +165,7 @@ function BlogCurationPanel() {
       </p>
 
       {/* Column headers */}
-      <div className="grid grid-cols-[1fr_auto_auto] gap-x-6 px-5 pb-2 border-b border-foreground/10">
+      <div className="grid grid-cols-[1fr_auto_auto] gap-x-6 px-5 pb-2 border-b border-foreground">
         <div className="flex items-center gap-2">
           <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Article</span>
           {saving
@@ -342,7 +342,7 @@ function TickerPanel() {
           <div
             key={item.id}
             className={`flex items-center gap-3 px-4 py-3 border transition-colors ${
-              item.active ? 'border-foreground' : 'border-foreground/20 opacity-50'
+              item.active ? 'border-foreground' : 'border-foreground opacity-50'
             } rounded-tl-[4px] rounded-tr-none rounded-br-[10px] rounded-bl-[4px]`}
           >
             {editingId === item.id ? (
@@ -352,7 +352,7 @@ function TickerPanel() {
                   value={editText}
                   onChange={e => setEditText(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter') handleSaveEdit(item.id); if (e.key === 'Escape') setEditingId(null); }}
-                  className="flex-1 bg-transparent font-sans text-sm outline-none border-b border-foreground/30 focus:border-foreground pb-0.5"
+                  className="flex-1 bg-transparent font-sans text-sm outline-none border-b border-foreground focus:border-foreground pb-0.5"
                 />
                 <button onClick={() => handleSaveEdit(item.id)} disabled={saving} className="text-foreground hover:text-accent transition-colors">
                   Save
@@ -546,7 +546,7 @@ function MemberForm({
     });
   }
 
-  const field = 'font-sans text-sm bg-transparent border-b border-foreground/20 focus:border-foreground outline-none pb-0.5 w-full transition-colors';
+  const field = 'font-sans text-sm bg-transparent border-b border-foreground focus:border-foreground outline-none pb-0.5 w-full transition-colors';
   const lbl = 'font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-1 block';
 
   return (
@@ -591,7 +591,7 @@ function MemberForm({
           <select
             value={form.role}
             onChange={e => set('role', e.target.value)}
-            className="font-sans text-sm bg-background border-b border-foreground/20 focus:border-foreground outline-none pb-0.5 w-full transition-colors cursor-pointer"
+            className="font-sans text-sm bg-background border-b border-foreground focus:border-foreground outline-none pb-0.5 w-full transition-colors cursor-pointer"
           >
             <option value="">Select a role…</option>
             {MEMBER_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
@@ -659,7 +659,7 @@ function MemberForm({
                 className={`font-mono text-[11px] uppercase tracking-widest px-3 py-1.5 border transition-colors rounded-none ${
                   selected
                     ? 'bg-accent text-foreground border-accent'
-                    : 'border-foreground/30 text-muted-foreground hover:border-foreground hover:text-foreground'
+                    : 'border-foreground text-muted-foreground hover:border-foreground hover:text-foreground'
                 }`}
               >
                 {branch}
@@ -675,7 +675,7 @@ function MemberForm({
         <label className={lbl}>Skills <span className="normal-case tracking-normal">(max 3)</span></label>
         <div className="flex flex-wrap items-center gap-2 mt-1">
           {skills.map(s => (
-            <span key={s} className="flex items-center gap-1 font-mono text-[11px] px-2.5 py-1 border border-foreground/30 rounded-none">
+            <span key={s} className="flex items-center gap-1 font-mono text-[11px] px-2.5 py-1 border border-foreground rounded-none">
               {s}
               <button type="button" onClick={() => removeSkill(s)} aria-label={`Remove ${s}`} className="flex items-center text-muted-foreground hover:text-foreground transition-colors ml-1">
                 <XIcon size={12} aria-hidden="true" />
@@ -684,7 +684,7 @@ function MemberForm({
           ))}
           {skills.length < 3 && (
             <input
-              className="font-sans text-sm bg-transparent border-b border-foreground/20 focus:border-foreground outline-none pb-0.5 transition-colors w-36"
+              className="font-sans text-sm bg-transparent border-b border-foreground focus:border-foreground outline-none pb-0.5 transition-colors w-36"
               value={skillInput}
               onChange={e => setSkillInput(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addSkill(); } }}
@@ -852,7 +852,7 @@ function MembersPanel() {
 
       {members.length > 0 && (
         <div className="space-y-2">
-          <div className="grid grid-cols-[auto_1fr_auto_auto_auto] gap-x-4 px-4 pb-2 border-b border-foreground/10 items-center">
+          <div className="grid grid-cols-[auto_1fr_auto_auto_auto] gap-x-4 px-4 pb-2 border-b border-foreground items-center">
             <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Status</span>
             <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Member</span>
             <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground text-center">Show</span>
@@ -863,7 +863,7 @@ function MembersPanel() {
             <div
               key={m.id}
               className={`grid grid-cols-[auto_1fr_auto_auto_auto] gap-x-4 items-center px-4 py-3 border transition-colors rounded-tl-[4px] rounded-tr-none rounded-br-[10px] rounded-bl-[4px] ${
-                !m.visible ? 'border-foreground/20 opacity-50' : m.active ? 'border-foreground' : 'border-foreground/40'
+                !m.visible ? 'border-foreground opacity-50' : m.active ? 'border-foreground' : 'border-foreground'
               }`}
             >
               <span className={`font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 ${
@@ -968,7 +968,7 @@ function StoriesPanel() {
 
   if (loadError) {
     return (
-      <div className="border border-foreground/20 rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-8 text-center space-y-3">
+      <div className="border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-8 text-center space-y-3">
         <p className="font-mono text-sm text-muted-foreground">{loadError}</p>
         <button
           onClick={load}
@@ -987,7 +987,7 @@ function StoriesPanel() {
       </p>
 
       {/* Column headers */}
-      <div className="grid grid-cols-[1fr_auto] gap-x-6 px-5 pb-2 border-b border-foreground/10">
+      <div className="grid grid-cols-[1fr_auto] gap-x-6 px-5 pb-2 border-b border-foreground">
         <div className="flex items-center gap-2">
           <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Article</span>
           {saving
@@ -1115,7 +1115,7 @@ function ToolFormFields({
   showCategory: boolean;
   noBorder?: boolean;
 }) {
-  const inp = 'w-full bg-transparent font-sans text-sm border-b border-foreground/20 focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40';
+  const inp = 'w-full bg-transparent font-sans text-sm border-b border-foreground focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40';
   return (
     <div className={noBorder ? 'space-y-3' : 'border border-accent rounded-tl-[4px] rounded-tr-none rounded-br-[10px] rounded-bl-[4px] p-4 space-y-3'}>
       <div className="space-y-3">
@@ -1129,16 +1129,16 @@ function ToolFormFields({
         </div>
         <div>
           <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">URL</label>
-          <input value={values.url} onChange={e => onChange({ ...values, url: e.target.value })} placeholder="https://…" className="w-full bg-transparent font-mono text-xs border-b border-foreground/20 focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40" />
+          <input value={values.url} onChange={e => onChange({ ...values, url: e.target.value })} placeholder="https://…" className="w-full bg-transparent font-mono text-xs border-b border-foreground focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40" />
         </div>
         <div>
           <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Image URL</label>
-          <input value={values.image_url} onChange={e => onChange({ ...values, image_url: e.target.value })} placeholder="https://… (thumbnail)" className="w-full bg-transparent font-mono text-xs border-b border-foreground/20 focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40" />
+          <input value={values.image_url} onChange={e => onChange({ ...values, image_url: e.target.value })} placeholder="https://… (thumbnail)" className="w-full bg-transparent font-mono text-xs border-b border-foreground focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40" />
         </div>
         {showCategory && (
           <div>
             <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Category</label>
-            <select value={values.category} onChange={e => onChange({ ...values, category: e.target.value as ToolCategory })} className="w-full bg-transparent font-mono text-xs border-b border-foreground/20 focus:border-foreground outline-none py-1.5 mt-1">
+            <select value={values.category} onChange={e => onChange({ ...values, category: e.target.value as ToolCategory })} className="w-full bg-transparent font-mono text-xs border-b border-foreground focus:border-foreground outline-none py-1.5 mt-1">
               {TOOL_CATEGORY_TABS.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
             </select>
           </div>
@@ -1151,7 +1151,7 @@ function ToolFormFields({
             </div>
             <div>
               <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Author Profile URL</label>
-              <input value={values.author_url} onChange={e => onChange({ ...values, author_url: e.target.value })} placeholder="https://linkedin.com/in/… or personal site" className="w-full bg-transparent font-mono text-xs border-b border-foreground/20 focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40" />
+              <input value={values.author_url} onChange={e => onChange({ ...values, author_url: e.target.value })} placeholder="https://linkedin.com/in/… or personal site" className="w-full bg-transparent font-mono text-xs border-b border-foreground focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40" />
             </div>
           </>
         )}
@@ -1312,7 +1312,7 @@ function ToolsPanel() {
             className={`px-3 py-1 font-mono text-[10px] uppercase tracking-widest rounded-[2px] border transition-colors ${
               activeCategory === t.id
                 ? 'bg-accent text-foreground border-accent'
-                : 'border-foreground/20 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-accent'
+                : 'border-foreground text-muted-foreground hover:bg-accent hover:text-foreground hover:border-accent'
             }`}
           >
             {t.label}
@@ -1341,7 +1341,7 @@ alter table community_tools disable row level security;`}</pre>
       )}
 
       {writeError && (
-        <div className="rounded-tl-[4px] rounded-tr-none rounded-br-[10px] rounded-bl-[4px] border border-foreground/30 bg-foreground/5 p-4 space-y-2">
+        <div className="rounded-tl-[4px] rounded-tr-none rounded-br-[10px] rounded-bl-[4px] border border-foreground bg-foreground/5 p-4 space-y-2">
           <p className="font-mono text-xs text-foreground font-semibold">Write failed — Supabase error</p>
           <p className="font-mono text-[10px] text-muted-foreground break-all">{writeError}</p>
           <p className="font-mono text-[10px] text-muted-foreground leading-relaxed pt-1">Run this in Supabase → SQL Editor to fix:</p>
@@ -1362,7 +1362,7 @@ alter table community_tools add column if not exists author_url text;`}</pre>
         {filtered.map(tool => (
           <div
             key={tool.id}
-            className={`border rounded-tl-[4px] rounded-tr-none rounded-br-[10px] rounded-bl-[4px] transition-colors ${tool.active ? 'border-foreground' : 'border-foreground/20 opacity-50'}`}
+            className={`border rounded-tl-[4px] rounded-tr-none rounded-br-[10px] rounded-bl-[4px] transition-colors ${tool.active ? 'border-foreground' : 'border-foreground opacity-50'}`}
           >
             {editingId === tool.id ? (
               <div className="p-4">
@@ -1452,7 +1452,7 @@ function WebinarForm({
   saving: boolean;
 }) {
   const [fetching, setFetching] = useState(false);
-  const inp = 'w-full bg-transparent font-sans text-sm border-b border-foreground/20 focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40';
+  const inp = 'w-full bg-transparent font-sans text-sm border-b border-foreground focus:border-foreground outline-none py-1 mt-1 placeholder:text-muted-foreground/40';
 
   async function handleUrlBlur(url: string) {
     if (!url) return;
@@ -1496,7 +1496,7 @@ function WebinarForm({
           <img
             src={values.thumbnail_url}
             alt="thumbnail"
-            className="w-28 h-auto self-start rounded-[2px] shrink-0 border border-foreground/10"
+            className="w-28 h-auto self-start rounded-[2px] shrink-0 border border-foreground"
           />
         )}
         <div className="flex-1 min-w-0">
@@ -1529,7 +1529,7 @@ function WebinarForm({
           Active
         </label>
         <div className="ml-auto flex gap-2">
-          <button onClick={onCancel} className="font-mono text-xs px-4 py-2 border border-foreground/20 rounded-[4px] hover:border-foreground transition-colors">Cancel</button>
+          <button onClick={onCancel} className="font-mono text-xs px-4 py-2 border border-foreground rounded-[4px] hover:border-foreground transition-colors">Cancel</button>
           <button onClick={onSave} disabled={saving || !values.title.trim()} className="font-mono text-xs px-4 py-2 bg-foreground text-background rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] hover:bg-accent hover:text-foreground transition-colors disabled:opacity-40">
             {saving ? 'Saving…' : 'Save'}
           </button>
@@ -1590,7 +1590,7 @@ function WebinarsPanel() {
   return (
     <div className="space-y-3">
       {tableError && (
-        <div className="border border-foreground/20 rounded-[4px] p-5 space-y-3">
+        <div className="border border-foreground rounded-[4px] p-5 space-y-3">
           <p className="font-mono text-xs text-foreground/70">Table missing. Run this SQL in Supabase:</p>
           <pre className="font-mono text-[11px] bg-foreground/5 rounded-[4px] p-4 overflow-x-auto whitespace-pre">{WEBINAR_SQL}</pre>
         </div>
@@ -1606,7 +1606,7 @@ function WebinarsPanel() {
       )}
 
       {webinars.length === 0 && !adding && (
-        <p className="font-mono text-xs text-muted-foreground py-6 text-center border border-dashed border-foreground/15 rounded-[4px]">No webinars yet.</p>
+        <p className="font-mono text-xs text-muted-foreground py-6 text-center border border-dashed border-foreground rounded-[4px]">No webinars yet.</p>
       )}
 
       {webinars.map(w => (
@@ -1617,20 +1617,23 @@ function WebinarsPanel() {
               onSave={async () => { if (await save(editDraft)) { setEditingId(null); setEditDraft(null); } }}
             />
           ) : (
-            <div className={`flex items-stretch border rounded-[8px] overflow-hidden transition-colors ${w.active ? 'border-foreground' : 'border-foreground/20 opacity-50'}`}>
+            <div className={`flex items-start border rounded-[8px] overflow-hidden transition-colors ${w.active ? 'border-foreground' : 'border-foreground opacity-50'}`}>
               {w.thumbnail_url && (
-                <img src={w.thumbnail_url.replace('hqdefault', 'mqdefault')} alt={w.title} className="w-36 h-auto shrink-0 self-start" />
+                <img src={w.thumbnail_url.replace('hqdefault', 'mqdefault')} alt={w.title} className="w-36 h-auto shrink-0 block" />
               )}
-              <div className="flex-1 flex items-center gap-4 px-5 py-4 min-w-0">
-                <div className="flex-1 min-w-0">
-                  <p className="font-sans font-medium text-sm leading-snug truncate">{w.title}</p>
-                  {w.description && (
-                    <p className="font-mono text-[11px] text-muted-foreground mt-1 line-clamp-2">{w.description}</p>
-                  )}
-                </div>
-                <div className="flex gap-1 shrink-0">
-                  <button onClick={() => { setEditingId(w.id); setEditDraft(w); }} className="p-1.5 hover:text-accent transition-colors"><PencilSimple size={18} aria-hidden="true" /><span className="sr-only">Edit</span></button>
-                  <button onClick={async () => { await deleteHubWebinar(w.id); setWebinars(prev => prev.filter(x => x.id !== w.id)); }} className="p-1.5 hover:text-red-500 transition-colors"><Trash size={18} aria-hidden="true" /><span className="sr-only">Delete</span></button>
+              {/* The card is exactly as tall as the thumbnail: the text is laid out in an absolutely positioned layer. */}
+              <div className="relative flex-1 min-w-0 self-stretch min-h-[5rem]">
+                <div className="absolute inset-0 flex items-center gap-4 px-5">
+                  <div className="flex-1 min-w-0">
+                    <p className="font-sans font-medium text-sm leading-snug truncate">{w.title}</p>
+                    {w.description && (
+                      <p className="font-mono text-[11px] text-muted-foreground mt-1 line-clamp-2">{w.description}</p>
+                    )}
+                  </div>
+                  <div className="flex gap-1 shrink-0">
+                    <button onClick={() => { setEditingId(w.id); setEditDraft(w); }} className="p-1.5 hover:text-accent transition-colors"><PencilSimple size={18} aria-hidden="true" /><span className="sr-only">Edit</span></button>
+                    <button onClick={async () => { await deleteHubWebinar(w.id); setWebinars(prev => prev.filter(x => x.id !== w.id)); }} className="p-1.5 hover:text-red-500 transition-colors"><Trash size={18} aria-hidden="true" /><span className="sr-only">Delete</span></button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1658,8 +1661,8 @@ function HubPanel() {
 
 function ComingSoonPanel({ title, description }: { title: string; description: string }) {
   return (
-    <div className="border border-foreground/15 rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-12 flex flex-col items-center justify-center gap-4 text-center min-h-[280px]">
-      <div className="w-px h-8 bg-foreground/20" />
+    <div className="border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-12 flex flex-col items-center justify-center gap-4 text-center min-h-[280px]">
+      <div className="w-px h-8 bg-foreground" />
       <div className="space-y-2">
         <p className="font-sans font-medium text-base">{title}</p>
         <p className="font-mono text-xs text-muted-foreground max-w-xs leading-relaxed">{description}</p>

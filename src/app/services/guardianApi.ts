@@ -14,7 +14,21 @@ interface ApiErrorBody {
   error?: string;
 }
 
-let activeGuardianSession: StoredGuardianSession | null = null;
+const SESSION_KEY = 'alana-guardian-session';
+
+function loadSession(): StoredGuardianSession | null {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed?.token && parsed?.walletAddress ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+// Kept across reloads. The server slides the expiry and re-checks membership on
+// every request, so it is the source of truth; a 401 simply triggers re-signing.
+let activeGuardianSession: StoredGuardianSession | null = typeof window !== 'undefined' ? loadSession() : null;
 
 // The session lives in memory only and lasts 30 minutes. When it is missing or
 // has expired, the app registers a renewer that asks the wallet to sign again,
@@ -64,6 +78,7 @@ export async function apiRequest<T>(
     if (guardian && response.status === 401 && !renewed && sessionRenewer) {
       // Expired or revoked on the server: renew once and retry without dropping the UI.
       activeGuardianSession = null;
+      try { localStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
       if (await renewGuardianSession()) return apiRequest<T>(path, init, guardian, true);
     }
     if (guardian && (response.status === 401 || response.status === 403)) {
@@ -76,23 +91,32 @@ export async function apiRequest<T>(
 }
 
 export function getStoredGuardianSession(): StoredGuardianSession | null {
-  if (
-    !activeGuardianSession ||
-    Date.parse(activeGuardianSession.expiresAt) <= Date.now()
-  ) {
-    activeGuardianSession = null;
-    return null;
-  }
   return activeGuardianSession;
 }
 
 export function storeGuardianSession(session: StoredGuardianSession): void {
   activeGuardianSession = session;
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch { /* storage unavailable */ }
 }
 
 export function clearStoredGuardianSession(): void {
   activeGuardianSession = null;
+  try { localStorage.removeItem(SESSION_KEY); } catch { /* storage unavailable */ }
   window.dispatchEvent(new Event('alana-guardian-session-cleared'));
+}
+
+/** Disconnect: revoke on the server (best effort), then forget locally. */
+export async function revokeGuardianSession(): Promise<void> {
+  const session = activeGuardianSession;
+  if (session) {
+    try {
+      await fetch(`${BASE}/admin/logout`, {
+        method: 'POST',
+        headers: { apikey: publishableKey, Authorization: `Bearer ${publishableKey}`, 'X-Guardian-Session': session.token },
+      });
+    } catch { /* offline: the session still expires server-side */ }
+  }
+  clearStoredGuardianSession();
 }
 
 export async function requestGuardianNonce(

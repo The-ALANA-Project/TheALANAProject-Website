@@ -16,7 +16,9 @@ const ROUTE_PREFIX = "/alana-website-guardian";
 const GUARDIAN_CONTRACT = "0x1093a86C1dcB9F8346ce7657C766802326598D8d";
 const SPECIALIST_CONTRACT = "0xa6eeABe3f6999C08fEf8f0d44D7AaaB2D28042CD";
 const APPRENTICE_CONTRACT = "0x89216a198344d198eA26325C400F8417b6dc9D8C";
-const SESSION_MINUTES = 30;
+// Sessions slide: every verified request pushes expiry out again, so an
+// active admin stays signed in until they disconnect or stay away 30 days.
+const SESSION_MINUTES = 60 * 24 * 30;
 const NONCE_MINUTES = 5;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const PARAGRAPH_CACHE_MS = 5 * 60_000;
@@ -294,7 +296,10 @@ async function requireMember(c: any): Promise<{
 
   await supabase
     .from("guardian_sessions")
-    .update({ last_verified_at: new Date().toISOString() })
+    .update({
+      last_verified_at: new Date().toISOString(),
+      expires_at: addMinutes(new Date(), SESSION_MINUTES),
+    })
     .eq("id", session.id);
 
   return {
@@ -921,6 +926,18 @@ app.get(`${ROUTE_PREFIX}/public/:resource`, async (c) => {
   );
   if (result.error) return jsonError(c, 500, "Unable to load content");
   return c.json({ data: result.data ?? [] });
+});
+
+// Explicit disconnect: revoke the session server-side so a copied token is useless.
+app.post(`${ROUTE_PREFIX}/admin/logout`, async (c) => {
+  const token = c.req.header("X-Guardian-Session");
+  if (!token) return c.json({ data: { revoked: false } });
+  await supabase
+    .from("guardian_sessions")
+    .update({ revoked_at: new Date().toISOString() })
+    .eq("token_hash", await sha256(token))
+    .is("revoked_at", null);
+  return c.json({ data: { revoked: true } });
 });
 
 app.get(`${ROUTE_PREFIX}/admin/session`, async (c) => {

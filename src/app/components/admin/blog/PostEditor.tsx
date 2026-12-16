@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import type { Editor } from '@tiptap/core';
 import { toast } from 'sonner';
-import { CaretDown, CaretLeft, DotsThree, Gear, ImageSquare } from '@phosphor-icons/react';
+import { CalendarBlank, CaretDown, CaretLeft, DotsThree, FloppyDisk, Gear, ImageSquare, PaperPlaneTilt, RocketLaunch } from '@phosphor-icons/react';
 import { askConfirm, askText, setAdminUi } from '../adminUiState';
 import { blogEditorExtensions } from '../../../blog/editorExtensions';
 import {
@@ -17,7 +17,7 @@ const BUTTON =
   'font-mono text-xs px-4 py-2 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] hover:bg-[#262424] hover:text-accent hover:border-accent transition-colors disabled:opacity-50 disabled:pointer-events-none';
 const GHOST = 'flex items-center gap-1.5 h-8 px-2.5 rounded-[4px] font-mono text-[11px] uppercase tracking-widest hover:bg-foreground/10 transition-colors';
 const BUTTON_PRIMARY = `${BUTTON} bg-accent text-accent-foreground border-accent`;
-const FIELD = 'font-sans text-sm bg-transparent border-b border-foreground/20 focus:border-foreground outline-none pb-0.5 w-full transition-colors';
+const FIELD = 'font-sans text-sm bg-transparent border-b border-foreground focus:border-foreground outline-none pb-0.5 w-full transition-colors';
 const LABEL = 'font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-1 block';
 
 const slugify = (value: string) =>
@@ -66,11 +66,29 @@ export default function PostEditor({ postId, onClose, onChanged }: Props) {
   return <EditorForm initial={post} onClose={onClose} onChanged={onChanged} />;
 }
 
+function FloatBtn({ label, onClick, disabled = false, active = false, primary = false, children }: {
+  label: string; onClick: () => void; disabled?: boolean; active?: boolean; primary?: boolean; children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button" aria-label={label} aria-pressed={active || undefined} disabled={disabled} onClick={onClick}
+      className={`group relative flex h-10 w-10 items-center justify-center rounded-[6px] transition-colors disabled:opacity-40 disabled:pointer-events-none ${
+        primary ? 'bg-accent text-accent-foreground hover:bg-foreground hover:text-accent' : active ? 'bg-foreground text-background' : 'hover:bg-foreground/10'
+      }`}
+    >
+      {children}
+      <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-[4px] bg-foreground px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-background opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        {label}
+      </span>
+    </button>
+  );
+}
+
 function Accordion({ id, title, current, setCurrent, children }: {
   id: string; title: string; current: string; setCurrent: (id: string) => void; children: React.ReactNode;
 }) {
   return (
-    <section className="border-b border-foreground/10">
+    <section className="border-b border-foreground">
       <button className="w-full flex items-center justify-between py-3 font-mono text-[11px] uppercase tracking-widest" onClick={() => setCurrent(current === id ? '' : id)} aria-expanded={current === id}>
         {title}
         <CaretDown size={12} className={`transition-transform ${current === id ? '' : '-rotate-90'}`} />
@@ -283,51 +301,61 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     : { label: busy === 'Publish' ? 'Publishing…' : 'Publish', run: () => changeStatus('published', 'Published', 'Publish this post to the public blog now?') };
 
   return (
-    <div className="post-editor -mt-8">
+    <div className="post-editor">
       <style>{editorCss}</style>
 
-      {/* Slim action bar */}
-      <div className="sticky top-20 z-30 h-14 flex items-center gap-3 bg-background/95 backdrop-blur border-b border-foreground/10">
-        <button className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground" onClick={leave}>
-          <CaretLeft size={14} /> Posts
-        </button>
-        <span className="h-4 w-px bg-foreground/15" />
-        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-foreground/30 rounded-[4px]">{STATUS_LABEL[status]}</span>
-        <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          {uploading ? 'Uploading image…' : dirty ? 'Unsaved changes' : id ? 'All changes saved' : ''}
-        </span>
-        <div className="ml-auto flex items-center gap-2">
-          <button className={`${GHOST} ${settingsOpen ? 'bg-foreground/10' : ''}`} onClick={() => setSettingsOpen(o => !o)} aria-pressed={settingsOpen} title="Post settings">
-            <Gear size={16} /> <span className="hidden md:inline">Settings</span>
-          </button>
-          {status !== 'published' && (
-            <button className={BUTTON} disabled={disabled || !canSave} onClick={saveDraft}>{busy === 'Save' ? 'Saving…' : 'Save draft'}</button>
-          )}
-          <button className={BUTTON_PRIMARY} disabled={disabled || !canSave} onClick={primary.run}>{primary.label}</button>
-          <div className="relative" ref={menuRef}>
-            <button className={GHOST} onClick={() => setMenuOpen(o => !o)} aria-label="More actions" aria-expanded={menuOpen}><DotsThree size={20} weight="bold" /></button>
-            {menuOpen && (
-              <div className="absolute right-0 mt-2 w-60 py-1 border border-foreground/20 bg-background shadow-lg rounded-[4px] z-40">
-                {status === 'draft' && <MenuItem busy={disabled} close={() => setMenuOpen(false)} off={!canSave} onClick={() => changeStatus('in_review', 'Submitted for review')}>Submit for review</MenuItem>}
-                {status !== 'published' && <MenuItem busy={disabled} close={() => setMenuOpen(false)} off={!canSave} onClick={() => openSection('schedule')}>{status === 'scheduled' ? 'Reschedule…' : 'Schedule…'}</MenuItem>}
-                {(status === 'published' || status === 'scheduled' || status === 'in_review') && (
-                  <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={unpublish}>{status === 'in_review' ? 'Back to draft' : 'Unpublish'}</MenuItem>
-                )}
-                {id && status === 'published' && <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={toggleHero}>{isHero ? 'Remove from featured' : 'Make featured'}</MenuItem>}
-                {id && <MenuItem busy={disabled} close={() => setMenuOpen(false)} danger onClick={trash}>Move to trash</MenuItem>}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
+      {/* Floating icon bar */}
+      <nav
+        aria-label="Post actions"
+        className="fixed top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-1 rounded-[10px] border border-foreground bg-background p-1.5 shadow-lg transition-[right] duration-200"
+        style={{ right: settingsOpen ? 356 : 16 }}
+      >
+        <FloatBtn label="Back to posts" onClick={leave}><CaretLeft size={18} /></FloatBtn>
+        <span className="my-0.5 h-px w-6 bg-foreground" />
+        <FloatBtn label="Settings" active={settingsOpen} onClick={() => setSettingsOpen(o => !o)}><Gear size={18} /></FloatBtn>
+        <FloatBtn label={status === 'published' ? 'Update' : 'Save draft'} disabled={disabled || !canSave} onClick={saveDraft}><FloppyDisk size={18} /></FloatBtn>
+        {status === 'draft' && (
+          <FloatBtn label="Submit for review" disabled={disabled || !canSave} onClick={() => changeStatus('in_review', 'Submitted for review')}><PaperPlaneTilt size={18} /></FloatBtn>
+        )}
+        {status !== 'published' && (
+          <FloatBtn label={status === 'scheduled' ? 'Reschedule' : 'Schedule'} disabled={disabled || !canSave} onClick={() => openSection('schedule')}><CalendarBlank size={18} /></FloatBtn>
+        )}
+        {status !== 'published' && (
+          <FloatBtn label="Publish" primary disabled={disabled || !canSave} onClick={() => changeStatus('published', 'Published', 'Publish this post to the public blog now?')}><RocketLaunch size={18} /></FloatBtn>
+        )}
+        {(id || status !== 'draft') && (
+          <>
+            <span className="my-0.5 h-px w-6 bg-foreground" />
+            <div className="relative" ref={menuRef}>
+              <FloatBtn label="More" active={menuOpen} onClick={() => setMenuOpen(o => !o)}><DotsThree size={20} weight="bold" /></FloatBtn>
+              {menuOpen && (
+                <div className="absolute right-full top-0 mr-3 w-56 py-1 border border-foreground bg-background shadow-lg rounded-[4px]">
+                  {(status === 'published' || status === 'scheduled' || status === 'in_review') && (
+                    <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={unpublish}>{status === 'in_review' ? 'Back to draft' : 'Unpublish'}</MenuItem>
+                  )}
+                  {id && status === 'published' && <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={toggleHero}>{isHero ? 'Remove from featured' : 'Make featured'}</MenuItem>}
+                  {id && <MenuItem busy={disabled} close={() => setMenuOpen(false)} danger onClick={trash}>Move to trash</MenuItem>}
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </nav>
 
       <div className="flex items-start">
         {/* Writing canvas */}
         <div className="flex-1 min-w-0 py-10">
           <div className="max-w-[720px] mx-auto space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-foreground rounded-[4px]">{STATUS_LABEL[status]}</span>
+              {isHero && <span className="font-mono text-[10px] uppercase tracking-widest text-accent">Featured</span>}
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                {uploading ? 'Uploading image…' : dirty ? 'Unsaved changes' : id ? 'All changes saved' : ''}
+              </span>
+            </div>
             {hero.url ? (
               <div className="group relative">
-                <img src={hero.url} alt="" className="w-full h-auto rounded-[4px] border border-foreground/15" />
+                <img src={hero.url} alt="" className="w-full h-auto rounded-[4px] border border-foreground" />
                 <div className="absolute right-3 top-3 flex gap-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                   <button className={`${BUTTON} bg-background`} disabled={disabled} onClick={() => heroInput.current?.click()}>Replace</button>
                   <button className={`${BUTTON} bg-background`} disabled={disabled} onClick={() => { setHero({ url: '', width: null, height: null }); touch(); }}>Remove</button>
@@ -335,7 +363,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
               </div>
             ) : (
               <button
-                className="w-full flex items-center justify-center gap-2 h-24 border border-dashed border-foreground/25 rounded-[4px] font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground hover:border-foreground/50 transition-colors"
+                className="w-full flex items-center justify-center gap-2 h-24 border border-dashed border-foreground rounded-[4px] font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
                 disabled={disabled} onClick={() => heroInput.current?.click()}
               >
                 <ImageSquare size={18} /> Add cover image
@@ -367,7 +395,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
         {/* Settings drawer: closed by default to keep the page calm */}
         {settingsOpen && (
-          <aside className="fixed right-0 top-[8.5rem] bottom-0 z-30 w-[340px] max-w-full overflow-y-auto border-l border-foreground/15 bg-background px-5 shadow-xl xl:sticky xl:shadow-none xl:h-[calc(100vh-8.5rem)] xl:shrink-0">
+          <aside className="fixed right-0 top-20 bottom-0 z-30 w-[340px] max-w-full overflow-y-auto border-l border-foreground bg-background px-5 shadow-xl">
             <Accordion id="details" title="Details" current={section} setCurrent={setSection}>
               <div>
                 <label className={LABEL}>Slug</label>

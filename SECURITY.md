@@ -8,8 +8,11 @@ direct access is revoked from the `anon` and `authenticated` roles.
 
 The Guardian Edge Function verifies a signed wallet
 message and calls Unlock Protocol's `getHasValidKey` against the Nucleus
-Guardian lock on Optimism. Administrative requests use 30-minute,
-origin-bound sessions and repeat the active-membership check server-side.
+Guardian lock on Optimism. Administrative requests use origin-bound
+sessions and repeat the active-membership check server-side on every request.
+Sessions slide (30 days of inactivity), are kept in the browser's localStorage so a
+reload does not sign the admin out, and are revoked server-side when the wallet is
+disconnected.
 Managed mutations are allowlisted, validated, rate-limited, and audited.
 
 The browser's NFT detection remains a presentation aid only. It is never an
