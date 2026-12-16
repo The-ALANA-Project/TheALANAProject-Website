@@ -19,7 +19,7 @@ function Btn({ label, active, disabled, onClick, children }: {
       disabled={disabled}
       onMouseDown={e => e.preventDefault()}
       onClick={onClick}
-      className={`h-8 min-w-8 px-2 inline-flex items-center justify-center rounded-[4px] font-mono text-xs transition-colors disabled:opacity-30 ${
+      className={`h-8 min-w-8 px-2 lg:w-9 lg:px-0 inline-flex items-center justify-center rounded-[4px] font-mono text-xs transition-colors disabled:opacity-30 ${
         active ? 'bg-foreground text-background' : 'hover:bg-foreground/10'
       }`}
     >
@@ -28,7 +28,7 @@ function Btn({ label, active, disabled, onClick, children }: {
   );
 }
 
-const Sep = () => <span className="w-px h-5 bg-foreground mx-1" aria-hidden />;
+const Sep = () => <span className="w-px h-5 bg-foreground mx-1 lg:w-5 lg:h-px lg:mx-0 lg:my-1" aria-hidden />;
 
 export function EditorToolbar({ editor, onPickImage }: { editor: Editor; onPickImage: (file: File) => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -67,7 +67,7 @@ export function EditorToolbar({ editor, onPickImage }: { editor: Editor; onPickI
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-0.5 border border-foreground rounded-[4px] p-1 bg-background sticky top-24 z-10">
+    <div className="flex flex-wrap items-center gap-0.5 border border-foreground rounded-[4px] p-1 bg-background shadow-lg sticky top-36 z-20 lg:flex-col lg:flex-nowrap lg:w-fit lg:max-h-[calc(100vh-11rem)] lg:overflow-y-auto">
       <Btn label="Undo" disabled={!editor.can().undo()} onClick={() => chain().undo().run()}><ArrowCounterClockwise size={16} /></Btn>
       <Btn label="Redo" disabled={!editor.can().redo()} onClick={() => chain().redo().run()}><ArrowClockwise size={16} /></Btn>
       <Sep />

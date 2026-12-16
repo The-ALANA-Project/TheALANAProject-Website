@@ -72,12 +72,12 @@ function FloatBtn({ label, onClick, disabled = false, active = false, primary = 
   return (
     <button
       type="button" aria-label={label} aria-pressed={active || undefined} disabled={disabled} onClick={onClick}
-      className={`group relative flex h-10 w-10 items-center justify-center rounded-[6px] transition-colors disabled:opacity-40 disabled:pointer-events-none ${
+      className={`group relative flex h-9 w-9 items-center justify-center rounded-[6px] transition-colors disabled:opacity-40 disabled:pointer-events-none ${
         primary ? 'bg-accent text-accent-foreground hover:bg-foreground hover:text-accent' : active ? 'bg-foreground text-background' : 'hover:bg-foreground/10'
       }`}
     >
       {children}
-      <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-[4px] bg-foreground px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-background opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+      <span className="pointer-events-none absolute top-full left-1/2 z-50 mt-2 -translate-x-1/2 whitespace-nowrap rounded-[4px] bg-foreground px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-background opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         {label}
       </span>
     </button>
@@ -304,32 +304,33 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     <div className="post-editor">
       <style>{editorCss}</style>
 
-      {/* Floating icon bar */}
-      <nav
-        aria-label="Post actions"
-        className="fixed top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-1 rounded-[10px] border border-foreground bg-background p-1.5 shadow-lg transition-[right] duration-200"
-        style={{ right: settingsOpen ? 356 : 16 }}
-      >
+      {/* Action bar: icons only */}
+      <div className="sticky top-20 z-30 flex h-14 items-center gap-2 border-b border-foreground bg-background/95 backdrop-blur">
         <FloatBtn label="Back to posts" onClick={leave}><CaretLeft size={18} /></FloatBtn>
-        <span className="my-0.5 h-px w-6 bg-foreground" />
-        <FloatBtn label="Settings" active={settingsOpen} onClick={() => setSettingsOpen(o => !o)}><Gear size={18} /></FloatBtn>
-        <FloatBtn label={status === 'published' ? 'Update' : 'Save draft'} disabled={disabled || !canSave} onClick={saveDraft}><FloppyDisk size={18} /></FloatBtn>
-        {status === 'draft' && (
-          <FloatBtn label="Submit for review" disabled={disabled || !canSave} onClick={() => changeStatus('in_review', 'Submitted for review')}><PaperPlaneTilt size={18} /></FloatBtn>
-        )}
-        {status !== 'published' && (
-          <FloatBtn label={status === 'scheduled' ? 'Reschedule' : 'Schedule'} disabled={disabled || !canSave} onClick={() => openSection('schedule')}><CalendarBlank size={18} /></FloatBtn>
-        )}
-        {status !== 'published' && (
-          <FloatBtn label="Publish" primary disabled={disabled || !canSave} onClick={() => changeStatus('published', 'Published', 'Publish this post to the public blog now?')}><RocketLaunch size={18} /></FloatBtn>
-        )}
-        {(id || status !== 'draft') && (
-          <>
-            <span className="my-0.5 h-px w-6 bg-foreground" />
+        <span className="h-5 w-px bg-foreground" />
+        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-foreground rounded-[4px]">{STATUS_LABEL[status]}</span>
+        {isHero && <span className="font-mono text-[10px] uppercase tracking-widest text-accent">Featured</span>}
+        <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          {uploading ? 'Uploading image…' : dirty ? 'Unsaved changes' : id ? 'All changes saved' : ''}
+        </span>
+
+        <div className="ml-auto flex items-center gap-1">
+          <FloatBtn label="Settings" active={settingsOpen} onClick={() => setSettingsOpen(o => !o)}><Gear size={18} /></FloatBtn>
+          <FloatBtn label={status === 'published' ? 'Update' : 'Save draft'} disabled={disabled || !canSave} onClick={saveDraft}><FloppyDisk size={18} /></FloatBtn>
+          {status === 'draft' && (
+            <FloatBtn label="Submit for review" disabled={disabled || !canSave} onClick={() => changeStatus('in_review', 'Submitted for review')}><PaperPlaneTilt size={18} /></FloatBtn>
+          )}
+          {status !== 'published' && (
+            <FloatBtn label={status === 'scheduled' ? 'Reschedule' : 'Schedule'} disabled={disabled || !canSave} onClick={() => openSection('schedule')}><CalendarBlank size={18} /></FloatBtn>
+          )}
+          {status !== 'published' && (
+            <FloatBtn label="Publish" primary disabled={disabled || !canSave} onClick={() => changeStatus('published', 'Published', 'Publish this post to the public blog now?')}><RocketLaunch size={18} /></FloatBtn>
+          )}
+          {(id || status !== 'draft') && (
             <div className="relative" ref={menuRef}>
               <FloatBtn label="More" active={menuOpen} onClick={() => setMenuOpen(o => !o)}><DotsThree size={20} weight="bold" /></FloatBtn>
               {menuOpen && (
-                <div className="absolute right-full top-0 mr-3 w-56 py-1 border border-foreground bg-background shadow-lg rounded-[4px]">
+                <div className="absolute right-0 top-full z-50 mt-2 w-56 py-1 border border-foreground bg-background shadow-lg rounded-[4px]">
                   {(status === 'published' || status === 'scheduled' || status === 'in_review') && (
                     <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={unpublish}>{status === 'in_review' ? 'Back to draft' : 'Unpublish'}</MenuItem>
                   )}
@@ -338,21 +339,19 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
                 </div>
               )}
             </div>
-          </>
-        )}
-      </nav>
+          )}
+        </div>
+      </div>
 
       <div className="flex items-start">
         {/* Writing canvas */}
         <div className="flex-1 min-w-0 py-10">
-          <div className="max-w-[720px] mx-auto space-y-5">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-foreground rounded-[4px]">{STATUS_LABEL[status]}</span>
-              {isHero && <span className="font-mono text-[10px] uppercase tracking-widest text-accent">Featured</span>}
-              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                {uploading ? 'Uploading image…' : dirty ? 'Unsaved changes' : id ? 'All changes saved' : ''}
-              </span>
-            </div>
+          <div className="relative max-w-[720px] mx-auto space-y-5">
+            {editor ? (
+              <div className="lg:absolute lg:right-full lg:mr-5 lg:top-0 lg:h-full">
+                <EditorToolbar editor={editor} onPickImage={insertImage} />
+              </div>
+            ) : null}
             {hero.url ? (
               <div className="group relative">
                 <img src={hero.url} alt="" className="w-full h-auto rounded-[4px] border border-foreground" />
@@ -388,7 +387,6 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
               value={subtitle}
               onChange={e => { setSubtitle(e.target.value); touch(); }}
             />
-            {editor ? <EditorToolbar editor={editor} onPickImage={insertImage} /> : null}
             <EditorContent editor={editor} />
           </div>
         </div>
