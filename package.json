@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --config vite.figma.config.ts",
-    "build": "vite build --config vite.figma.config.ts",
+    "build": "vite build --config vite.figma.config.ts && node scripts/prerender-blog.mjs",
+    "prerender": "node scripts/prerender-blog.mjs",
     "preview": "vite preview --config vite.figma.config.ts",
     "typecheck": "tsc --noEmit",
     "format": "oxfmt"

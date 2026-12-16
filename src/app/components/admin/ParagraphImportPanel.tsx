@@ -111,9 +111,8 @@ export function ParagraphImportPanel() {
   return (
     <section className="mb-10 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] p-6 space-y-4">
       <div>
-        <h3 className="font-sans text-lg font-medium">Import archived Paragraph articles</h3>
-        <p className="font-mono text-xs text-muted-foreground mt-1 max-w-2xl">
-          One-time Guardian tool. Copies each article into the new blog, re-hosts its images on Pinata,
+        <p className="font-mono text-xs text-muted-foreground max-w-2xl">
+          Copies each article into the new blog, re-hosts its images on Pinata,
           and keeps slugs, dates, authors, tags and hero settings. Safe to run again.
         </p>
       </div>

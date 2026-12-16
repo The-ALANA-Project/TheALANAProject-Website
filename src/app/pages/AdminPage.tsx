@@ -5,10 +5,10 @@ import { ArrowClockwise, Eye, EyeSlash, PencilSimple, PushPin, Trash, X as XIcon
 import { Footer } from '../components/Footer';
 import { Button } from '../components/ui/button';
 import { ParagraphImportPanel } from '../components/admin/ParagraphImportPanel';
-import { AdminShell, NAV } from '../components/admin/AdminShell';
+import { AdminShell, NAV, labelFor } from '../components/admin/AdminShell';
 import { BlogPostsPanel } from '../components/admin/blog/BlogPostsPanel';
 import { Seo } from '../components/Seo';
-import { fetchAllBlogPosts, formatPubDate, type BlogPost } from '../services/blogService';
+import { fetchBlogPosts, fetchAllBlogPosts, formatPubDate, type BlogPost } from '../services/blogService';
 import {
   fetchCurations,
   upsertCuration,
@@ -925,19 +925,18 @@ function StoriesPanel() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [link, setLink] = useState('');
 
   const load = useCallback(async () => {
     setLoading(true);
     setLoadError(null);
     try {
-      const [fetchedPosts, fetchedFlags] = await Promise.all([
-        fetchAllBlogPosts(),
-        fetchStoryFlags(),
-      ]);
+      // The feed is only used to look up the articles you add by link.
+      const [fetchedPosts, fetchedFlags] = await Promise.all([fetchBlogPosts(), fetchStoryFlags()]);
       setPosts(fetchedPosts);
       setFlags(fetchedFlags);
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'Failed to load posts');
+      setLoadError(err instanceof Error ? err.message : 'Failed to load stories');
     } finally {
       setLoading(false);
     }
@@ -945,25 +944,46 @@ function StoriesPanel() {
 
   useEffect(() => { load(); }, [load]);
 
-  const flagMap = useMemo(() => new Map(flags.map(f => [f.guid, f.flagged])), [flags]);
-  const flaggedCount = flags.filter(f => f.flagged).length;
+  const added = useMemo(() => flags.filter(f => f.flagged), [flags]);
+  const postByGuid = useMemo(() => new Map(posts.map(p => [p.guid, p])), [posts]);
 
-  async function handleToggle(guid: string) {
-    const current = flagMap.get(guid) ?? false;
-    const next = !current;
+  function findPost(input: string): BlogPost | null {
+    let slug = '';
+    try {
+      const url = new URL(input.trim());
+      slug = decodeURIComponent(url.pathname.split('/').filter(Boolean).pop() ?? '').toLowerCase();
+    } catch {
+      slug = input.trim().replace(/^\/?(blog\/)?/, '').toLowerCase();
+    }
+    if (!slug) return null;
+    return posts.find(p => p.slug.toLowerCase() === slug || p.originalUrl.toLowerCase().endsWith(`/${slug}`)) ?? null;
+  }
+
+  async function setFlag(guid: string, flagged: boolean) {
     setSaving(true);
-    await upsertStoryFlag({ guid, flagged: next });
-    setFlags(prev => {
-      const exists = prev.find(f => f.guid === guid);
-      if (exists) return prev.map(f => f.guid === guid ? { ...f, flagged: next } : f);
-      return [...prev, { guid, flagged: next }];
-    });
-    setSaving(false);
-    toast.success(next ? 'Post flagged for Community Stories' : 'Post removed from Community Stories');
+    try {
+      await upsertStoryFlag({ guid, flagged });
+      setFlags(prev => prev.some(f => f.guid === guid)
+        ? prev.map(f => f.guid === guid ? { ...f, flagged } : f)
+        : [...prev, { guid, flagged }]);
+      return true;
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not save');
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleAdd() {
+    const post = findPost(link);
+    if (!post) { toast.error('No article found for that link. Paste the link of a blog article.'); return; }
+    if (added.some(f => f.guid === post.guid)) { toast.message('That story is already added'); setLink(''); return; }
+    if (await setFlag(post.guid, true)) { toast.success(`Added "${post.title}"`); setLink(''); }
   }
 
   if (loading) {
-    return <div className="space-y-3">{[1,2,3,4,5].map(i => <div key={i} className="h-16 bg-muted animate-pulse" />)}</div>;
+    return <div className="space-y-3">{[1,2,3].map(i => <div key={i} className="h-16 bg-muted animate-pulse" />)}</div>;
   }
 
   if (loadError) {
@@ -983,72 +1003,62 @@ function StoriesPanel() {
   return (
     <div className="space-y-6">
       <p className="font-mono text-xs text-muted-foreground leading-relaxed">
-        Flag any posts you want to include in Community Stories. On each page load, 3 are picked at random from your flagged selection. If nothing is flagged, 3 random posts from the full feed are shown instead.
+        Paste the link of each article you want to showcase. On every page load, 3 are picked at random from this list. If the list is empty, 3 random articles from the blog are shown instead.
       </p>
 
-      {/* Column headers */}
-      <div className="grid grid-cols-[1fr_auto] gap-x-6 px-5 pb-2 border-b border-foreground">
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Article</span>
-          {saving
-            ? <span className="font-mono text-[10px] text-muted-foreground animate-pulse">Saving…</span>
-            : (
-              <button
-                onClick={load}
-                title="Reload feed"
-                className="text-muted-foreground hover:text-foreground hover:rotate-180 transition-all duration-300 cursor-pointer"
-              >
-                <ArrowClockwise size={14} aria-hidden="true" />
-                <span className="sr-only">Refresh</span>
-              </button>
-            )
-          }
+      <form
+        className="flex flex-wrap items-end gap-3"
+        onSubmit={e => { e.preventDefault(); void handleAdd(); }}
+      >
+        <div className="flex-1 min-w-[16rem]">
+          <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">Article link</label>
+          <input
+            value={link}
+            onChange={e => setLink(e.target.value)}
+            placeholder="https://the-alana-project.xyz/blog/your-article"
+            className="w-full font-sans text-sm bg-transparent border-b border-foreground focus:border-accent outline-none pb-1"
+          />
         </div>
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground text-center">
-            Flagged{flaggedCount > 0 ? ` (${flaggedCount})` : ''}
-          </span>
-        </div>
-      </div>
+        <button
+          type="submit"
+          disabled={saving || !link.trim()}
+          className="font-mono text-xs uppercase tracking-widest px-4 py-2.5 border border-foreground rounded-tl-[4px] rounded-tr-none rounded-br-[24px] rounded-bl-[4px] hover:bg-[#262424] hover:text-accent hover:border-accent transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        >
+          Add story
+        </button>
+      </form>
 
-      {/* Post rows */}
       <div className="space-y-3">
-        {posts.map(post => {
-          const isFlagged = flagMap.get(post.guid) ?? false;
+        <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          Showcased stories{added.length > 0 ? ` (${added.length})` : ''}
+        </p>
+        {added.length === 0 && (
+          <p className="font-mono text-xs text-muted-foreground py-6 text-center border border-dashed border-foreground rounded-[4px]">
+            No stories added yet.
+          </p>
+        )}
+        {added.map(flag => {
+          const post = postByGuid.get(flag.guid);
           return (
-            <div
-              key={post.guid}
-              className={`flex items-stretch border rounded-[8px] overflow-hidden transition-colors ${
-                isFlagged ? 'border-accent bg-accent/5' : 'border-foreground'
-              }`}
-            >
-              {post.imageUrl && (
-                <img src={post.imageUrl} alt="" className="w-36 h-auto shrink-0" />
-              )}
-              <div className="flex-1 flex items-center gap-6 px-5 py-4 min-w-0">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    {isFlagged && (
-                      <span className="font-mono text-[9px] uppercase tracking-widest text-accent bg-accent/15 px-1.5 py-0.5 shrink-0">
-                        Flagged
-                      </span>
-                    )}
-                    <p className="font-sans font-medium text-sm leading-snug truncate">{post.title}</p>
+            <div key={flag.guid} className="flex items-start border border-foreground rounded-[8px] overflow-hidden">
+              {post?.imageUrl && <img src={post.imageUrl} alt="" className="w-36 h-auto shrink-0 block" />}
+              <div className="relative flex-1 min-w-0 self-stretch min-h-[5rem]">
+                <div className="absolute inset-0 flex items-center gap-4 px-5">
+                  <div className="flex-1 min-w-0">
+                    <p className="font-sans font-medium text-sm leading-snug truncate">{post?.title ?? 'Article no longer in the feed'}</p>
+                    <p className="font-mono text-[11px] text-muted-foreground mt-1 truncate">
+                      {post ? `${post.author} · ${formatPubDate(post.pubDate)} · /blog/${post.slug}` : flag.guid}
+                    </p>
                   </div>
-                  <p className="font-mono text-[11px] text-muted-foreground mt-1 truncate">
-                    {post.author} · {formatPubDate(post.pubDate)}
-                  </p>
+                  <button
+                    onClick={async () => { if (await setFlag(flag.guid, false)) toast.success('Story removed'); }}
+                    disabled={saving}
+                    className="p-1.5 hover:text-red-500 transition-colors shrink-0"
+                  >
+                    <Trash size={18} aria-hidden="true" />
+                    <span className="sr-only">Remove story</span>
+                  </button>
                 </div>
-                <button
-                  onClick={() => handleToggle(post.guid)}
-                  disabled={saving}
-                  title={isFlagged ? 'Remove from Community Stories' : 'Flag for Community Stories'}
-                  className={`flex items-center justify-center w-9 h-9 shrink-0 transition-colors ${
-                    isFlagged ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  Flag
-                </button>
               </div>
             </div>
           );
@@ -1210,8 +1220,15 @@ function ToolsPanel() {
       return;
     }
     let fetched = data;
-    if (fetched.length === 0) {
-      const results = await Promise.all(TOOL_SEEDS.map(s => seedTool(s)));
+    // First run seeds everything. Afterwards, "Built by ALANA" tools that the website
+    // always shows (for example Governance) are added when they are missing, so the
+    // admin panel matches the public page.
+    const have = new Set(fetched.map(t => t.name.toLowerCase()));
+    const missing = fetched.length === 0
+      ? TOOL_SEEDS
+      : TOOL_SEEDS.filter(s => s.category === 'alana' && !have.has(s.name.toLowerCase()));
+    if (missing.length > 0) {
+      const results = await Promise.all(missing.map(s => seedTool(s)));
       const firstErr = results.find(r => r.error)?.error ?? null;
       if (firstErr) setWriteError(firstErr);
       fetched = await fetchCommunityTools();
@@ -1674,6 +1691,27 @@ function ComingSoonPanel({ title, description }: { title: string; description: s
   );
 }
 
+const VIEW_HINTS: Record<string, string> = {
+  'blog/curation': 'Choose the featured article and the order of articles on the blog.',
+  'blog/import': 'One-time tool to copy archived Paragraph articles into the new blog.',
+  'hub/webinars': 'Webinars shown on the HUB page.',
+  'community/ticker': 'Messages in the community ticker.',
+  'community/members': 'People shown in the community directory.',
+  'community/stories': 'Articles showcased on the community page.',
+  'community/tools': 'Tools listed on the community page.',
+};
+
+function ViewHeader({ section }: { section: string }) {
+  const hint = VIEW_HINTS[section];
+  if (!hint) return null;
+  return (
+    <div className="mb-6">
+      <h3 className="font-sans text-2xl">{labelFor(section).item}</h3>
+      <p className="font-mono text-[11px] text-muted-foreground mt-1">{hint}</p>
+    </div>
+  );
+}
+
 // ── Admin Page ─────────────────────────────────────────────────────────────
 export function AdminPage() {
   const {
@@ -1687,9 +1725,11 @@ export function AdminPage() {
     const hash = window.location.hash.replace('#', '');
     return NAV.some(g => g.items.some(i => i.id === hash)) ? hash : 'blog/all';
   });
+  const [navNonce, setNavNonce] = useState(0);
   const [badges, setBadges] = useState<Record<string, number>>({});
   const selectSection = (id: string) => {
     setSection(id);
+    setNavNonce(n => n + 1);
     window.history.replaceState(null, '', `#${id}`);
     window.scrollTo({ top: 0 });
   };
@@ -1760,11 +1800,12 @@ export function AdminPage() {
     <>
       <Seo title="Guardian Panel" path="/admin" noIndex />
       <AdminShell active={section} onSelect={selectSection} badges={badges}>
+        <ViewHeader section={section} />
         {area === 'blog' && view === 'curation' && <BlogCurationPanel />}
         {area === 'blog' && view === 'import' && <ParagraphImportPanel />}
         {area === 'blog' && view !== 'curation' && view !== 'import' && (
           <BlogPostsPanel
-            key={view === 'new' ? 'new' : 'list'}
+            key={`${view}-${navNonce}`}
             creating={view === 'new'}
             onDone={() => selectSection('blog/all')}
             filter={(view === 'new' ? 'all' : view) as 'all' | 'in_review' | 'draft' | 'scheduled' | 'published' | 'trash'}

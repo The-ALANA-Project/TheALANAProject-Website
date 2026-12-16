@@ -83,6 +83,28 @@ export function BlogArticlePage() {
           type="article"
           author={post.author}
           publishedTime={post.pubDate}
+          jsonLd={[
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: post.title,
+              description: post.seoDescription || post.excerpt,
+              image: [post.seoImage || post.imageUrl].filter(Boolean),
+              datePublished: post.pubDate,
+              author: { '@type': 'Person', name: post.author },
+              publisher: { '@type': 'Organization', name: 'The ALANA Project', url: 'https://the-alana-project.xyz' },
+              mainEntityOfPage: `https://the-alana-project.xyz/blog/${post.slug}`,
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://the-alana-project.xyz' },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://the-alana-project.xyz/blog' },
+                { '@type': 'ListItem', position: 3, name: post.title, item: `https://the-alana-project.xyz/blog/${post.slug}` },
+              ],
+            },
+          ]}
         />
       )}
       <div className="relative min-h-[calc(100vh-160px)] w-full px-8 md:px-16 max-w-6xl mx-auto py-12">

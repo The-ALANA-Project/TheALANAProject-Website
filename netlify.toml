@@ -1,0 +1,20 @@
+# Netlify builds from GitHub on every push, and whenever the blog build hook fires
+# (publish, edit, unpublish, delete, or a scheduled post going live).
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+# SPA fallback lives in public/_redirects. Static files such as
+# dist/blog/<slug>/index.html win over that rewrite, so prerendered articles are
+# served as is.
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import type { Editor } from '@tiptap/core';
 import { toast } from 'sonner';
-import { CalendarBlank, CaretDown, CaretLeft, DotsThree, FloppyDisk, Gear, ImageSquare, PaperPlaneTilt, RocketLaunch } from '@phosphor-icons/react';
+import { CalendarBlank, CaretDown, DotsThree, FloppyDisk, Gear, ImageSquare, PaperPlaneTilt, RocketLaunch } from '@phosphor-icons/react';
 import { askConfirm, askText, setAdminUi } from '../adminUiState';
 import { blogEditorExtensions } from '../../../blog/editorExtensions';
 import {
@@ -287,11 +287,6 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
     }
   }
 
-  const leave = async () => {
-    if (dirty && !(await askConfirm('You have unsaved changes. Leave without saving?', 'Leave'))) return;
-    onClose();
-  };
-
   const disabled = busy !== null || uploading;
   const canSave = title.trim().length > 0;
   const openSection = (id: string) => { setSettingsOpen(true); setSection(id); setMenuOpen(false); };
@@ -306,8 +301,6 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
       {/* Action bar: icons only */}
       <div className="sticky top-20 z-30 flex h-14 items-center gap-2 border-b border-foreground bg-background/95 backdrop-blur">
-        <FloatBtn label="Back to posts" onClick={leave}><CaretLeft size={18} /></FloatBtn>
-        <span className="h-5 w-px bg-foreground" />
         <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-foreground rounded-[4px]">{STATUS_LABEL[status]}</span>
         {isHero && <span className="font-mono text-[10px] uppercase tracking-widest text-accent">Featured</span>}
         <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-muted-foreground">

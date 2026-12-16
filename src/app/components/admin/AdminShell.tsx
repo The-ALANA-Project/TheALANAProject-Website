@@ -1,35 +1,32 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Icon } from '@phosphor-icons/react';
-import {
-  Article, CalendarBlank, CaretDown, CheckCircle, DownloadSimple, List, Megaphone, PencilSimple, PencilSimpleLine,
-  Quotes, SidebarSimple, Star, Tray, Trash, User, UsersThree, VideoCamera, Wrench, X, Stack,
-} from '@phosphor-icons/react';
+import { Article, CaretDown, List, SidebarSimple, UsersThree, VideoCamera, X } from '@phosphor-icons/react';
 import { closeDialog, confirmLeave, useAdminUi, useDialogRequest } from './adminUiState';
 
-export interface NavItem { id: string; label: string; icon: Icon; badge?: number }
+export interface NavItem { id: string; label: string }
 export interface NavGroup { id: string; label: string; icon: Icon; items: NavItem[] }
 
 export const NAV: NavGroup[] = [
   {
     id: 'blog', label: 'Blog', icon: Article, items: [
-      { id: 'blog/new', label: 'New post', icon: PencilSimpleLine },
-      { id: 'blog/all', label: 'All posts', icon: Stack },
-      { id: 'blog/in_review', label: 'Review queue', icon: Tray },
-      { id: 'blog/draft', label: 'Drafts', icon: PencilSimple },
-      { id: 'blog/scheduled', label: 'Scheduled', icon: CalendarBlank },
-      { id: 'blog/published', label: 'Published', icon: CheckCircle },
-      { id: 'blog/trash', label: 'Trash', icon: Trash },
-      { id: 'blog/curation', label: 'Featured and order', icon: Star },
-      { id: 'blog/import', label: 'Paragraph import', icon: DownloadSimple },
+      { id: 'blog/new', label: 'New post' },
+      { id: 'blog/all', label: 'All posts' },
+      { id: 'blog/in_review', label: 'Review queue' },
+      { id: 'blog/draft', label: 'Drafts' },
+      { id: 'blog/scheduled', label: 'Scheduled' },
+      { id: 'blog/published', label: 'Published' },
+      { id: 'blog/trash', label: 'Trash' },
+      { id: 'blog/curation', label: 'Featured and order' },
+      { id: 'blog/import', label: 'Paragraph import' },
     ],
   },
-  { id: 'hub', label: 'HUB', icon: VideoCamera, items: [{ id: 'hub/webinars', label: 'Webinars', icon: VideoCamera }] },
+  { id: 'hub', label: 'HUB', icon: VideoCamera, items: [{ id: 'hub/webinars', label: 'Webinars' }] },
   {
     id: 'community', label: 'Community', icon: UsersThree, items: [
-      { id: 'community/ticker', label: 'Ticker', icon: Megaphone },
-      { id: 'community/members', label: 'Members', icon: User },
-      { id: 'community/stories', label: 'Stories', icon: Quotes },
-      { id: 'community/tools', label: 'Tools', icon: Wrench },
+      { id: 'community/ticker', label: 'Ticker' },
+      { id: 'community/members', label: 'Members' },
+      { id: 'community/stories', label: 'Stories' },
+      { id: 'community/tools', label: 'Tools' },
     ],
   },
 ];
@@ -99,7 +96,7 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
   useEffect(() => { setOpen(o => ({ ...o, [active.split('/')[0]]: true })); }, [active]);
 
   const go = async (id: string) => {
-    if (id !== active && !(await confirmLeave())) return;
+    if (!(await confirmLeave())) return;
     onSelect(id);
     setMobileOpen(false);
   };
@@ -161,7 +158,6 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
                 {isOpen && (
                   <ul className="mt-0.5 mb-2">
                     {group.items.map(item => {
-                      const Ico = item.icon;
                       const on = item.id === active;
                       const badge = badges[item.id];
                       return (
@@ -169,13 +165,12 @@ export function AdminShell({ active, onSelect, badges = {}, children }: Props) {
                           <button
                             onClick={() => go(item.id)}
                             aria-current={on ? 'page' : undefined}
-                            className={`w-full flex items-center gap-3 h-9 pl-7 pr-4 text-sm font-sans text-left transition-colors border-l-2 ${
+                            className={`w-full flex items-center h-9 pl-[46px] pr-4 text-sm font-sans text-left transition-colors border-l-2 ${
                               on
                                 ? 'border-accent bg-foreground/5 text-foreground'
                                 : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-foreground/5'
                             }`}
                           >
-                            <Ico size={16} weight={on ? 'fill' : 'regular'} className="shrink-0" />
                             <span className="flex-1 truncate">{item.label}</span>
                             {badge ? (
                               <span className="font-mono text-[10px] px-1.5 rounded-full bg-accent text-accent-foreground">{badge}</span>

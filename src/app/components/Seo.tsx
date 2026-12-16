@@ -23,6 +23,8 @@ interface SeoProps {
   publishedTime?: string;
   /** Prevent indexing for private or non-content routes. */
   noIndex?: boolean;
+  /** Structured data (schema.org) rendered as application/ld+json. */
+  jsonLd?: Record<string, unknown>[];
 }
 
 export function Seo({
@@ -34,6 +36,7 @@ export function Seo({
   author,
   publishedTime,
   noIndex = false,
+  jsonLd = [],
 }: SeoProps) {
   const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const canonical = `${SITE_URL}${path}`;
@@ -71,6 +74,10 @@ export function Seo({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
       <meta name="twitter:image:alt" content={`${fullTitle} social preview`} />
+
+      {jsonLd.map((data, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+      ))}
     </Helmet>
   );
 }
