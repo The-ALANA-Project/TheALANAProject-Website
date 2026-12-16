@@ -2,14 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import type { Editor } from '@tiptap/core';
 import { toast } from 'sonner';
-import { Archive, CalendarBlank, CaretDown, DotsThree, FloppyDisk, Gear, ImageSquare, PaperPlaneTilt, RocketLaunch } from '@phosphor-icons/react';
+import { CalendarBlank, CaretDown, DotsThree, FloppyDisk, Gear, ImageSquare, PaperPlaneTilt, RocketLaunch } from '@phosphor-icons/react';
 import { askConfirm, askText, setAdminUi } from '../adminUiState';
 import { blogEditorExtensions } from '../../../blog/editorExtensions';
 import {
   getPost, listWriters, postAction, savePost, setPostStatus, uploadBlogMedia,
   type PostFull, type PostStatus, type Writer,
 } from '../../../services/blogAdminService';
-import { ArchivePanel, type ArchiveState } from './ArchivePanel';
+import { ArchivePanel, ArweaveLogo, type ArchiveState } from './ArchivePanel';
 import { DateTimePicker } from './DateTimePicker';
 import { EditorToolbar } from './EditorToolbar';
 import { WriterPicker } from './WriterPicker';
@@ -331,7 +331,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
             <FloatBtn label={status === 'scheduled' ? 'Reschedule' : 'Schedule'} active={panel === 'schedule'} disabled={disabled || !canSave} onClick={() => togglePanel('schedule')}><CalendarBlank size={18} /></FloatBtn>
           )}
           {id && status === 'published' && (
-            <FloatBtn label={archive.txId ? 'Arweave archive' : 'Archive on Arweave'} active={panel === 'archive'} onClick={() => togglePanel('archive')}><Archive size={18} weight={archive.txId ? 'fill' : 'regular'} /></FloatBtn>
+            <FloatBtn label={archive.txId ? 'Arweave archive' : 'Archive on Arweave'} active={panel === 'archive'} onClick={() => togglePanel('archive')}><ArweaveLogo size={20} dimmed={!archive.txId && panel !== 'archive'} inverted={panel === 'archive'} /></FloatBtn>
           )}
           {status !== 'published' && (
             <FloatBtn label="Publish" primary disabled={disabled || !canSave} onClick={() => changeStatus('published', 'Published', 'Publish this post to the public blog now?')}><RocketLaunch size={18} /></FloatBtn>

@@ -1,11 +1,28 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { optimizedImageUrl } from '../../../utils/image';
 import { askConfirm } from '../adminUiState';
 import { recordArchive, type PostFull } from '../../../services/blogAdminService';
 import {
   TOPUP_URL, activeWanderAddress, arweaveUrl, buildArchiveHtml, connectWander, disconnectWander,
   hasWander, quoteArchive, sha256Hex, uploadArchive,
 } from './archive';
+
+export const ARWEAVE_LOGO_URL =
+  'https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafkreicni23kdxmdh2hgpwvzmo76l3fanlitymwgalzwged43sg4lucfty';
+
+/** The Arweave mark. `inverted` keeps it visible on a dark (active) button. */
+export function ArweaveLogo({ size = 20, dimmed = false, inverted = false }: { size?: number; dimmed?: boolean; inverted?: boolean }) {
+  return (
+    <img
+      src={optimizedImageUrl(ARWEAVE_LOGO_URL, size * 2)}
+      srcSet={`${optimizedImageUrl(ARWEAVE_LOGO_URL, size * 2)} 1x, ${optimizedImageUrl(ARWEAVE_LOGO_URL, size * 4)} 2x`}
+      alt="" width={size} height={size}
+      className={`${dimmed ? 'opacity-50' : ''} ${inverted ? 'invert' : ''}`}
+      style={{ width: size, height: size }}
+    />
+  );
+}
 
 export interface ArchiveState { txId: string | null; version: number; hash: string | null; at: string | null }
 
@@ -83,7 +100,7 @@ export function ArchivePanel({ postId, published, dirty, archive, save, onArchiv
   return (
     <div className="border-b border-foreground py-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
       <section className="space-y-3">
-        <h4 className={LABEL}>Arweave archive</h4>
+        <h4 className={`${LABEL} flex items-center gap-2`}><ArweaveLogo size={16} /> Arweave archive</h4>
         {archive.txId ? (
           <p className="font-sans text-sm">
             Archived, version {archive.version}

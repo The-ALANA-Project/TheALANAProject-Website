@@ -7,6 +7,8 @@ import { BlogLoadingBar } from '../components/BlogLoadingBar';
 import { BlogSubscribePanel } from '../components/BlogSubscribePanel';
 import { hydrateArticle } from '../blog/hydrateArticle';
 import { optimizedImageUrl, optimizedImageSrcSet } from '../utils/image';
+
+const ARWEAVE_LOGO = 'https://pink-quick-lizard-297.mypinata.cloud/ipfs/bafkreicni23kdxmdh2hgpwvzmo76l3fanlitymwgalzwged43sg4lucfty';
 import {
   fetchBlogPost,
   lookupMemberAvatar,
@@ -187,9 +189,10 @@ export function BlogArticlePage() {
                         href={`https://arweave.net/${post.arweaveTxId}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline hover:text-accent"
+                        className="inline-flex items-center gap-1 underline hover:text-accent"
                         title="A permanent copy of this article is stored on Arweave"
                       >
+                        <img src={optimizedImageUrl(ARWEAVE_LOGO, 28)} alt="" width={14} height={14} className="h-3.5 w-3.5" />
                         Archived on Arweave
                       </a>
                     </>
