@@ -16,7 +16,7 @@ interface ApiErrorBody {
 
 let activeGuardianSession: StoredGuardianSession | null = null;
 
-async function apiRequest<T>(
+export async function apiRequest<T>(
   path: string,
   init: RequestInit = {},
   guardian = false,

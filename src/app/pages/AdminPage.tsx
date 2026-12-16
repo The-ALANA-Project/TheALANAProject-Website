@@ -5,6 +5,7 @@ import { ArrowClockwise, Eye, EyeSlash, PencilSimple, PushPin, Trash, X as XIcon
 import { Footer } from '../components/Footer';
 import { Button } from '../components/ui/button';
 import { ParagraphImportPanel } from '../components/admin/ParagraphImportPanel';
+import { BlogPostsPanel } from '../components/admin/blog/BlogPostsPanel';
 import { Seo } from '../components/Seo';
 import { fetchAllBlogPosts, formatPubDate, type BlogPost } from '../services/blogService';
 import {
@@ -1800,6 +1801,7 @@ export function AdminPage() {
           {/* Tab content */}
           {activeTab === 'blog' && (
             <>
+              <BlogPostsPanel />
               <ParagraphImportPanel />
               <BlogCurationPanel />
             </>
