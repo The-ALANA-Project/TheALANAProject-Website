@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { PencilSimple, Trash } from '@phosphor-icons/react';
 import { deleteIssue, listIssues, type IssueSummary } from '../../../services/newsletterService';
 import { askConfirm } from '../adminUiState';
+import { useIsGuardian } from '../useIsGuardian';
 
 // TipTap is large: only load the editor when an issue is opened.
 const IssueEditor = lazy(() => import('./IssueEditor'));
@@ -11,6 +12,7 @@ const dateText = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
 export function IssuesPanel({ creating = false, openId = null, onDone }: { creating?: boolean; openId?: string | null; onDone?: () => void }) {
+  const isGuardian = useIsGuardian();
   const [issues, setIssues] = useState<IssueSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -28,7 +30,7 @@ export function IssuesPanel({ creating = false, openId = null, onDone }: { creat
   if (editing) {
     return (
       <Suspense fallback={<p className="font-mono text-xs text-muted-foreground">Loading editor…</p>}>
-        <IssueEditor key={editing.id ?? 'new'} issueId={editing.id} onClose={() => { setEditing(null); void load(); if (creating) onDone?.(); }} />
+        <IssueEditor key={editing.id ?? 'new'} issueId={editing.id} readOnly={!isGuardian} onClose={() => { setEditing(null); void load(); if (creating) onDone?.(); }} />
       </Suspense>
     );
   }
@@ -57,8 +59,8 @@ export function IssuesPanel({ creating = false, openId = null, onDone }: { creat
               </p>
             </div>
             <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-foreground rounded-[4px]">{i.status === 'draft' ? 'Draft' : i.status === 'sending' ? 'Sending' : 'Sent'}</span>
-            <button className="p-1.5 text-muted-foreground hover:text-foreground" title={i.status === 'sent' ? 'View' : 'Edit'} aria-label="Open issue" onClick={() => setEditing({ id: i.id })}><PencilSimple size={18} /></button>
-            {i.status === 'draft' && (
+            <button className="p-1.5 text-muted-foreground hover:text-foreground" title={i.status === 'sent' || !isGuardian ? 'View' : 'Edit'} aria-label="Open issue" onClick={() => setEditing({ id: i.id })}><PencilSimple size={18} /></button>
+            {isGuardian && i.status === 'draft' && (
               <button className="p-1.5 text-muted-foreground hover:text-red-500" title="Delete draft" aria-label="Delete draft" onClick={() => remove(i)}><Trash size={18} /></button>
             )}
           </li>

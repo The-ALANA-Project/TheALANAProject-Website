@@ -1,3 +1,4 @@
+import { useIsGuardian } from '../useIsGuardian';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Trash } from '@phosphor-icons/react';
@@ -28,6 +29,7 @@ const dateText = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
 export function SubscribersPanel() {
+  const isGuardian = useIsGuardian();
   const [rows, setRows] = useState<Subscriber[]>([]);
   const [total, setTotal] = useState(0);
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -98,11 +100,13 @@ export function SubscribersPanel() {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2">
-          <button className={BUTTON} onClick={() => setPanel(p => (p === 'add' ? null : 'add'))}>Add</button>
-          <button className={BUTTON} onClick={() => setPanel(p => (p === 'import' ? null : 'import'))}>Import CSV</button>
-          <button className={BUTTON} onClick={exportAll}>Export</button>
-        </div>
+        {isGuardian && (
+          <div className="flex items-center gap-2">
+            <button className={BUTTON} onClick={() => setPanel(p => (p === 'add' ? null : 'add'))}>Add</button>
+            <button className={BUTTON} onClick={() => setPanel(p => (p === 'import' ? null : 'import'))}>Import CSV</button>
+            <button className={BUTTON} onClick={exportAll}>Export</button>
+          </div>
+        )}
       </div>
 
       {panel === 'add' && <AddForm onDone={() => { setPanel(null); void load(); }} />}
@@ -124,10 +128,16 @@ export function SubscribersPanel() {
                 {[s.name, s.email.endsWith('@ethermail.io') && s.wallet_address ? 'Ethermail wallet' : null, s.source, dateText(s.consent_at ?? s.created_at)].filter(Boolean).join(' · ')}
               </p>
             </div>
-            <SelectMenu variant="pill" ariaLabel={`Status of ${s.email}`} value={s.status} onChange={v => void setRowStatus(s, v as SubscriberStatus)} options={STATUS_TABS.filter(t => t.id !== 'all').map(t => ({ value: t.id, label: t.label }))} />
-            <button className="p-1.5 text-muted-foreground hover:text-red-500" title="Delete" aria-label={`Delete ${s.email}`} onClick={() => remove(s)}>
-              <Trash size={18} />
-            </button>
+            {isGuardian ? (
+              <>
+              <SelectMenu variant="pill" ariaLabel={`Status of ${s.email}`} value={s.status} onChange={v => void setRowStatus(s, v as SubscriberStatus)} options={STATUS_TABS.filter(t => t.id !== 'all').map(t => ({ value: t.id, label: t.label }))} />
+              <button className="p-1.5 text-muted-foreground hover:text-red-500" title="Delete" aria-label={`Delete ${s.email}`} onClick={() => remove(s)}>
+                <Trash size={18} />
+              </button>
+              </>
+            ) : (
+              <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 border border-foreground rounded-[4px]">{s.status}</span>
+            )}
           </li>
         ))}
       </ul>

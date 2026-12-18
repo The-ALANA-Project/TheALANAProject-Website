@@ -35,6 +35,7 @@ export interface PostFull extends PostSummary {
   seo_title: string | null;
   seo_description: string | null;
   seo_image_url: string | null;
+  created_by?: string | null;
   content_hash?: string | null;
   arweave_version?: number | null;
   arweave_archived_at?: string | null;

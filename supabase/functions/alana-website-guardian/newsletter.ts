@@ -73,6 +73,13 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
     return member && member.role === "guardian" ? member : null;
   }
 
+  // Viewing the newsletter area is open to every member; sending and editing stay Guardian-only.
+  async function requireViewer(c: any) {
+    return await requireMember(c);
+  }
+  const maskEmail = (e: string) => e.replace(/^(.).*(@.*)$/, "$1•••$2");
+  const maskWallet = (w: string | null) => (w ? `${w.slice(0, 6)}…${w.slice(-4)}` : null);
+
   // ---------- Resend
   async function resendSend(message: Record<string, unknown>): Promise<{ id?: string; error?: string }> {
     const key = resendKey();
@@ -233,8 +240,8 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
 
   // ---------- Admin: subscribers
   app.get(`${P}/admin/newsletter/subscribers`, async (c: any) => {
-    const member = await requireGuardian(c);
-    if (!member) return jsonError(c, 401, "Guardian session is invalid or expired");
+    const member = await requireViewer(c);
+    if (!member) return jsonError(c, 401, "Session is invalid or expired");
     const status = c.req.query("status");
     const q = (c.req.query("q") ?? "").trim().toLowerCase().replace(/[%,()]/g, "");
     const page = Math.max(0, Number(c.req.query("page") ?? 0) || 0);
@@ -251,7 +258,11 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
       const r = await supabase.from("blog_subscribers").select("id", { count: "exact", head: true }).eq("status", s);
       counts[s] = r.count ?? 0;
     }));
-    return c.json({ data: list.data ?? [], total: list.count ?? 0, counts });
+    // Only Guardians see real addresses; other members see the list with masked contact data.
+    const rows = member.role === "guardian"
+      ? list.data ?? []
+      : (list.data ?? []).map((r: any) => ({ ...r, email: maskEmail(String(r.email ?? "")), wallet_address: maskWallet(r.wallet_address) }));
+    return c.json({ data: rows, total: list.count ?? 0, counts });
   });
 
   app.post(`${P}/admin/newsletter/subscribers/add`, async (c: any) => {
@@ -359,8 +370,8 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
 
   // ---------- Admin: issues
   app.get(`${P}/admin/newsletter/issues`, async (c: any) => {
-    const member = await requireGuardian(c);
-    if (!member) return jsonError(c, 401, "Guardian session is invalid or expired");
+    const member = await requireViewer(c);
+    if (!member) return jsonError(c, 401, "Session is invalid or expired");
     const result = await supabase.from("newsletter_issues")
       .select("id,subject,title,status,post_id,recipients_count,sent_count,failed_count,sent_at,updated_at,header_image_url")
       .order("updated_at", { ascending: false }).limit(200);
@@ -369,8 +380,8 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
   });
 
   app.get(`${P}/admin/newsletter/issues/:id`, async (c: any) => {
-    const member = await requireGuardian(c);
-    if (!member) return jsonError(c, 401, "Guardian session is invalid or expired");
+    const member = await requireViewer(c);
+    if (!member) return jsonError(c, 401, "Session is invalid or expired");
     const id = c.req.param("id");
     if (!UUID_RE.test(id)) return jsonError(c, 400, "Invalid issue ID");
     const result = await supabase.from("newsletter_issues").select(ISSUE_FIELDS).eq("id", id).maybeSingle();
@@ -427,8 +438,8 @@ export function registerNewsletterRoutes(deps: BlogDeps) {
   });
 
   app.post(`${P}/admin/newsletter/preview`, async (c: any) => {
-    const member = await requireGuardian(c);
-    if (!member) return jsonError(c, 401, "Guardian session is invalid or expired");
+    const member = await requireViewer(c);
+    if (!member) return jsonError(c, 401, "Session is invalid or expired");
     const previewBody = await c.req.json().catch(() => ({}));
     const issue = issueFromBody(previewBody);
     issue.published_label = clean(previewBody.date_label, 80) ?? issue.published_label;

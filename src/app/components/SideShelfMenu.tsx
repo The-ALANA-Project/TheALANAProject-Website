@@ -131,7 +131,7 @@ export function SideShelfMenu({ isOpen, onClose, currentPath }: SideShelfMenuPro
                 />
               );
             })}
-            {role === 'guardian' && (
+            {(role === 'guardian' || role === 'specialist' || role === 'apprentice') && (
               <>
                 <NavItem
                   label="Guardian Panel"

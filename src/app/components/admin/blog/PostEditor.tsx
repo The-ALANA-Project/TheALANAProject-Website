@@ -4,6 +4,8 @@ import type { Editor } from '@tiptap/core';
 import { toast } from 'sonner';
 import { CalendarBlank, EnvelopeSimple, CaretDown, DotsThree, FloppyDisk, Gear, ImageSquare, PaperPlaneTilt, RocketLaunch } from '@phosphor-icons/react';
 import { askConfirm, askText, navigateAdmin, setAdminUi } from '../adminUiState';
+import { useIsGuardian } from '../useIsGuardian';
+import { getStoredGuardianSession } from '../../../services/guardianApi';
 import { issueFromPost } from '../newsletter/fromPost';
 import { listIssues, saveIssue } from '../../../services/newsletterService';
 import { blogEditorExtensions } from '../../../blog/editorExtensions';
@@ -103,6 +105,12 @@ function MenuItem({ onClick, children, busy, close, danger = false, off = false 
 function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null; onClose: () => void; onChanged: () => void }) {
   const [id, setId] = useState<string | null>(initial?.id ?? null);
   const [status, setStatus] = useState<PostStatus>(initial?.status ?? 'draft');
+  // Guardians control everything. Specialists and Apprentices can edit and submit their own
+  // drafts; any other post opens read-only. The server enforces the same rules.
+  const isGuardian = useIsGuardian();
+  const me = getStoredGuardianSession()?.walletAddress?.toLowerCase();
+  const ownDraft = !initial || (initial.created_by?.toLowerCase() === me && ['draft', 'in_review'].includes(status));
+  const canEdit = isGuardian || ownDraft;
   const [isHero, setIsHero] = useState(initial?.is_hero ?? false);
   const [title, setTitle] = useState(initial?.title ?? '');
   const [subtitle, setSubtitle] = useState(initial?.subtitle ?? '');
@@ -188,6 +196,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
   const editor = useEditor({
     extensions: blogEditorExtensions,
+    editable: canEdit,
     content: (initial?.body_json as object | null) || initial?.body_html || '',
     shouldRerenderOnTransaction: true,
     onFocus: () => { userEdited.current = true; },
@@ -334,29 +343,30 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
       <div className="sticky top-20 z-30 flex h-14 items-center gap-2 border-b border-foreground bg-background/95 backdrop-blur">
         <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border border-foreground rounded-[4px]">{STATUS_LABEL[status]}</span>
         {isHero && <span className="font-mono text-[10px] uppercase tracking-widest text-accent">Featured</span>}
+        {!canEdit && <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">View only</span>}
         <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
           {uploading ? 'Uploading image…' : dirty ? 'Unsaved changes' : id ? 'All changes saved' : ''}
         </span>
 
         <div className="ml-auto flex items-center gap-1">
           <FloatBtn label="Settings" active={panel === 'settings'} onClick={() => togglePanel('settings')}><Gear size={18} /></FloatBtn>
-          <FloatBtn label={status === 'published' ? 'Update' : 'Save draft'} disabled={disabled || !canSave} onClick={saveDraft}><FloppyDisk size={18} /></FloatBtn>
+          <FloatBtn label={status === 'published' ? 'Update' : 'Save draft'} disabled={disabled || !canSave || !canEdit} onClick={saveDraft}><FloppyDisk size={18} /></FloatBtn>
           {status === 'draft' && (
-            <FloatBtn label="Submit for review" disabled={disabled || !canSave} onClick={() => changeStatus('in_review', 'Submitted for review')}><PaperPlaneTilt size={18} /></FloatBtn>
+            <FloatBtn label="Submit for review" disabled={disabled || !canSave || !canEdit} onClick={() => changeStatus('in_review', 'Submitted for review')}><PaperPlaneTilt size={18} /></FloatBtn>
           )}
-          {status !== 'published' && (
+          {isGuardian && status !== 'published' && (
             <FloatBtn label={status === 'scheduled' ? 'Reschedule' : 'Schedule'} active={panel === 'schedule'} disabled={disabled || !canSave} onClick={() => togglePanel('schedule')}><CalendarBlank size={18} /></FloatBtn>
           )}
-          {canSave && (
+          {isGuardian && canSave && (
             <FloatBtn label="Draft as newsletter" disabled={disabled} onClick={draftNewsletter}><EnvelopeSimple size={18} /></FloatBtn>
           )}
-          {id && status === 'published' && (
+          {isGuardian && id && status === 'published' && (
             <FloatBtn label={archive.txId ? 'Arweave archive' : 'Archive on Arweave'} active={panel === 'archive'} onClick={() => togglePanel('archive')}><ArweaveLogo size={20} dimmed={!archive.txId && panel !== 'archive'} inverted={panel === 'archive'} /></FloatBtn>
           )}
-          {status !== 'published' && (
+          {isGuardian && status !== 'published' && (
             <FloatBtn label="Publish" primary disabled={disabled || !canSave} onClick={() => changeStatus('published', 'Published', 'Publish this post to the public blog now?')}><RocketLaunch size={18} /></FloatBtn>
           )}
-          {(id || status !== 'draft') && (
+          {(isGuardian ? (id || status !== 'draft') : (canEdit && status === 'in_review')) && (
             <div className="relative" ref={menuRef}>
               <FloatBtn label="More" active={menuOpen} onClick={() => setMenuOpen(o => !o)}><DotsThree size={20} weight="bold" /></FloatBtn>
               {menuOpen && (
@@ -364,8 +374,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
                   {(status === 'published' || status === 'scheduled' || status === 'in_review') && (
                     <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={unpublish}>{status === 'in_review' ? 'Back to draft' : 'Unpublish'}</MenuItem>
                   )}
-                  {id && status === 'published' && <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={toggleHero}>{isHero ? 'Remove from featured' : 'Make featured'}</MenuItem>}
-                  {id && <MenuItem busy={disabled} close={() => setMenuOpen(false)} danger onClick={trash}>Move to trash</MenuItem>}
+                  {isGuardian && id && status === 'published' && <MenuItem busy={disabled} close={() => setMenuOpen(false)} onClick={toggleHero}>{isHero ? 'Remove from featured' : 'Make featured'}</MenuItem>}
+                  {isGuardian && id && <MenuItem busy={disabled} close={() => setMenuOpen(false)} danger onClick={trash}>Move to trash</MenuItem>}
                 </div>
               )}
             </div>
@@ -375,7 +385,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
 
       {/* Menus open directly underneath the action bar */}
       {panel === 'settings' && (
-        <div className="border-b border-foreground py-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
+        <fieldset disabled={!canEdit} className="border-b border-foreground py-6 grid gap-x-12 gap-y-6 md:grid-cols-2 min-w-0">
           <section className="space-y-4">
             <h4 className={LABEL}>Details</h4>
           <div>
@@ -391,6 +401,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
             <label className={LABEL}>Tags (comma separated)</label>
             <input className={FIELD} value={tags} onChange={e => { setTags(e.target.value); touch(); }} placeholder="web3, wallets" />
           </div>
+          {isGuardian && (
+            <>
           <div>
             <label className={LABEL}>Publish date</label>
             <DateTimePicker value={publishedAt} onChange={v => { setPublishedAt(v); touch(); }} placeholder="Defaults to the moment of publishing" />
@@ -400,6 +412,8 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
             <input type="checkbox" checked={visible} onChange={e => { setVisible(e.target.checked); touch(); }} />
             Visible on the public blog
           </label>
+            </>
+          )}
           </section>
           <section className="space-y-4">
             <h4 className={LABEL}>Search and sharing</h4>
@@ -418,15 +432,15 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
             <input className={FIELD} value={seoImage} onChange={e => { setSeoImage(e.target.value); touch(); }} placeholder="Defaults to the cover image" />
           </div>
           </section>
-        </div>
+        </fieldset>
       )}
-      {panel === 'archive' && (
+      {isGuardian && panel === 'archive' && (
         <ArchivePanel
           postId={id} published={status === 'published'} dirty={dirty} archive={archive}
           save={save} onArchived={next => { setArchive(next); onChanged(); }}
         />
       )}
-      {panel === 'schedule' && (
+      {isGuardian && panel === 'schedule' && (
         <div className="border-b border-foreground py-6 max-w-md space-y-4">
           <h4 className={LABEL}>Schedule</h4>
           <DateTimePicker value={scheduleAt} onChange={setScheduleAt} placeholder="Pick a date and time" />
@@ -441,7 +455,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
       <div className="flex items-start">
         {/* Writing canvas */}
         <div className="flex-1 min-w-0 py-10">
-          <div className="relative max-w-[720px] mx-auto space-y-5">
+          <fieldset disabled={!canEdit} className="relative max-w-[720px] mx-auto space-y-5 min-w-0">
             {editor ? (
               <div className="lg:absolute lg:right-full lg:mr-5 lg:top-0 lg:h-full">
                 <EditorToolbar editor={editor} onPickImage={insertImage} />
@@ -483,7 +497,7 @@ function EditorForm({ initial, onClose, onChanged }: { initial: PostFull | null;
               onChange={e => { setSubtitle(e.target.value); touch(); }}
             />
             <EditorContent editor={editor} />
-          </div>
+          </fieldset>
         </div>
 
       </div>

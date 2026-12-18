@@ -1,3 +1,4 @@
+import { useIsGuardian } from '../useIsGuardian';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { ArrowCounterClockwise, Eye, EyeSlash, PencilSimple, Star } from '@phosphor-icons/react';
@@ -64,12 +65,13 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
   const [error, setError] = useState('');
   const [editing, setEditing] = useState<{ id: string | null } | null>(creating ? { id: null } : null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const isGuardian = useIsGuardian();
 
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
-      const [live, bin] = await Promise.all([listPosts(false), listPosts(true)]);
+      const [live, bin] = await Promise.all([listPosts(false), isGuardian ? listPosts(true) : Promise.resolve([])]);
       setPosts(live);
       setTrashed(bin);
     } catch (e) {
@@ -77,7 +79,7 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isGuardian]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -181,7 +183,7 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
                 </IconBtn>
               ) : (
                 <>
-                  {p.status === 'published' && (
+                  {isGuardian && p.status === 'published' && (
                     <>
                       <IconBtn
                         label={p.is_hero ? 'Featured: click to unfeature' : 'Feature this post'}
@@ -200,21 +202,23 @@ export function BlogPostsPanel({ filter = 'all', onCounts, creating = false, onD
                     </>
                   )}
                   <IconBtn label="Edit" onClick={() => setEditing({ id: p.id })}><PencilSimple size={18} /></IconBtn>
-                  <input
-                    type="checkbox"
-                    className="ml-2 h-4 w-4 accent-[#262424]"
-                    checked={p.status === 'published'}
-                    disabled={busyId === p.id}
-                    title={p.status === 'published' ? 'Published: untick to move back to draft' : 'Tick to publish now'}
-                    aria-label="Published"
-                    onChange={async e => {
-                      if (e.target.checked) {
-                        if (await askConfirm(`Publish "${p.title}" now?`, 'Publish')) await act(p.id, () => setPostStatus(p.id, 'published'), 'Published');
-                      } else if (await askConfirm(`Move "${p.title}" back to draft? It will disappear from the public blog.`, 'Move to draft')) {
-                        await act(p.id, () => setPostStatus(p.id, 'draft'), 'Moved to draft');
-                      }
-                    }}
-                  />
+                  {isGuardian && (
+                    <input
+                      type="checkbox"
+                      className="ml-2 h-4 w-4 accent-[#262424]"
+                      checked={p.status === 'published'}
+                      disabled={busyId === p.id}
+                      title={p.status === 'published' ? 'Published: untick to move back to draft' : 'Tick to publish now'}
+                      aria-label="Published"
+                      onChange={async e => {
+                        if (e.target.checked) {
+                          if (await askConfirm(`Publish "${p.title}" now?`, 'Publish')) await act(p.id, () => setPostStatus(p.id, 'published'), 'Published');
+                        } else if (await askConfirm(`Move "${p.title}" back to draft? It will disappear from the public blog.`, 'Move to draft')) {
+                          await act(p.id, () => setPostStatus(p.id, 'draft'), 'Moved to draft');
+                        }
+                      }}
+                    />
+                  )}
                 </>
               )}
             </div>

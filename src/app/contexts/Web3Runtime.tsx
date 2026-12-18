@@ -101,8 +101,9 @@ function Web3Bridge({
   }, []);
 
   const authorizeGuardian = useCallback(async () => {
-    if (!address || role !== 'guardian') {
-      throw new Error('An active Nucleus Guardian membership is required');
+    // Guardians, Specialists and Apprentices may sign in; the server decides what each can change.
+    if (!address || role === 'visitor') {
+      throw new Error('An active Nucleus membership is required');
     }
 
     setGuardianSessionStatus('authorizing');

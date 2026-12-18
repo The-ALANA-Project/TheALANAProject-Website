@@ -307,11 +307,12 @@ export function registerBlogRoutes(deps: BlogDeps) {
     if (!(await enforceRateLimit(member.walletAddress, "read.posts", 120))) {
       return jsonError(c, 429, "Too many requests");
     }
+    // The trash is Guardian-only: other members get an empty trash, never the live posts.
+    if (c.req.query("trash") === "1" && member.role !== "guardian") return c.json({ data: [] });
     let query = supabase.from("posts").select(LIST_FIELDS);
-    query = c.req.query("trash") === "1" && member.role === "guardian"
+    query = c.req.query("trash") === "1"
       ? query.not("deleted_at", "is", null)
       : query.is("deleted_at", null);
-    if (member.role === "author") query = query.eq("created_by", member.walletAddress.toLowerCase());
     const { data, error } = await query.order("updated_at", { ascending: false });
     if (error) return jsonError(c, 500, "Unable to load posts");
     return c.json({ data: data ?? [] });
@@ -320,9 +321,8 @@ export function registerBlogRoutes(deps: BlogDeps) {
   app.get(`${P}/admin/posts/:id`, async (c: any) => {
     const member = await requireMember(c);
     if (!member) return jsonError(c, 401, "Session is invalid or expired");
-    let query = supabase.from("posts").select(FULL_FIELDS).eq("id", c.req.param("id"));
-    if (member.role === "author") query = query.eq("created_by", member.walletAddress.toLowerCase());
-    const { data, error } = await query.maybeSingle();
+    // Specialists and Apprentices can read any post; saving is still limited to their own drafts.
+    const { data, error } = await supabase.from("posts").select(FULL_FIELDS).eq("id", c.req.param("id")).maybeSingle();
     if (error) return jsonError(c, 400, "Invalid post ID");
     if (!data) return jsonError(c, 404, "Post not found");
     return c.json({ data });

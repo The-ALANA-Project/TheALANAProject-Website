@@ -1492,6 +1492,7 @@ export function AdminPage() {
     authorizeGuardian,
     ensureWeb3,
   } = useAuth();
+  const isGuardian = role === 'guardian';
   const [section, setSection] = useState<string>(() => {
     const hash = window.location.hash.replace('#', '');
     return NAV.some(g => g.items.some(i => i.id === hash)) ? hash : 'blog/all';
@@ -1524,15 +1525,15 @@ export function AdminPage() {
   // The wallet runtime is loaded on demand; the Guardian Panel always needs it.
   useEffect(() => { ensureWeb3(); }, [ensureWeb3]);
 
-  if (role !== 'guardian') {
+  if (role === 'visitor') {
     return (
       <>
         <Seo title="Guardian Panel" path="/admin" noIndex />
         <div className="min-h-[70vh] flex items-center justify-center px-8">
           <div className="text-center space-y-4 max-w-md">
-            <h2 className="text-2xl font-sans">Nucleus Guardians Only</h2>
+            <h2 className="text-2xl font-sans">Nucleus Members Only</h2>
             <p className="text-muted-foreground">
-              This panel is restricted to Nucleus Guardian NFT holders.
+              This panel is for Nucleus Guardian, Specialist and Apprentice NFT holders.
             </p>
           </div>
         </div>
@@ -1553,7 +1554,7 @@ export function AdminPage() {
               <h2 className="text-2xl font-sans">Authorize Guardian Panel</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 Sign a message with your connected wallet. The server will confirm that your
-                Nucleus Guardian membership is active on Optimism before granting access.
+                Nucleus membership (Guardian, Specialist or Apprentice) is active on Optimism before granting access.
               </p>
             </div>
             <Button
@@ -1588,7 +1589,13 @@ export function AdminPage() {
       <Seo title="Guardian Panel" path="/admin" noIndex />
       <AdminShell active={section} onSelect={selectSection} badges={badges}>
         <ViewHeader section={section} />
-        {area === 'blog' && view === 'writers' && <WritersPanel />}
+        {!isGuardian && (
+          <p className="mb-6 rounded-[4px] border border-foreground px-4 py-3 font-mono text-[11px] text-muted-foreground">
+            You can view the whole panel. Specialists and Apprentices write blog drafts and submit them for review;
+            publishing, newsletters and community changes stay with Guardians.
+          </p>
+        )}
+        {area === 'blog' && view === 'writers' && <fieldset disabled={!isGuardian} className="contents"><WritersPanel /></fieldset>}
         {area === 'blog' && view !== 'writers' && (
           <BlogPostsPanel
             key={`${view}-${navNonce}`}
@@ -1600,9 +1607,12 @@ export function AdminPage() {
         )}
         {area === 'newsletter' && view === 'subscribers' && <SubscribersPanel />}
         {area === 'newsletter' && view === 'issues' && <IssuesPanel key={`issues-${navNonce}`} openId={openIssueId} />}
-        {area === 'newsletter' && view === 'new' && <IssuesPanel key={`new-${navNonce}`} creating onDone={() => selectSection('newsletter/issues')} />}
-        {area === 'hub' && <HubPanel />}
-        {area === 'community' && <CommunityPanel subTab={view as CommunitySubTab} />}
+        {area === 'newsletter' && view === 'new' && !isGuardian && (
+          <p className="font-mono text-xs text-muted-foreground">Newsletters are written and sent by Guardians. You can open any issue under Issues to read it.</p>
+        )}
+        {area === 'newsletter' && view === 'new' && isGuardian && <IssuesPanel key={`new-${navNonce}`} creating onDone={() => selectSection('newsletter/issues')} />}
+        {area === 'hub' && <fieldset disabled={!isGuardian} className="contents"><HubPanel /></fieldset>}
+        {area === 'community' && <fieldset disabled={!isGuardian} className="contents"><CommunityPanel subTab={view as CommunitySubTab} /></fieldset>}
       </AdminShell>
       <Footer />
     </>

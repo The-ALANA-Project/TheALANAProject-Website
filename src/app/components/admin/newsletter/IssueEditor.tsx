@@ -88,7 +88,7 @@ function ButtonDialog({ initial, creating, onSave, onRemove, onCancel }: {
   );
 }
 
-export default function IssueEditor({ issueId, onClose }: { issueId: string | null; onClose: () => void }) {
+export default function IssueEditor({ issueId, onClose, readOnly = false }: { issueId: string | null; onClose: () => void; readOnly?: boolean }) {
   const [id, setId] = useState<string | null>(issueId);
   const [loaded, setLoaded] = useState(issueId === null);
   const [status, setStatus] = useState<'draft' | 'sending' | 'sent'>('draft');
@@ -104,7 +104,7 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
   const loadedHtml = useRef('');
 
   const set = <K extends keyof IssueFields>(key: K, value: IssueFields[K]) => { setFields(f => ({ ...f, [key]: value })); setDirty(true); };
-  const locked = status !== 'draft';
+  const locked = status !== 'draft' || readOnly;
 
   const editor = useEditor({
     extensions: [
@@ -333,7 +333,7 @@ export default function IssueEditor({ issueId, onClose }: { issueId: string | nu
       <div className="py-10 max-w-[720px] mx-auto space-y-6">
         {locked && (
           <p className="font-mono text-xs border border-foreground rounded-[4px] p-4">
-            {status === 'sending' ? 'This issue is being sent.' : `Sent${counts.at ? ` on ${new Date(counts.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''} to ${counts.sent} subscribers${counts.failed ? ` (${counts.failed} failed)` : ''}. Sent issues are read-only.`}
+            {readOnly && status === 'draft' ? 'View only. Newsletters are written and sent by Guardians.' : status === 'sending' ? 'This issue is being sent.' : `Sent${counts.at ? ` on ${new Date(counts.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''} to ${counts.sent} subscribers${counts.failed ? ` (${counts.failed} failed)` : ''}. Sent issues are read-only.`}
           </p>
         )}
 

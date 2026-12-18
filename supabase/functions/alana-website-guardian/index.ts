@@ -640,9 +640,11 @@ app.get(`${ROUTE_PREFIX}/admin/session`, async (c) => {
   });
 });
 
+// Reading is open to every Nucleus member (Guardians, Specialists, Apprentices) so the whole
+// panel can be viewed. All writes below stay Guardian-only.
 app.get(`${ROUTE_PREFIX}/admin/:resource`, async (c) => {
-  const guardian = await requireGuardian(c);
-  if (!guardian) return jsonError(c, 401, "Guardian session is invalid or expired");
+  const guardian = await requireMember(c);
+  if (!guardian) return jsonError(c, 401, "Session is invalid or expired");
 
   const resource = c.req.param("resource");
   if (!isManagedResource(resource)) return jsonError(c, 404, "Unknown resource");
